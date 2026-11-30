@@ -1,5 +1,1101 @@
 [
   {
+    "id": 231422,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Chamonix: Arrivée en voitures des breaks d'excursion",
+    "titre_en": "Chamonix: Arrivée en voitures des breaks d'excursion",
+    "titre_ja": "Chamonix: Arrivée en voitures des breaks d'excursion",
+    "titre_original": "Chamonix: Arrivée en voitures des breaks d'excursion",
+    "date_sortie": "1900-04-15",
+    "genres": [
+      "Documentaire"
+    ],
+    "duree_minutes": 1,
+    "realisateur": "Louis Lumière",
+    "langue_origine": "fr",
+    "note_moyenne": 4.9,
+    "popularite": 3.4435,
+    "resume_fr": "Arrivée d’une voiture à chevaux et descente des voyageurs.",
+    "resume_en": "A group of people exiting an enormous carriage.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": null,
+    "bande_annonce_url_en": null,
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/y5Uzqui6NKUOSCChzxWhtzcd2K.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/y5Uzqui6NKUOSCChzxWhtzcd2K.jpg",
+        "palette": [
+          {
+            "hex": "#f4f4f4",
+            "weight": 69.55
+          },
+          {
+            "hex": "#ebebeb",
+            "weight": 22.0
+          },
+          {
+            "hex": "#929192",
+            "weight": 2.99
+          },
+          {
+            "hex": "#c1c1c1",
+            "weight": 2.96
+          },
+          {
+            "hex": "#676667",
+            "weight": 2.51
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 9759,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Cellular",
+    "titre_en": "Cellular",
+    "titre_ja": "セルラー",
+    "titre_original": "Cellular",
+    "date_sortie": "2004-09-06",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Drame",
+      "Crime"
+    ],
+    "duree_minutes": 95,
+    "realisateur": "David R. Ellis",
+    "langue_origine": "en",
+    "note_moyenne": 6.403,
+    "popularite": 3.7055,
+    "resume_fr": "Kidnappée, menacée et séquestrée, Jessica n'aura miraculeusement réussi à passer qu'un unique coup de fil. A l'autre bout : Ryan, un jeune homme qui menait une vie plutôt cool jusqu'à cet étrange appel sur son portable. Il ne connaît pas Jessica mais une chose est sûre : s’il raccroche, elle est perdue. Lui qui n'a rien d'un super-héros va se lancer dans une incroyable course contre la montre pour sauver celle qui n'est qu'une voix. Il n’a aucune idée des épreuves qui l’attendent. Plus que jamais, cet appel est vraiment une question de vie ou de mort...",
+    "resume_en": "A young man receives an emergency phone call on his cell phone from an older woman. She claims to have been kidnapped – and the kidnappers have targeted her husband and child next.",
+    "resume_ja": "見知らぬ男性の携帯へ繋がったＳＯＳの電話を唯一の命綱に繰り広げられるサスペンス・スリラー。監禁された女性に迫り来る危機と、彼女からの電話を受けた青年が救出へ向け奔走する姿を緊迫感溢れるタッチで描く。監督は「デッドコースター」のデヴィッド・Ｒ・エリス。主演は「Ｌ.Ａ.コンフィデンシャル」「8 Mile」のキム・ベイシンガー。\r 　夫と息子の３人で幸せな毎日を送っていた高校の生物教師ジェシカ。だがそんなある日、いつものように息子を学校へ送り届け帰宅した彼女を、突然侵入してきた数人の男たちが乱暴に連れ去ってゆく。そのまま、どこかの家の屋根裏に監禁されるジェシカ。リーダー格の男イーサンは部屋にあった電話をハンマーで叩き壊すと、彼女を残し立ち去るのだった。男たちの正体も誘拐の目的も分からないジェシカだったが、いずれ確実に殺されると悟った彼女は理系の知識を活かして壊された電話のコードを接触させ、外への連絡を試みる。やがてそれは、ライアンという青年のケータイに繋がるのだが…。",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=vg5Phb-JqGU",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=saSi2sVJY5c",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/vaNYvKunY1zdtA2hixRYJxCzt85.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/vaNYvKunY1zdtA2hixRYJxCzt85.jpg",
+        "palette": [
+          {
+            "hex": "#0f1310",
+            "weight": 29.89
+          },
+          {
+            "hex": "#585a4a",
+            "weight": 22.77
+          },
+          {
+            "hex": "#d6ba9b",
+            "weight": 19.47
+          },
+          {
+            "hex": "#ad764a",
+            "weight": 18.37
+          },
+          {
+            "hex": "#c62822",
+            "weight": 9.5
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/yGdWDVAunk94nfViFK4hyP4edG.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/yGdWDVAunk94nfViFK4hyP4edG.jpg",
+        "palette": [
+          {
+            "hex": "#f4f4f6",
+            "weight": 28.21
+          },
+          {
+            "hex": "#0c0f13",
+            "weight": 19.43
+          },
+          {
+            "hex": "#d8040d",
+            "weight": 18.67
+          },
+          {
+            "hex": "#7d94ac",
+            "weight": 18.4
+          },
+          {
+            "hex": "#354556",
+            "weight": 15.29
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/AhD3qVfVmxz5CXDxctXwK5nmrOp.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/AhD3qVfVmxz5CXDxctXwK5nmrOp.jpg",
+        "palette": [
+          {
+            "hex": "#140906",
+            "weight": 29.47
+          },
+          {
+            "hex": "#d4ae95",
+            "weight": 23.71
+          },
+          {
+            "hex": "#503e32",
+            "weight": 19.27
+          },
+          {
+            "hex": "#814b32",
+            "weight": 14.31
+          },
+          {
+            "hex": "#c35a3e",
+            "weight": 13.23
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/dkBPWmJo33kPFT28dw1c9X6zg1b.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/dkBPWmJo33kPFT28dw1c9X6zg1b.jpg",
+        "palette": [
+          {
+            "hex": "#0c0000",
+            "weight": 46.85
+          },
+          {
+            "hex": "#300301",
+            "weight": 22.1
+          },
+          {
+            "hex": "#630202",
+            "weight": 13.25
+          },
+          {
+            "hex": "#9c0303",
+            "weight": 10.9
+          },
+          {
+            "hex": "#df0303",
+            "weight": 6.9
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/hXRL40Flhc8dAvNi135m6YhaVAn.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/hXRL40Flhc8dAvNi135m6YhaVAn.jpg",
+        "palette": [
+          {
+            "hex": "#140b07",
+            "weight": 32.73
+          },
+          {
+            "hex": "#c37e53",
+            "weight": 21.21
+          },
+          {
+            "hex": "#5e3625",
+            "weight": 19.83
+          },
+          {
+            "hex": "#d7beac",
+            "weight": 13.89
+          },
+          {
+            "hex": "#b1371c",
+            "weight": 12.34
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/xY2Hp6h60D1572x2NeGnQH7T7fl.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/xY2Hp6h60D1572x2NeGnQH7T7fl.jpg",
+        "palette": [
+          {
+            "hex": "#140b0b",
+            "weight": 45.21
+          },
+          {
+            "hex": "#5d3824",
+            "weight": 21.01
+          },
+          {
+            "hex": "#b66c35",
+            "weight": 14.52
+          },
+          {
+            "hex": "#dbbda4",
+            "weight": 13.95
+          },
+          {
+            "hex": "#d33319",
+            "weight": 5.31
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/8dcQbUumARR68iRADAeAUCsLnDQ.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/8dcQbUumARR68iRADAeAUCsLnDQ.jpg",
+        "palette": [
+          {
+            "hex": "#946948",
+            "weight": 27.29
+          },
+          {
+            "hex": "#c2a382",
+            "weight": 23.73
+          },
+          {
+            "hex": "#583927",
+            "weight": 17.75
+          },
+          {
+            "hex": "#eaddcf",
+            "weight": 17.55
+          },
+          {
+            "hex": "#161310",
+            "weight": 13.68
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/siaPhNzAmg45iBxhtL0b9I5FH5M.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/siaPhNzAmg45iBxhtL0b9I5FH5M.jpg",
+        "palette": [
+          {
+            "hex": "#c09f7b",
+            "weight": 25.49
+          },
+          {
+            "hex": "#664a31",
+            "weight": 23.43
+          },
+          {
+            "hex": "#180f0b",
+            "weight": 18.78
+          },
+          {
+            "hex": "#9f6743",
+            "weight": 17.65
+          },
+          {
+            "hex": "#eadbc9",
+            "weight": 14.65
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 57678321,
+    "budget": 25000000,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 2039,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Éclair de lune",
+    "titre_en": "Moonstruck",
+    "titre_ja": "月の輝く夜に",
+    "titre_original": "Moonstruck",
+    "date_sortie": "1987-12-16",
+    "genres": [
+      "Comédie",
+      "Drame",
+      "Romance"
+    ],
+    "duree_minutes": 101,
+    "realisateur": "Norman Jewison",
+    "langue_origine": "en",
+    "note_moyenne": 6.843,
+    "popularite": 3.5591,
+    "resume_fr": "Alors que son mariage avec un vieil ami approche, elle rencontre son frère et tombe désespérément amoureuse de ce dernier ! Son dilemme et une famille aussi passionnée que drôlement excentrique contribuent à un film absolument inoubliable.",
+    "resume_en": "37-year-old Italian-American widow Loretta Castorini believes she is unlucky in love, and so accepts a marriage proposal from her boyfriend Johnny, even though she doesn't love him. When she meets his estranged younger brother Ronny, an emotional and passionate man, she finds herself drawn to him. She tries to resist, but Ronny, who blames his brother for the loss of his hand, has no scruples about aggressively pursuing her while Johnny is out of the country. As Loretta falls for Ronny, she learns that she's not the only one in her family with a secret romance.",
+    "resume_ja": "ニューヨークのダウンタウンに住むロレッタを中心に、人の心を狂わす満月の夜に起こるイタリア人一家のさまざまな出来事をユーモアを交えて描くドラマ。この作品でシェールはオスカーに輝いた。",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=JfPdrRHXfGo",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=MN3sPq9RJKM",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/rd4YPtjB2JIx7fxy4YYSRYqTAO2.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/rd4YPtjB2JIx7fxy4YYSRYqTAO2.jpg",
+        "palette": [
+          {
+            "hex": "#020202",
+            "weight": 73.93
+          },
+          {
+            "hex": "#f6f3ee",
+            "weight": 13.64
+          },
+          {
+            "hex": "#34282c",
+            "weight": 7.01
+          },
+          {
+            "hex": "#ad6c4c",
+            "weight": 3.11
+          },
+          {
+            "hex": "#817d7c",
+            "weight": 2.32
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/hH5mm3A5r1Bw8uBAJXbAtJxBpPB.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/hH5mm3A5r1Bw8uBAJXbAtJxBpPB.jpg",
+        "palette": [
+          {
+            "hex": "#050609",
+            "weight": 59.9
+          },
+          {
+            "hex": "#fcfcfb",
+            "weight": 26.87
+          },
+          {
+            "hex": "#4e4543",
+            "weight": 6.24
+          },
+          {
+            "hex": "#919188",
+            "weight": 3.89
+          },
+          {
+            "hex": "#db8f53",
+            "weight": 3.11
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/3omQoakPDhUHavvl66VSAU3d1kk.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/3omQoakPDhUHavvl66VSAU3d1kk.jpg",
+        "palette": [
+          {
+            "hex": "#1b1411",
+            "weight": 33.67
+          },
+          {
+            "hex": "#d19d64",
+            "weight": 23.04
+          },
+          {
+            "hex": "#543a2c",
+            "weight": 17.91
+          },
+          {
+            "hex": "#965f3e",
+            "weight": 17.31
+          },
+          {
+            "hex": "#a78b75",
+            "weight": 8.07
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/mhcpFoPujD7DKyNSjn0PqTd9soY.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/mhcpFoPujD7DKyNSjn0PqTd9soY.jpg",
+        "palette": [
+          {
+            "hex": "#ecedf4",
+            "weight": 43.03
+          },
+          {
+            "hex": "#090809",
+            "weight": 18.8
+          },
+          {
+            "hex": "#95a1b3",
+            "weight": 17.71
+          },
+          {
+            "hex": "#113f7e",
+            "weight": 17.39
+          },
+          {
+            "hex": "#b17c60",
+            "weight": 3.07
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/kb5aX2cyEvtVHKI3b7IBZ1u1311.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/kb5aX2cyEvtVHKI3b7IBZ1u1311.jpg",
+        "palette": [
+          {
+            "hex": "#030204",
+            "weight": 51.71
+          },
+          {
+            "hex": "#f4f2ec",
+            "weight": 25.09
+          },
+          {
+            "hex": "#1d192b",
+            "weight": 10.68
+          },
+          {
+            "hex": "#64575a",
+            "weight": 6.49
+          },
+          {
+            "hex": "#b79b8c",
+            "weight": 6.03
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/xmK7CWzkRpMEP1OohkFlhDPGSsJ.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/xmK7CWzkRpMEP1OohkFlhDPGSsJ.jpg",
+        "palette": [
+          {
+            "hex": "#060609",
+            "weight": 58.83
+          },
+          {
+            "hex": "#fbfbfa",
+            "weight": 26.71
+          },
+          {
+            "hex": "#433938",
+            "weight": 7.03
+          },
+          {
+            "hex": "#bf875b",
+            "weight": 3.81
+          },
+          {
+            "hex": "#838281",
+            "weight": 3.62
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/ghsXeGutDrPGSqRpBFpYS3aiZBQ.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/ghsXeGutDrPGSqRpBFpYS3aiZBQ.jpg",
+        "palette": [
+          {
+            "hex": "#0e1117",
+            "weight": 40.65
+          },
+          {
+            "hex": "#e3ebed",
+            "weight": 20.91
+          },
+          {
+            "hex": "#33729d",
+            "weight": 19.97
+          },
+          {
+            "hex": "#4f403c",
+            "weight": 9.82
+          },
+          {
+            "hex": "#ba8b6a",
+            "weight": 8.65
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 122100000,
+    "budget": 15000000,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 1125,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Dreamgirls",
+    "titre_en": "Dreamgirls",
+    "titre_ja": "ドリームガールズ",
+    "titre_original": "Dreamgirls",
+    "date_sortie": "2006-12-25",
+    "genres": [
+      "Drame",
+      "Musique"
+    ],
+    "duree_minutes": 130,
+    "realisateur": "Bill Condon",
+    "langue_origine": "en",
+    "note_moyenne": 6.7,
+    "popularite": 4.3965,
+    "resume_fr": "Dreamgirls est un drame musical américain de 2006 écrit et réalisé par Bill Condon. Le film est l'adaptation de la comédie musicale de Broadway du même nom, qui s'inspirait elle-même de la vie et du parcours d'un célèbre groupe féminin de la Motown : The Supremes.  L'action de Dreamgirls débute dans la première moitié des turbulentes sixties et suit jusqu'au milieu des années 70 l'ascension d'un trio de chanteuses composé d'Effie, Deena et Lorrell. À l'occasion d'un concours de chant, ces jeunes et prometteuses \"Dreamettes\" sont repérées par l'ambitieux manager Curtis Taylor Jr...",
+    "resume_en": "A trio of female soul singers cross over to the pop charts in the early 1960s, facing their own personal struggles along the way.",
+    "resume_ja": "1960年代のデトロイト。ライブハウスでディーナ、エフィ、ローレルの「ドリーメッツ」がライブハウスの出演を賭けてオーディションを受けていた。その三人に目をつけたのが中古車ディーラーでジェームス“サンダー”アーリーのプロデューサーであるカーティス・テイラー・ジュニアだった。彼はジミーの女癖の悪さからバックコーラスを失い、探していたのだがドリーメッツの声を聞き、週500ドルで彼女たちを雇う。",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=9gsl55lkNbE",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=DTgGuFOh2M0",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/3L5Ag5zjqCETe6gEiAWBNB809CG.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/3L5Ag5zjqCETe6gEiAWBNB809CG.jpg",
+        "palette": [
+          {
+            "hex": "#080304",
+            "weight": 40.08
+          },
+          {
+            "hex": "#74191a",
+            "weight": 22.81
+          },
+          {
+            "hex": "#451012",
+            "weight": 17.19
+          },
+          {
+            "hex": "#ce2d40",
+            "weight": 14.94
+          },
+          {
+            "hex": "#e0918e",
+            "weight": 4.99
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/xSHWc5oh6s8SgtHajcnpFYk6DLx.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/xSHWc5oh6s8SgtHajcnpFYk6DLx.jpg",
+        "palette": [
+          {
+            "hex": "#120000",
+            "weight": 38.46
+          },
+          {
+            "hex": "#360302",
+            "weight": 27.89
+          },
+          {
+            "hex": "#7d0c0c",
+            "weight": 14.75
+          },
+          {
+            "hex": "#d93423",
+            "weight": 14.55
+          },
+          {
+            "hex": "#f3c1a2",
+            "weight": 4.35
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/yAmj1PqbvMBZhVOkhywq9A9IpSc.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/yAmj1PqbvMBZhVOkhywq9A9IpSc.jpg",
+        "palette": [
+          {
+            "hex": "#e7ebf0",
+            "weight": 51.83
+          },
+          {
+            "hex": "#a5ceea",
+            "weight": 16.36
+          },
+          {
+            "hex": "#409ad3",
+            "weight": 11.7
+          },
+          {
+            "hex": "#1c161e",
+            "weight": 11.41
+          },
+          {
+            "hex": "#1a5496",
+            "weight": 8.7
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/sG5JyOj8Spe13QkNJMH8b5kzQUh.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/sG5JyOj8Spe13QkNJMH8b5kzQUh.jpg",
+        "palette": [
+          {
+            "hex": "#210202",
+            "weight": 54.46
+          },
+          {
+            "hex": "#6d080a",
+            "weight": 18.38
+          },
+          {
+            "hex": "#d53423",
+            "weight": 15.97
+          },
+          {
+            "hex": "#2f66a8",
+            "weight": 6.67
+          },
+          {
+            "hex": "#eac6b3",
+            "weight": 4.52
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/vNU0DxNBv4ElqD861a7sYNuUEhq.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/vNU0DxNBv4ElqD861a7sYNuUEhq.jpg",
+        "palette": [
+          {
+            "hex": "#e6eaf0",
+            "weight": 52.53
+          },
+          {
+            "hex": "#86c0e5",
+            "weight": 21.09
+          },
+          {
+            "hex": "#2375b9",
+            "weight": 13.7
+          },
+          {
+            "hex": "#1d1617",
+            "weight": 8.02
+          },
+          {
+            "hex": "#19274e",
+            "weight": 4.66
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/pzzKf6F1Nk4DdnqY7IjcWdbDK9K.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/pzzKf6F1Nk4DdnqY7IjcWdbDK9K.jpg",
+        "palette": [
+          {
+            "hex": "#260954",
+            "weight": 28.38
+          },
+          {
+            "hex": "#572b4a",
+            "weight": 19.73
+          },
+          {
+            "hex": "#b5571e",
+            "weight": 19.65
+          },
+          {
+            "hex": "#e26d0d",
+            "weight": 16.17
+          },
+          {
+            "hex": "#834036",
+            "weight": 16.07
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/aFcTh5cdKESoQ521S2uYOKeDfRL.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/aFcTh5cdKESoQ521S2uYOKeDfRL.jpg",
+        "palette": [
+          {
+            "hex": "#170e13",
+            "weight": 39.08
+          },
+          {
+            "hex": "#e3443f",
+            "weight": 27.1
+          },
+          {
+            "hex": "#711f25",
+            "weight": 11.83
+          },
+          {
+            "hex": "#849eb7",
+            "weight": 11.19
+          },
+          {
+            "hex": "#fbc966",
+            "weight": 10.8
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/7I1iBGvViBeoImaPLGtLOtITksU.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/7I1iBGvViBeoImaPLGtLOtITksU.jpg",
+        "palette": [
+          {
+            "hex": "#090404",
+            "weight": 38.94
+          },
+          {
+            "hex": "#4d1e1d",
+            "weight": 24.3
+          },
+          {
+            "hex": "#751918",
+            "weight": 17.79
+          },
+          {
+            "hex": "#d12f41",
+            "weight": 11.87
+          },
+          {
+            "hex": "#d38b7b",
+            "weight": 7.1
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/5j9OgfxuCKRVxELtbztFj5KYW8f.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/5j9OgfxuCKRVxELtbztFj5KYW8f.jpg",
+        "palette": [
+          {
+            "hex": "#1e1116",
+            "weight": 34.27
+          },
+          {
+            "hex": "#de3b49",
+            "weight": 27.06
+          },
+          {
+            "hex": "#73182e",
+            "weight": 18.04
+          },
+          {
+            "hex": "#f9c372",
+            "weight": 10.81
+          },
+          {
+            "hex": "#85adc3",
+            "weight": 9.81
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 154937680,
+    "budget": 70000000,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 993784,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Lisa Frankenstein",
+    "titre_en": "Lisa Frankenstein",
+    "titre_ja": "リサ･フランケンシュタイン",
+    "titre_original": "Lisa Frankenstein",
+    "date_sortie": "2024-02-07",
+    "genres": [
+      "Horreur",
+      "Comédie",
+      "Romance"
+    ],
+    "duree_minutes": 102,
+    "realisateur": "Zelda Williams",
+    "langue_origine": "en",
+    "note_moyenne": 6.4,
+    "popularite": 3.5146,
+    "resume_fr": "Une histoire d'amour et d'horreur de la scénariste acclamée Diablo Cody à propos d'une adolescente incomprise et de son petit ami, un charmant cadavre. Après que des circonstances horriblement amusantes ont ramené ce dernier à la vie, les deux amoureux entament une aventure meurtrière à la poursuite de l'amour, du bonheur… et de quelques membres manquants en chemin.",
+    "resume_en": "In 1989, a misunderstood teenager has a high school crush — who just happens to be a handsome corpse! After a set of playfully horrific circumstances bring him back to life, the two embark on a murderous journey to find love, happiness…and a few missing body parts along the way.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=qBIoCzeuF2M",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=NIm_DkLGAk4",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/hI2BwM21s2XDRKySWoMDfRUPm6i.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/hI2BwM21s2XDRKySWoMDfRUPm6i.jpg",
+        "palette": [
+          {
+            "hex": "#150f11",
+            "weight": 64.85
+          },
+          {
+            "hex": "#6b253f",
+            "weight": 16.91
+          },
+          {
+            "hex": "#42525e",
+            "weight": 6.91
+          },
+          {
+            "hex": "#5abab2",
+            "weight": 6.47
+          },
+          {
+            "hex": "#bc9dad",
+            "weight": 4.86
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/5o5mVkqurSolJD7wYw1ChHDCT5D.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/5o5mVkqurSolJD7wYw1ChHDCT5D.jpg",
+        "palette": [
+          {
+            "hex": "#3d292d",
+            "weight": 33.01
+          },
+          {
+            "hex": "#7c3131",
+            "weight": 24.09
+          },
+          {
+            "hex": "#ce6048",
+            "weight": 23.16
+          },
+          {
+            "hex": "#694fa3",
+            "weight": 12.85
+          },
+          {
+            "hex": "#adafc4",
+            "weight": 6.89
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/gNWV0WLLIv0Qju70boyCS29XyVY.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/gNWV0WLLIv0Qju70boyCS29XyVY.jpg",
+        "palette": [
+          {
+            "hex": "#131013",
+            "weight": 67.45
+          },
+          {
+            "hex": "#3e1a27",
+            "weight": 13.27
+          },
+          {
+            "hex": "#7d2a4e",
+            "weight": 7.01
+          },
+          {
+            "hex": "#60b1ab",
+            "weight": 6.46
+          },
+          {
+            "hex": "#987d90",
+            "weight": 5.81
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/mdPnNWU05ivcVp0rF2Dv9n5Maf4.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/mdPnNWU05ivcVp0rF2Dv9n5Maf4.jpg",
+        "palette": [
+          {
+            "hex": "#161215",
+            "weight": 53.37
+          },
+          {
+            "hex": "#64213b",
+            "weight": 19.29
+          },
+          {
+            "hex": "#60c8b9",
+            "weight": 11.55
+          },
+          {
+            "hex": "#25534f",
+            "weight": 9.05
+          },
+          {
+            "hex": "#a48197",
+            "weight": 6.73
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/7Pm0hYthiHVmTO4MCuP4mWfrJIa.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/7Pm0hYthiHVmTO4MCuP4mWfrJIa.jpg",
+        "palette": [
+          {
+            "hex": "#482a2d",
+            "weight": 39.25
+          },
+          {
+            "hex": "#b65141",
+            "weight": 34.58
+          },
+          {
+            "hex": "#764dac",
+            "weight": 9.58
+          },
+          {
+            "hex": "#82b9b5",
+            "weight": 9.4
+          },
+          {
+            "hex": "#63629a",
+            "weight": 7.19
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/jAW7ZdIm4HLKB3g15uMOWYNdU8r.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/jAW7ZdIm4HLKB3g15uMOWYNdU8r.jpg",
+        "palette": [
+          {
+            "hex": "#040204",
+            "weight": 46.03
+          },
+          {
+            "hex": "#ca0293",
+            "weight": 28.31
+          },
+          {
+            "hex": "#940368",
+            "weight": 21.38
+          },
+          {
+            "hex": "#4ec6b0",
+            "weight": 2.41
+          },
+          {
+            "hex": "#1f6556",
+            "weight": 1.87
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/5qYGNHUNci9lBVRnCvoa5yjksSR.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/5qYGNHUNci9lBVRnCvoa5yjksSR.jpg",
+        "palette": [
+          {
+            "hex": "#030102",
+            "weight": 50.69
+          },
+          {
+            "hex": "#cb0294",
+            "weight": 25.19
+          },
+          {
+            "hex": "#950468",
+            "weight": 20.47
+          },
+          {
+            "hex": "#54b3a2",
+            "weight": 1.95
+          },
+          {
+            "hex": "#274f48",
+            "weight": 1.71
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/xAzIDPqHD451ciAomhg90SsXSn9.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/xAzIDPqHD451ciAomhg90SsXSn9.jpg",
+        "palette": [
+          {
+            "hex": "#151214",
+            "weight": 56.14
+          },
+          {
+            "hex": "#60213a",
+            "weight": 17.8
+          },
+          {
+            "hex": "#71d6c7",
+            "weight": 10.13
+          },
+          {
+            "hex": "#366d6a",
+            "weight": 9.53
+          },
+          {
+            "hex": "#aa8196",
+            "weight": 6.4
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/8Kvm6ykr8ZDek4IStVIger7KgFy.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/8Kvm6ykr8ZDek4IStVIger7KgFy.jpg",
+        "palette": [
+          {
+            "hex": "#181115",
+            "weight": 49.57
+          },
+          {
+            "hex": "#6a203c",
+            "weight": 21.95
+          },
+          {
+            "hex": "#5ec4b6",
+            "weight": 11.38
+          },
+          {
+            "hex": "#274e4b",
+            "weight": 9.94
+          },
+          {
+            "hex": "#a9899e",
+            "weight": 7.15
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 9927714,
+    "budget": 13400000,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
     "id": 345920,
     "est_serie": false,
     "type_media": "movie",
@@ -239559,7 +240655,7 @@
     "realisateur": "Jon Watts",
     "langue_origine": "en",
     "note_moyenne": 7.9,
-    "popularite": 39.61,
+    "popularite": 42.88,
     "resume_fr": "Après les événements liés à l'affrontement avec Mysterio, l'identité secrète de Spider-Man a été révélée. Il est poursuivi par le gouvernement américain, qui l'accuse du meurtre de Mysterio, et traqué par les médias. Cet événement a également des conséquences terribles sur la vie de sa petite-amie M.J. et de son meilleur ami Ned. Désemparé, Peter Parker demande alors de l'aide au docteur Strange. Ce dernier lance un sort pour que tout le monde oublie que Peter est Spider-Man. Mais les choses ne se passent pas comme prévu, et cette action altère la stabilité de l'espace-temps. Cela ouvre le « multivers », un concept terrifiant dont ils ne savent quasiment rien...",
     "resume_en": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero. When he asks for help from Doctor Strange the stakes become even more dangerous, forcing him to discover what it truly means to be Spider-Man.",
     "resume_ja": "倒した敵の暴露により、世間から悪評を受けるスパイダーマン。自分の正体が知られていない世界に戻りたいと思うようになった彼は、友人のドクター・ストレンジに助けを求める。やがて魔法の力で、彼は違う世界線で2つの人生を同時に歩み始める",
@@ -239817,7 +240913,7 @@
     "budget": 200000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 23615
+    "vote_count": 23652
   },
   {
     "id": 1368166,
@@ -1044818,8 +1045914,8 @@
     "duree_minutes": 106,
     "realisateur": "Philippe Le Guay",
     "langue_origine": "fr",
-    "note_moyenne": 6.76,
-    "popularite": 1.48,
+    "note_moyenne": 6.77,
+    "popularite": 2.26,
     "revenue": 0,
     "budget": 0,
     "resume_fr": "Paris, années 60. Depuis des générations, la famille Joubert vit dans un grand appartement du 16ème arrondissement. Jean-Louis est marié à Suzanne et exerce sans grande conviction le métier d'agent de change. Il ne sait pas que tout au dessus de sa tête, au sixième étage, vit une colonie d'Espagnoles, venues travailler dans le quartier comme femmes de ménage. L'arrivée de Maria, qui vient d'être engagée chez les Joubert, va permettre à Jean-Louis de découvrir la présence de ces Espagnoles. Grâce à leur bonne humeur et leur énergie, Jean-Louis va se laisser aller et goûter les plaisirs simples de la vie. Il n'en faut pas davantage pour que son univers bascule pour de bon…",
@@ -1044995,7 +1046091,7 @@
     "saisons": [],
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 426
+    "vote_count": 429
   },
   {
     "id": 24192,
@@ -1158124,8 +1159220,8 @@
     "duree_minutes": 134,
     "realisateur": "Mikhail Vaynberg",
     "langue_origine": "ru",
-    "note_moyenne": 7.8,
-    "popularite": 39.97,
+    "note_moyenne": 7.89,
+    "popularite": 23.51,
     "resume_fr": "Polina, une lycéenne, est sauvée du harcèlement dans son nouveau lycée et conclut un pacte avec Bars, le principal harceleur : il doit faire semblant d'être son petit ami et la protéger, et elle doit obéir à tout ce qu'il lui dit. Au fil de ce jeu, le couple développe de véritables sentiments, mais sa famille et ses camarades de classe ont de bonnes raisons de vouloir séparer les amoureux.",
     "resume_en": "High school student Polina is saved from bullying at her new school and makes a deal with the main bully Bars: he must pretend to be her boyfriend and protect her, and she must do everything he says. During this game, the couple develops real feelings, but her family and classmates have reasons to separate the lovers.",
     "resume_ja": "",
@@ -1158329,7 +1159425,7 @@
     "budget": 3716000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 234
+    "vote_count": 237
   },
   {
     "id": 1127384,
@@ -1167742,8 +1168838,8 @@
     "duree_minutes": 160,
     "realisateur": "Na Hong-jin",
     "langue_origine": "ko",
-    "note_moyenne": 6.86,
-    "popularite": 227.6,
+    "note_moyenne": 6.91,
+    "popularite": 129.83,
     "resume_fr": "Alors que les secours sont mobilisés ailleurs et que toute communication est interrompue, les habitants de Hope doivent faire face seuls à une menace grandissante. Tandis que certains tentent de protéger le village, d’autres s’aventurent dans la montagne… mais deviennent à leur tour des proies. L’ignorance et la peur déclenchent une spirale incontrôlable aux conséquences dévastatrices.",
     "resume_en": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
     "resume_ja": "",
@@ -1167974,7 +1169070,7 @@
     "budget": 40000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 767
+    "vote_count": 813
   },
   {
     "id": 1367220,
@@ -1171833,8 +1172929,8 @@
     "duree_minutes": 82,
     "realisateur": "Rhys Frake-Waterfield",
     "langue_origine": "en",
-    "note_moyenne": 6.25,
-    "popularite": 44.75,
+    "note_moyenne": 6.32,
+    "popularite": 17.7,
     "resume_fr": "Cette sombre réimagination de Pinocchio explore la nature inquiétante de la marionnette emblématique, brouillant les frontières entre réalité et fantaisie.",
     "resume_en": "Influenced by a sinister Cricket and created by Geppetto, Pinocchio launches a violent crusade to carve himself into a real boy like his brother James, one piece at a time.",
     "resume_ja": "",
@@ -1172092,7 +1173188,7 @@
     "budget": 500000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 180
+    "vote_count": 185
   },
   {
     "id": 1397485,
@@ -1175997,7 +1177093,7 @@
     "realisateur": "Nitesh Tiwari",
     "langue_origine": "hi",
     "note_moyenne": 7.4,
-    "popularite": 127.03,
+    "popularite": 74.88,
     "resume_fr": "",
     "resume_en": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
     "resume_ja": "",
@@ -1176093,7 +1177189,7 @@
     "budget": 260000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 72
+    "vote_count": 79
   },
   {
     "id": 1469342,
@@ -1176367,7 +1177463,7 @@
     "realisateur": "Louis Leterrier",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 4.53,
+    "popularite": 4.9,
     "resume_fr": "Onzième et dernier volet de la saga Fast & Furious.",
     "resume_en": "The eleventh and final installment in The Fast Saga. Plot TBA.",
     "resume_ja": "",
@@ -1184548,7 +1185644,7 @@
     "realisateur": "Zach Cregger",
     "langue_origine": "en",
     "note_moyenne": 7.53,
-    "popularite": 288.29,
+    "popularite": 156.77,
     "resume_fr": "Bryan, un coursier médical, est en train d'effectuer une livraison lorsqu'une épidémie soudaine se déclare, le forçant à lutter pour sa survie.",
     "resume_en": "Bryan, a medical courier, is in the process of making a delivery when a sudden outbreak occurs, forcing him to fight for survival.",
     "resume_ja": "ある医療品の配送を請け負った男を襲う、地獄の一夜。\r 男は、己の命運を懸けた壮絶なサバイバルを余儀なくされる…",
@@ -1184779,7 +1185875,7 @@
     "budget": 80000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 2505
+    "vote_count": 2680
   },
   {
     "id": 1398655,
@@ -1184997,7 +1186093,7 @@
     "realisateur": "Anthony Russo",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 9.82,
+    "popularite": 12.29,
     "resume_fr": "Adaptation de Secret Wars de Jim Shooter et un prochain film de la phase 6 du Marvel Cinematic Universe qui conclura la saga du multivers.",
     "resume_en": "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU) and the finale of The Multiverse Saga. Plot TBA.",
     "resume_ja": "",
@@ -1197813,7 +1198909,7 @@
     "realisateur": "Jeremy Wiles",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 1.54,
+    "popularite": 1.07,
     "resume_fr": "Une femme est emprisonnée pour le crime de son mari et sa seule issue est de résoudre les énigmes de son passé mystérieux.",
     "resume_en": "Jailed for her husband's crime, a woman discovers that her only way out is to solve riddles from her mysterious past.",
     "resume_ja": "",
@@ -1199673,8 +1200769,8 @@
     "duree_minutes": 100,
     "realisateur": "Peter Spierig",
     "langue_origine": "en",
-    "note_moyenne": 7.25,
-    "popularite": 111.24,
+    "note_moyenne": 7.22,
+    "popularite": 60.02,
     "resume_fr": "Submergée par la mort de sa sœur Hunter, Jax se connecte avec Luce, l'amie intrépide de Hunter. Pour guérir, ils tentent la tristement célèbre promenade en planches du mont Kwan en Thaïlande. Après qu'un éboulement soudain les ait laissés bloqués sur une planche fragile à 3 000 pieds dans les airs, Jax doit affronter ses peurs les plus profondes et se battre pour survivre afin de trouver une solution.",
     "resume_en": "On a perilous climb across Thailand's Mount Kwan, two climbers become trapped thousands of feet above the ground, where vertigo-inducing heights, sheer exposure, and impossible odds turn every moment into a fight for survival.",
     "resume_ja": "",
@@ -1199824,7 +1200920,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 877
+    "vote_count": 924
   },
   {
     "id": 1278162,
@@ -1200042,8 +1201138,8 @@
     "duree_minutes": 0,
     "realisateur": "Ti West",
     "langue_origine": "en",
-    "note_moyenne": 7.51,
-    "popularite": 99.57,
+    "note_moyenne": 7.52,
+    "popularite": 56.64,
     "resume_fr": "Ebenezer Scrooge est un vieil homme avare, pingre et solitaire. Bien évidemment, il déteste et méprise Noël et tout ce qui engendre le bonheur. C'est alors qu'il reçoit la visite du fantôme d'un ancien associé ainsi que par les esprits de Noëls du passé, du présent et du futur.",
     "resume_en": "Tale of an elderly miser, Ebenezer Scrooge, who embarks on a supernatural journey after being visited by the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come, forcing him to confront his past and fight for a second chance at happiness.",
     "resume_ja": "",
@@ -1200274,7 +1201370,7 @@
     "budget": 38000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 167
+    "vote_count": 230
   },
   {
     "id": 579974,
@@ -1208396,7 +1209492,7 @@
     "realisateur": "Ryan Coogler",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 2.39,
+    "popularite": 2.26,
     "resume_fr": "",
     "resume_en": "T'Challa's son, T'Challa, comes of age with eyes on the crown of Wakanda.",
     "resume_ja": "",
@@ -1217273,7 +1218369,7 @@
     "realisateur": "Walt Dohrn",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 6.46,
+    "popularite": 8.21,
     "resume_fr": "La suite de Shrek 4 : Il était une fin...",
     "resume_en": "Shrek and Donkey team up for another whirlwind, big-city adventure.",
     "resume_ja": "",
@@ -1222669,8 +1223765,8 @@
     "duree_minutes": 0,
     "realisateur": "David Ayer",
     "langue_origine": "en",
-    "note_moyenne": 7.85,
-    "popularite": 391.39,
+    "note_moyenne": 7.94,
+    "popularite": 207.8,
     "resume_fr": "Un ancien membre des forces spéciales de la marine de guerre des États-Unis, les SEAL, se perd avec son berger allemand de combat au milieu de l'Alaska. Marqué par un trouble de stress post-traumatique, il va devoir survivre avec l'aide de son chien et d’un guide local qui le prévient des dangers mortels de cette zone désertique.",
     "resume_en": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
     "resume_ja": "",
@@ -1222820,7 +1223916,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 1167
+    "vote_count": 1335
   },
   {
     "id": 1300926,
@@ -1222842,7 +1223938,7 @@
     "realisateur": "John Rice",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 9.84,
+    "popularite": 10.92,
     "resume_fr": "",
     "resume_en": "Red faces his greatest challenge yet… surviving fatherhood while saving the world.",
     "resume_ja": "",
@@ -1232326,7 +1233422,7 @@
     "realisateur": "Jeff Fowler",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 9.53,
+    "popularite": 9.66,
     "resume_fr": "",
     "resume_en": "Sonic the Hedgehog, joined by a new hero named Amy, faces a new technological nemesis known as Metal Sonic.",
     "resume_ja": "",
@@ -1247063,351 +1248159,6 @@
           {
             "hex": "#b06851",
             "weight": 7.61
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 0,
-    "budget": 0,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 809088,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": false,
-    "est_anime": false,
-    "titre": "විජය කුවේණි",
-    "titre_en": "Vijaya Kuweni",
-    "titre_ja": "විජය කුවේණි",
-    "titre_original": "විජය කුවේණි",
-    "date_sortie": "2012-05-06",
-    "genres": [
-      "Histoire",
-      "Romance"
-    ],
-    "duree_minutes": 138,
-    "realisateur": "Sugath Samarakoon",
-    "langue_origine": "si",
-    "note_moyenne": 0.0,
-    "popularite": 7.0249,
-    "resume_fr": "",
-    "resume_en": "The legends of Ceylon's first king and his yaksha clan queen.",
-    "resume_ja": "",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": null,
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/3mU2lgRGx53hwGfQD8hS92tAa2o.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/3mU2lgRGx53hwGfQD8hS92tAa2o.jpg",
-        "palette": [
-          {
-            "hex": "#b82706",
-            "weight": 34.2
-          },
-          {
-            "hex": "#6c1a0d",
-            "weight": 26.4
-          },
-          {
-            "hex": "#1a0c08",
-            "weight": 20.17
-          },
-          {
-            "hex": "#c78533",
-            "weight": 12.81
-          },
-          {
-            "hex": "#c7ad8d",
-            "weight": 6.41
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 0,
-    "budget": 0,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 364556,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": false,
-    "est_anime": false,
-    "titre": "寡妇村",
-    "titre_en": "The Village of Widows",
-    "titre_ja": "寡妇村",
-    "titre_original": "寡妇村",
-    "date_sortie": "1989-01-01",
-    "genres": [],
-    "duree_minutes": 83,
-    "realisateur": "王进",
-    "langue_origine": "zh",
-    "note_moyenne": 7.0,
-    "popularite": 6.8909,
-    "resume_fr": "",
-    "resume_en": "In 1949, a small Chinese fishing village populated almost entirely by women awaits the establishment of a government by the newly victorious communist regime. In addition to other worries, the villagers wonder how the government will react to their traditional customs, which decree that wives may only see their husbands three times a year, and the circumstances under which they are permitted to become pregant are very limited. In addition, those who are caught violating these rules are drowned. The almost exclusively female population of the village is explained by the fact that most of the male population died during an ocean storm. Winner of the Hundred Flowers Award for Best Film in 1989",
-    "resume_ja": "",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": null,
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "textless",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/hMPw7GTczssvBmzEVYCK0ryZ44h.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/hMPw7GTczssvBmzEVYCK0ryZ44h.jpg",
-        "palette": [
-          {
-            "hex": "#e9f1e8",
-            "weight": 40.16
-          },
-          {
-            "hex": "#4c423c",
-            "weight": 27.63
-          },
-          {
-            "hex": "#bc8a6a",
-            "weight": 14.31
-          },
-          {
-            "hex": "#84868a",
-            "weight": 12.83
-          },
-          {
-            "hex": "#db5326",
-            "weight": 5.07
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/pmrxzm2zsFxawqQFeh5KacWQYhT.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/pmrxzm2zsFxawqQFeh5KacWQYhT.jpg",
-        "palette": [
-          {
-            "hex": "#332f2c",
-            "weight": 41.09
-          },
-          {
-            "hex": "#715146",
-            "weight": 21.65
-          },
-          {
-            "hex": "#747476",
-            "weight": 19.27
-          },
-          {
-            "hex": "#d2ac9d",
-            "weight": 12.09
-          },
-          {
-            "hex": "#a24865",
-            "weight": 5.91
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 0,
-    "budget": 0,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 773543,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": false,
-    "est_anime": false,
-    "titre": "Соври мне правду",
-    "titre_en": "Fib the Truth",
-    "titre_ja": "Соври мне правду",
-    "titre_original": "Соври мне правду",
-    "date_sortie": "2021-09-09",
-    "genres": [
-      "Drame",
-      "Thriller"
-    ],
-    "duree_minutes": 89,
-    "realisateur": "Ольга Акатьева",
-    "langue_origine": "ru",
-    "note_moyenne": 5.8,
-    "popularite": 6.8778,
-    "resume_fr": "",
-    "resume_en": "A couple in love spends time away from civilization, but the sudden arrivals of the younger sister and then the girl's ex-boyfriend violate the country idyll.",
-    "resume_ja": "",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": null,
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/fPUI4KHQKggOdJg9YIBCFEecuU5.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/fPUI4KHQKggOdJg9YIBCFEecuU5.jpg",
-        "palette": [
-          {
-            "hex": "#160406",
-            "weight": 39.61
-          },
-          {
-            "hex": "#4d291a",
-            "weight": 22.26
-          },
-          {
-            "hex": "#9e613d",
-            "weight": 15.19
-          },
-          {
-            "hex": "#48050a",
-            "weight": 14.25
-          },
-          {
-            "hex": "#d5b490",
-            "weight": 8.7
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/nNJyvZcFahisBNWedYASMHuONtC.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/nNJyvZcFahisBNWedYASMHuONtC.jpg",
-        "palette": [
-          {
-            "hex": "#fbfbfb",
-            "weight": 67.41
-          },
-          {
-            "hex": "#c8c7c7",
-            "weight": 13.19
-          },
-          {
-            "hex": "#8d8a8a",
-            "weight": 8.42
-          },
-          {
-            "hex": "#565656",
-            "weight": 6.49
-          },
-          {
-            "hex": "#111111",
-            "weight": 4.49
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/yfZ9N0C5Gq4P9k7eSQgjMQopFgm.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/yfZ9N0C5Gq4P9k7eSQgjMQopFgm.jpg",
-        "palette": [
-          {
-            "hex": "#280b0b",
-            "weight": 30.18
-          },
-          {
-            "hex": "#202223",
-            "weight": 22.78
-          },
-          {
-            "hex": "#565245",
-            "weight": 20.57
-          },
-          {
-            "hex": "#af9b8a",
-            "weight": 14.37
-          },
-          {
-            "hex": "#510e11",
-            "weight": 12.1
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/vfB7yV7T6zAwXiMjoZofp2rsLo7.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/vfB7yV7T6zAwXiMjoZofp2rsLo7.jpg",
-        "palette": [
-          {
-            "hex": "#0e040e",
-            "weight": 63.77
-          },
-          {
-            "hex": "#472f26",
-            "weight": 15.53
-          },
-          {
-            "hex": "#8a5f40",
-            "weight": 11.47
-          },
-          {
-            "hex": "#c6aa88",
-            "weight": 6.9
-          },
-          {
-            "hex": "#aaa7a5",
-            "weight": 2.34
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/pDxXp6LyqN41F1U07Yw9inP3UPN.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/pDxXp6LyqN41F1U07Yw9inP3UPN.jpg",
-        "palette": [
-          {
-            "hex": "#0c0305",
-            "weight": 43.57
-          },
-          {
-            "hex": "#3e1513",
-            "weight": 27.68
-          },
-          {
-            "hex": "#9d6440",
-            "weight": 13.97
-          },
-          {
-            "hex": "#d7b897",
-            "weight": 7.46
-          },
-          {
-            "hex": "#701a13",
-            "weight": 7.32
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/4dNDuCP3lcg4Wi44QxlJsoxeJBx.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/4dNDuCP3lcg4Wi44QxlJsoxeJBx.jpg",
-        "palette": [
-          {
-            "hex": "#0b0205",
-            "weight": 42.74
-          },
-          {
-            "hex": "#370a0a",
-            "weight": 22.55
-          },
-          {
-            "hex": "#643322",
-            "weight": 15.78
-          },
-          {
-            "hex": "#aa673f",
-            "weight": 11.43
-          },
-          {
-            "hex": "#d5b696",
-            "weight": 7.5
           }
         ]
       }

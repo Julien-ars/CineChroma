@@ -1,5 +1,350 @@
 [
   {
+    "id": 809088,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "විජය කුවේණි",
+    "titre_en": "Vijaya Kuweni",
+    "titre_ja": "විජය කුවේණි",
+    "titre_original": "විජය කුවේණි",
+    "date_sortie": "2012-05-06",
+    "genres": [
+      "Histoire",
+      "Romance"
+    ],
+    "duree_minutes": 138,
+    "realisateur": "Sugath Samarakoon",
+    "langue_origine": "si",
+    "note_moyenne": 0.0,
+    "popularite": 7.0249,
+    "resume_fr": "",
+    "resume_en": "The legends of Ceylon's first king and his yaksha clan queen.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": null,
+    "bande_annonce_url_en": null,
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/3mU2lgRGx53hwGfQD8hS92tAa2o.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/3mU2lgRGx53hwGfQD8hS92tAa2o.jpg",
+        "palette": [
+          {
+            "hex": "#b82706",
+            "weight": 34.2
+          },
+          {
+            "hex": "#6c1a0d",
+            "weight": 26.4
+          },
+          {
+            "hex": "#1a0c08",
+            "weight": 20.17
+          },
+          {
+            "hex": "#c78533",
+            "weight": 12.81
+          },
+          {
+            "hex": "#c7ad8d",
+            "weight": 6.41
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 364556,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "寡妇村",
+    "titre_en": "The Village of Widows",
+    "titre_ja": "寡妇村",
+    "titre_original": "寡妇村",
+    "date_sortie": "1989-01-01",
+    "genres": [],
+    "duree_minutes": 83,
+    "realisateur": "王进",
+    "langue_origine": "zh",
+    "note_moyenne": 7.0,
+    "popularite": 6.8909,
+    "resume_fr": "",
+    "resume_en": "In 1949, a small Chinese fishing village populated almost entirely by women awaits the establishment of a government by the newly victorious communist regime. In addition to other worries, the villagers wonder how the government will react to their traditional customs, which decree that wives may only see their husbands three times a year, and the circumstances under which they are permitted to become pregant are very limited. In addition, those who are caught violating these rules are drowned. The almost exclusively female population of the village is explained by the fact that most of the male population died during an ocean storm. Winner of the Hundred Flowers Award for Best Film in 1989",
+    "resume_ja": "",
+    "bande_annonce_url_fr": null,
+    "bande_annonce_url_en": null,
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/hMPw7GTczssvBmzEVYCK0ryZ44h.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/hMPw7GTczssvBmzEVYCK0ryZ44h.jpg",
+        "palette": [
+          {
+            "hex": "#e9f1e8",
+            "weight": 40.16
+          },
+          {
+            "hex": "#4c423c",
+            "weight": 27.63
+          },
+          {
+            "hex": "#bc8a6a",
+            "weight": 14.31
+          },
+          {
+            "hex": "#84868a",
+            "weight": 12.83
+          },
+          {
+            "hex": "#db5326",
+            "weight": 5.07
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/pmrxzm2zsFxawqQFeh5KacWQYhT.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/pmrxzm2zsFxawqQFeh5KacWQYhT.jpg",
+        "palette": [
+          {
+            "hex": "#332f2c",
+            "weight": 41.09
+          },
+          {
+            "hex": "#715146",
+            "weight": 21.65
+          },
+          {
+            "hex": "#747476",
+            "weight": 19.27
+          },
+          {
+            "hex": "#d2ac9d",
+            "weight": 12.09
+          },
+          {
+            "hex": "#a24865",
+            "weight": 5.91
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 773543,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Соври мне правду",
+    "titre_en": "Fib the Truth",
+    "titre_ja": "Соври мне правду",
+    "titre_original": "Соври мне правду",
+    "date_sortie": "2021-09-09",
+    "genres": [
+      "Drame",
+      "Thriller"
+    ],
+    "duree_minutes": 89,
+    "realisateur": "Ольга Акатьева",
+    "langue_origine": "ru",
+    "note_moyenne": 5.8,
+    "popularite": 6.8778,
+    "resume_fr": "",
+    "resume_en": "A couple in love spends time away from civilization, but the sudden arrivals of the younger sister and then the girl's ex-boyfriend violate the country idyll.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": null,
+    "bande_annonce_url_en": null,
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/fPUI4KHQKggOdJg9YIBCFEecuU5.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/fPUI4KHQKggOdJg9YIBCFEecuU5.jpg",
+        "palette": [
+          {
+            "hex": "#160406",
+            "weight": 39.61
+          },
+          {
+            "hex": "#4d291a",
+            "weight": 22.26
+          },
+          {
+            "hex": "#9e613d",
+            "weight": 15.19
+          },
+          {
+            "hex": "#48050a",
+            "weight": 14.25
+          },
+          {
+            "hex": "#d5b490",
+            "weight": 8.7
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/nNJyvZcFahisBNWedYASMHuONtC.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/nNJyvZcFahisBNWedYASMHuONtC.jpg",
+        "palette": [
+          {
+            "hex": "#fbfbfb",
+            "weight": 67.41
+          },
+          {
+            "hex": "#c8c7c7",
+            "weight": 13.19
+          },
+          {
+            "hex": "#8d8a8a",
+            "weight": 8.42
+          },
+          {
+            "hex": "#565656",
+            "weight": 6.49
+          },
+          {
+            "hex": "#111111",
+            "weight": 4.49
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/yfZ9N0C5Gq4P9k7eSQgjMQopFgm.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/yfZ9N0C5Gq4P9k7eSQgjMQopFgm.jpg",
+        "palette": [
+          {
+            "hex": "#280b0b",
+            "weight": 30.18
+          },
+          {
+            "hex": "#202223",
+            "weight": 22.78
+          },
+          {
+            "hex": "#565245",
+            "weight": 20.57
+          },
+          {
+            "hex": "#af9b8a",
+            "weight": 14.37
+          },
+          {
+            "hex": "#510e11",
+            "weight": 12.1
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/vfB7yV7T6zAwXiMjoZofp2rsLo7.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/vfB7yV7T6zAwXiMjoZofp2rsLo7.jpg",
+        "palette": [
+          {
+            "hex": "#0e040e",
+            "weight": 63.77
+          },
+          {
+            "hex": "#472f26",
+            "weight": 15.53
+          },
+          {
+            "hex": "#8a5f40",
+            "weight": 11.47
+          },
+          {
+            "hex": "#c6aa88",
+            "weight": 6.9
+          },
+          {
+            "hex": "#aaa7a5",
+            "weight": 2.34
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/pDxXp6LyqN41F1U07Yw9inP3UPN.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/pDxXp6LyqN41F1U07Yw9inP3UPN.jpg",
+        "palette": [
+          {
+            "hex": "#0c0305",
+            "weight": 43.57
+          },
+          {
+            "hex": "#3e1513",
+            "weight": 27.68
+          },
+          {
+            "hex": "#9d6440",
+            "weight": 13.97
+          },
+          {
+            "hex": "#d7b897",
+            "weight": 7.46
+          },
+          {
+            "hex": "#701a13",
+            "weight": 7.32
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/4dNDuCP3lcg4Wi44QxlJsoxeJBx.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/4dNDuCP3lcg4Wi44QxlJsoxeJBx.jpg",
+        "palette": [
+          {
+            "hex": "#0b0205",
+            "weight": 42.74
+          },
+          {
+            "hex": "#370a0a",
+            "weight": 22.55
+          },
+          {
+            "hex": "#643322",
+            "weight": 15.78
+          },
+          {
+            "hex": "#aa673f",
+            "weight": 11.43
+          },
+          {
+            "hex": "#d5b696",
+            "weight": 7.5
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
     "id": 1476928,
     "est_serie": false,
     "type_media": "movie",
@@ -7452,8 +7797,8 @@
     "duree_minutes": 0,
     "realisateur": "Travis Knight",
     "langue_origine": "en",
-    "note_moyenne": 8.46,
-    "popularite": 63.96,
+    "note_moyenne": 8.5,
+    "popularite": 41.82,
     "resume_fr": "Au-delà des limites de la ville de Portland, il y a le féerique Wildwood. Un lieu où vous n'êtes pas censé y aller, que vous n'êtes même pas censé connaître. Pour retrouver son petit frère venant d'être enlevé, Mac, Prue McKeel et son camarade, Curtis, sont sur le point d'entrer dans ce pays des merveilles...",
     "resume_en": "Prue and her classmate Curtis are drawn into a forbidden magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to save Prue’s kidnapped baby brother, Mac, from the crows led by a mysterious woman named Alexandra.",
     "resume_ja": "",
@@ -7711,7 +8056,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 318
+    "vote_count": 340
   },
   {
     "id": 10026,
@@ -12805,7 +13150,7 @@
     "realisateur": "Inconnu",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 0.81,
+    "popularite": 0.77,
     "resume_fr": "",
     "resume_en": "",
     "resume_ja": "",
@@ -15581,7 +15926,7 @@
     "realisateur": "Bob Persichetti",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 6.55,
+    "popularite": 6.92,
     "resume_fr": "",
     "resume_en": "Hunted by Miguel O'Hara's Spider Society and betrayed by his friends, Miles finds himself in the darkest corners of the Spider-Verse in search of a way home. Knowing that his family has been not only fractured but endangered by his calling, it's a race against the clock for Miles to travel across the wildest reaches of time and space to fight for and reunite everything he holds most dear.",
     "resume_ja": "",
@@ -41288,7 +41633,7 @@
     "realisateur": "Matt Reeves",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 6.38,
+    "popularite": 5.08,
     "resume_fr": "La suite du film The Batman de 2022.",
     "resume_en": "Sequel to the 2022 film The Batman.",
     "resume_ja": "",
@@ -85756,8 +86101,8 @@
     "duree_minutes": 0,
     "realisateur": "Guy Moshe",
     "langue_origine": "en",
-    "note_moyenne": 5.8,
-    "popularite": 101.63,
+    "note_moyenne": 5.78,
+    "popularite": 56.04,
     "resume_fr": "",
     "resume_en": "Disillusioned by the end of the war in Afghanistan, a group of disgraced, war-torn ex-CIA operatives set out to Tehran to take down a life-changing score.",
     "resume_ja": "",
@@ -85880,7 +86225,7 @@
     "budget": 32000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 98
+    "vote_count": 102
   },
   {
     "id": 12093,
@@ -114966,7 +115311,7 @@
     "realisateur": "Robert Eggers",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 7.79,
+    "popularite": 10.71,
     "resume_fr": "",
     "resume_en": "A harrowing tale of devotion, damnation and the devil within.",
     "resume_ja": "",
@@ -125742,8 +126087,8 @@
     "duree_minutes": 119,
     "realisateur": "Takashi Yamazaki",
     "langue_origine": "ja",
-    "note_moyenne": 7.69,
-    "popularite": 110.89,
+    "note_moyenne": 7.6,
+    "popularite": 56.25,
     "resume_fr": "Japon après la Seconde Guerre mondiale, Shikishima Koichi, un ancien pilote kamikaze survit à une rencontre avec Godzilla et souffre de symptômes de stress post-traumatique. Lorsque la créature réapparaît des années plus tard, un groupe de soldats et de vétérans doit s'unir pour vaincre le monstre avant qu'il ne puisse détruire le Japon.",
     "resume_en": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant.",
     "resume_ja": "",
@@ -126001,7 +126346,7 @@
     "budget": 15000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 292
+    "vote_count": 325
   },
   {
     "id": 988716,
@@ -128809,7 +129154,7 @@
     "realisateur": "Grant Sputore",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 4.24,
+    "popularite": 4.4,
     "resume_fr": "",
     "resume_en": "As the sixth installment in the MonsterVerse film series, this movie will delve deeper into the delicate relationship of coexistence and trust between humans and prehistoric behemoths. Meanwhile, the earth-shaking monster storm triggered by the epic clash between Godzilla and Kong, the two guardians of Earth’s ecological balance, will once again sweep across the big screen!",
     "resume_ja": "",
@@ -135340,7 +135685,7 @@
     "realisateur": "James Cameron",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 3.19,
+    "popularite": 2.93,
     "resume_fr": "Le quatrième volet de la saga Avatar.",
     "resume_en": "The fourth installment of the franchise. Plot TBA.",
     "resume_ja": "",
@@ -139610,7 +139955,7 @@
     "realisateur": "Matt Bettinelli-Olpin",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 3.41,
+    "popularite": 3.08,
     "resume_fr": "Universal Pictures vient enfin d’officialiser La Momie 4, avec le retour très attendu de Brendan Fraser et Rachel Weisz.",
     "resume_en": "The fourth installment in franchise. Plot TBA.",
     "resume_ja": "",
@@ -155513,8 +155858,8 @@
     "duree_minutes": 0,
     "realisateur": "Kitao Sakurai",
     "langue_origine": "en",
-    "note_moyenne": 0.0,
-    "popularite": 4.8894,
+    "note_moyenne": 6.44,
+    "popularite": 213.05,
     "resume_fr": "En 1993, Ryu et Ken Masters, deux Street Fighters autrefois inséparables, sont replongés dans l’arène lorsque la mystérieuse Chun-Li les recrute pour le prochain World Warrior Tournament : un affrontement brutal où se mêlent poings, destin et fureur. Mais derrière cette battle royale se cache une conspiration mortelle qui les oblige à s’affronter, tout en faisant face aux démons de leur passé… Et s’ils échouent, c’est GAME OVER.",
     "resume_en": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and the demons of their past. And if they don't, it's GAME OVER!",
     "resume_ja": "",
@@ -155771,7 +156116,8 @@
     "revenue": 0,
     "budget": 0,
     "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
+    "statut_traitement": "v2_mis_a_jour",
+    "vote_count": 406
   },
   {
     "id": 700548,
@@ -168406,8 +168752,8 @@
     "duree_minutes": 118,
     "realisateur": "Martin McDonagh",
     "langue_origine": "en",
-    "note_moyenne": 7.92,
-    "popularite": 50.06,
+    "note_moyenne": 7.93,
+    "popularite": 21.91,
     "resume_fr": "Peu avant le coup d'État chilien de 1973, deux agents de la CIA, Chris et Lee, sont envoyés de Santiago vers l'île de Pâques par leur supérieur, MJ. Au milieu des statues emblématiques de l'île, tandis que ces partenaires de longue date sont confrontés à leur sombre passé et aux complots en cours, Chris noue une relation avec deux étudiantes rebelles qui menace de faire basculer dans le chaos leur séjour dans ce paradis isolé…",
     "resume_en": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
     "resume_ja": "",
@@ -168665,7 +169011,7 @@
     "budget": 5000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 315
+    "vote_count": 347
   },
   {
     "id": 505283,
@@ -180566,7 +180912,7 @@
     "realisateur": "Jora Kryjovnikov",
     "langue_origine": "ru",
     "note_moyenne": 0.0,
-    "popularite": 0.8,
+    "popularite": 0.51,
     "resume_fr": "",
     "resume_en": "",
     "resume_ja": "",
@@ -205156,8 +205502,8 @@
     "duree_minutes": 0,
     "realisateur": "Peter Farrelly",
     "langue_origine": "en",
-    "note_moyenne": 8.4,
-    "popularite": 63.11,
+    "note_moyenne": 8.32,
+    "popularite": 31.73,
     "resume_fr": "Un acteur en difficulté avec un visage partiellement paralysé et un trouble de l’élocution écrit un scénario qu’un grand studio de cinéma veut acheter. Mais l’acteur refuse de le vendre à moins de pouvoir jouer le rôle principal. Refusant une offre d’argent qui pourrait changer sa vie, il travaille pour des centimes afin que le film soit réalisé avec lui dans le rôle principal.",
     "resume_en": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
     "resume_ja": "",
@@ -205199,7 +205545,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 64
+    "vote_count": 100
   },
   {
     "id": 604822,
@@ -217866,8 +218212,8 @@
     "duree_minutes": 176,
     "realisateur": "Nag Ashwin",
     "langue_origine": "te",
-    "note_moyenne": 6.396,
-    "popularite": 4.175,
+    "note_moyenne": 6.42,
+    "popularite": 249.42,
     "resume_fr": "En l'an 2898 de notre ère, environ 6000 ans après la guerre de Kurukshetra, Ashwatthama se prépare à son ultime bataille de rédemption, signe d'espoir dans un monde dystopique, et Bhairava, un chasseur de primes malicieux et intéressé, fatigué d'une vie périlleuse, devient l'obstacle de ce processus.",
     "resume_en": "In the year 2898 AD, around 6000 years after Kurukshetra war, Ashwatthama gears up for his final battle of redemption at the sign of hope in a dystopian world and Bhairava, a wisecracking and self-interested bounty hunter, tired of the perilous life becomes the hurdle in the process.",
     "resume_ja": "故郷の抑圧的な束縛と賞金稼ぎの危険な生活にうんざりしたバイラヴァは、コンプレックスでのより快適な生活に憧れている。新しい生活を求めるバイラヴァは、人類を悪意ある勢力の支配から解放することに専心する反乱軍の集団と、うっかり絡み合うことになる。",
@@ -218124,7 +218470,8 @@
     "revenue": 141000000,
     "budget": 75000000,
     "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
+    "statut_traitement": "v2_mis_a_jour",
+    "vote_count": 217
   },
   {
     "id": 570051,
@@ -270289,7 +270636,7 @@
     "realisateur": "Никита Власов",
     "langue_origine": "ru",
     "note_moyenne": 0.0,
-    "popularite": 1.1,
+    "popularite": 0.44,
     "resume_fr": "",
     "resume_en": "Moscow schoolboy Volodya accidentally fishes out of the Moscow River a mysterious lamp, from which the genie Khottabych appears. He promises to fulfill any of his wishes, but each of them turns into unexpected consequences. Magic multiplies, rather than solves Volodya's problems. Nevertheless, the schoolboy is imbued with the genie's problems and, as a result, finds himself in the past, where Khottabych's daughter marries an unloved man. Trying to destroy this marriage and free Khottabych, Volodya and his friends go to an ancient Eastern wedding.",
     "resume_ja": "",
@@ -280921,7 +281268,7 @@
     "realisateur": "Timo Tjahjanto",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 10.82,
+    "popularite": 9.44,
     "resume_fr": "Un ancien agent de l’organisation secrète des apiculteurs se lance dans une mission de vengeance impitoyable, déployant ses compétences létales contre ceux qui lui ont fait du tort.",
     "resume_en": "The second installment in the franchise. Plot TBA.",
     "resume_ja": "",
@@ -307638,8 +307985,8 @@
     "duree_minutes": 155,
     "realisateur": "Javier Ambrossi",
     "langue_origine": "es",
-    "note_moyenne": 7.9,
-    "popularite": 108.42,
+    "note_moyenne": 7.89,
+    "popularite": 41.5,
     "resume_fr": "",
     "resume_en": "Set across three timelines — Republican Spain in 1932, the Civil War in 1937, and contemporary Spain in 2017 — the film follows a constellation of interconnected lives centered on three young men, whose emotional and political echoes gradually reveal themselves.",
     "resume_ja": "",
@@ -307843,7 +308190,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 253
+    "vote_count": 279
   },
   {
     "id": 1560520,
@@ -375421,7 +375768,7 @@
     "realisateur": "Josh Greenbaum",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 2.49,
+    "popularite": 2.38,
     "resume_fr": "",
     "resume_en": "Forty years after the events of the first Spaceballs, the galaxy is once again under threat. A threat so evil, so unstoppable, so completely lacking in any original ideas, that it has vowed to bring back the past... every last bit of it. With Lone Starr in hiding, Queen Vespa on the throne, and the Schwartz stretched thinner than a franchise releasing TV episodes theatrically, the only hope for the galaxy is Vespa's undisciplined son, Prince Starburst, and a mysterious Palace advisor named Destiny. Together, they must find Lone Starr, Yogurt, and any other iconic legacy characters fans are demanding before they discover the hard way that, while some threats you can fight, the reboot is not one of them.",
     "resume_ja": "",
@@ -408658,8 +409005,8 @@
     "duree_minutes": 95,
     "realisateur": "Casper Kelly",
     "langue_origine": "en",
-    "note_moyenne": 6.8,
-    "popularite": 91.42,
+    "note_moyenne": 6.7,
+    "popularite": 48.77,
     "resume_fr": "Une fille et ses amis doivent s’échapper d’une émission de télévision pour enfants.",
     "resume_en": "Remember BUDDY—the bright orange unicorn and star of that classic childrens' television show who brought joy and life lessons into your living room?  Inside the colorful world of \"It's Buddy!\", a group of children spend their days singing, dancing, and helping Buddy spread happiness. But when one child refuses to play along, Buddy is not pleased and cracks begin to appear in this seemingly perfect world.",
     "resume_ja": "",
@@ -408782,7 +409129,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 299
+    "vote_count": 323
   },
   {
     "id": 1475803,
@@ -569099,7 +569446,7 @@
     "realisateur": "James Gunn",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 4.2,
+    "popularite": 4.21,
     "resume_fr": "",
     "resume_en": "Superman and Lex Luthor team up to face a larger threat.",
     "resume_ja": "",
@@ -578978,7 +579325,7 @@
     "realisateur": "Dakota Roth",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 0.56,
+    "popularite": 0.19,
     "revenue": 0,
     "budget": 4000,
     "resume_fr": "",
@@ -585862,7 +586209,7 @@
     "realisateur": "Andy Serkis",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 3.3,
+    "popularite": 4.01,
     "revenue": 0,
     "budget": 0,
     "resume_fr": "",
@@ -613488,7 +613835,7 @@
     "realisateur": "Greta Gerwig",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 6.46,
+    "popularite": 6.89,
     "revenue": 0,
     "budget": 250000000,
     "resume_fr": "",
@@ -664756,8 +665103,8 @@
     "duree_minutes": 122,
     "realisateur": "Neil Jordan",
     "langue_origine": "en",
-    "note_moyenne": 7.182,
-    "popularite": 3.169,
+    "note_moyenne": 7.18,
+    "popularite": 2.74,
     "revenue": 3900000,
     "budget": 0,
     "resume_fr": "Patrick \"Kitten\" Brady a quitté son Irlande natale en quête d'une nouvelle vie dans le tourbillon londonien des années 70. En quête d'identité sexuelle, il devient travesti et côtoie le monde haut en couleur de la prostitution. Au gré de ses errances et de ses rencontres, \"Kitten\" va rapidement se trouver mêlé à un complot de l'IRA visant la capitale britannique.",
@@ -664959,7 +665306,8 @@
     ],
     "saisons": [],
     "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
+    "statut_traitement": "v2_mis_a_jour",
+    "vote_count": 461
   },
   {
     "id": 747688,
