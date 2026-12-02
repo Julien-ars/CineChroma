@@ -37,7 +37,7 @@ const I18N = {
     about_hero_subtitle: 'CineChroma est une expérience interactive de Data Science et de Design Web qui décompose les affiches du cinéma mondial sous le spectre de la couleur.',
     
     // Metrics
-    stat_posters_val:    '99 252',
+    stat_posters_val:    '99 000+',
     stat_posters_lbl:    'Affiches HD',
     stat_space_val:      'LAB',
     stat_space_lbl:      'Espace Perceptuel',
@@ -58,7 +58,7 @@ const I18N = {
     project_heading:     "Une Nouvelle Façon d'Explorer le Cinéma",
     project_intro:       "Chaque œuvre cinématographique possède une empreinte visuelle unique. Avant même que le premier plan ne s'affiche à l'écran, l'affiche de film transmet l'émotion, le genre et la tension psychologique à travers sa palette de couleurs. Les teintes dominantes choisies par les graphistes et directeurs artistiques ne sont jamais le fruit du hasard. CineChroma a été créé pour offrir aux cinéphiles, aux designers et aux curieux un moteur de recherche visuel fondé sur cette signature chromatique, permettant de redécouvrir l'histoire du cinéma sous l'angle de la couleur. En naviguant à travers notre catalogue, vous constaterez des correspondances fascinantes : les rouges vibrants des films de tension psychologique, les bleus froids et désaturés des drames mélancoliques, ou encore les palettes saturées et contrastées caractéristiques de réalisateurs à l'identité visuelle forte comme Wes Anderson, Stanley Kubrick ou Denis Villeneuve.",
     project_feat1_title: 'Curation Cinématographique',
-    project_feat1_desc:  "Une sélection rigoureuse et constamment enrichie de plus de 20 000 affiches issues du patrimoine cinématographique mondial. Des classiques en noir et blanc aux blockbusters contemporains, chaque film est minutieusement indexé avec ses métadonnées officielles de TMDb, permettant d'associer la palette visuelle à des critères comme le genre, l'année ou le réalisateur.",
+    project_feat1_desc:  "Une sélection rigoureuse et constamment enrichie de plus de 99 000 affiches issues du patrimoine cinématographique mondial. Des classiques en noir et blanc aux blockbusters contemporains, chaque film est minutieusement indexé avec ses métadonnées officielles de TMDb, permettant d'associer la palette visuelle à des critères comme le genre, l'année ou le réalisateur.",
     project_feat2_title: 'Analyse LAB Haute Fidélité',
     project_feat2_desc:  "Les palettes de couleurs dominantes ne sont pas estimées de manière approximative : elles sont calculées pixel par pixel en analysant la densité et la répartition chromatique de l'affiche originale. Les teintes extraites sont triées par importance relative pour restituer fidèlement la structure esthétique voulue par les créateurs visuels du film.",
     visualizer_title:    'Exemple de Palette Extraite (Blade Runner 2049)',
@@ -363,7 +363,7 @@ const I18N = {
     about_hero_subtitle: 'CineChroma is an interactive Web Design and Data Science experience that decomposes movie posters through the spectrum of color.',
     
     // Metrics
-    stat_posters_val:    '99,252',
+    stat_posters_val:    '99,000+',
     stat_posters_lbl:    'HD Posters',
     stat_space_val:      'LAB',
     stat_space_lbl:      'Perceptual Space',
@@ -384,7 +384,7 @@ const I18N = {
     project_heading:     'A New Way to Explore Cinema',
     project_intro:       'Every cinematic work has a unique visual print. Even before the first shot is displayed on the screen, the movie poster conveys emotion, genre, and psychological tension through its color palette. The dominant colors chosen by graphic designers and art directors are never accidental. CineChroma was created to offer movie lovers, designers, and curious minds a visual search engine based on this chromatic signature, allowing them to rediscover the history of cinema through the angle of color. Browsing our catalog, you will notice fascinating correlations: vibrant reds in psychological thrillers, cold, desaturated blues in melancholic dramas, or the saturated, high-contrast palettes characteristic of directors with strong visual identities like Wes Anderson, Stanley Kubrick, or Denis Villeneuve.',
     project_feat1_title: 'Cinematic Curation',
-    project_feat1_desc:  'A rigorous and constantly enriched selection of over 20,000 posters from the world\'s film heritage. From black-and-white classics to contemporary blockbusters, each film is carefully indexed with its official TMDb metadata, allowing the visual palette to be instantly linked to criteria such as genre, release year, or director.',
+    project_feat1_desc:  'A rigorous and constantly enriched selection of over 99,000 posters from the world\'s film heritage. From black-and-white classics to contemporary blockbusters, each film is carefully indexed with its official TMDb metadata, allowing the visual palette to be instantly linked to criteria such as genre, release year, or director.',
     project_feat2_title: 'High-Fidelity LAB Analysis',
     project_feat2_desc:  'Dominant color palettes are not estimated roughly: they are calculated pixel by pixel by analyzing the density and chromatic distribution of the original poster. Extracted shades are sorted by relative importance to faithfully reproduce the aesthetic structure intended by the film\'s visual creators.',
     visualizer_title:    'Extracted Palette Example (Blade Runner 2049)',
@@ -691,7 +691,7 @@ const I18N = {
       about_hero_subtitle: 'CineChromaは、世界の映画ポスターを色彩スペクトルを通じて分解する、インタラクティブなウェブデザインとデータサイエンスの実験です。',
       
       // Metrics
-      stat_posters_val:    '99,252',
+      stat_posters_val:    '99,000+',
       stat_posters_lbl:    'HDポスター',
       stat_space_val:      'LAB',
       stat_space_lbl:      '知覚空間',
@@ -712,7 +712,7 @@ const I18N = {
       project_heading:     '映画を探索する新しい方法',
       project_intro:       'すべての映画作品には、独自の視覚的刻印があります。スクリーンに最初のカットが表示される前から、映画ポスターは色のパレットを通じて感情、ジャンル、心理的緊張感を伝えています。グラフィックデザイナーやアートディレクターが選ぶ主要な色は、決して偶然ではありません。CineChromaは、映画ファン、デザイナー、そして知的好奇心旺盛な人々に、この色彩シグネチャに基づく視覚的な検索エンジンを提供し、色彩という角度から映画の歴史を再発見してもらうために作成されました。カタログを閲覧すると、魅力的な相関関係に気づくでしょう。心理スリラーの鮮やかな赤、メランコリックなドラマの冷たく不飽和な青、あるいはウェス・アンダーソン、スタンリー・キューブリック、デニス・ヴィルヌーヴといった強い視覚的アイデンティティを持つ監督に特徴的な、飽和した高コントラスト of パレットなどです。',
       project_feat1_title: '映画のキュレーション',
-      project_feat1_desc:  '世界の映画遺産から厳選され、常に充実している20,000枚以上のポスターセレクション。白黒のクラシックから現代のブロックバスターまで、各映画は公式のTMDbメタデータで詳細に索引付けされており、視覚パレットをジャンル、公開年、監督などの基準に即座に関連付けることができます。',
+      project_feat1_desc:  '世界の映画遺産から厳選され、常に充実している99,000枚以上のポスターセレクション。白黒のクラシックから現代のブロックバスターまで、各映画は公式のTMDbメタデータで詳細に索引付けされており、視覚パレットをジャンル、公開年、監督などの基準に即座に関連付けることができます。',
       project_feat2_title: '高精度LAB分析',
       project_feat2_desc:  '主要なカラーパレットはおおよそで推定されているわけではありません。オリジナルポスターの色彩分布と密度をピクセルごとに分析して計算されています。抽出された色合いは、映画の視覚クリエイターが意図した美的構造を忠実に再現するために、相対的な重要度順にソートされています。',
       visualizer_title:    '抽出パレット例 (ブレードランナー 2049)',
