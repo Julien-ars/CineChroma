@@ -138,6 +138,7 @@ body {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--accent); border: 1.5px solid var(--bg);
 }
+.sub-nav-sort-label::before { content: ': '; }
 .sub-nav-sort-label {
   font-size: 0.68rem; color: var(--text-3); font-weight: 400;
   max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -11809,3 +11810,189 @@ body.page-exit {
   box-shadow: 6px 6px 0px #000, 0 0 26px rgba(255, 42, 133, 0.85);
 }
 
+
+
+.cosmos-clear-inline { display: none; }
+
+/* ============================================================
+   MOBILE — refonte sobre (déc. 2026)
+   Affiches entières, commandes à portée de pouce, pas d'effets.
+   Tout est limité aux écrans de 640 px et moins.
+============================================================ */
+@media (max-width: 640px) {
+
+  /* ── En-tête : logo + 3 icônes, recherche pleine largeur ── */
+  #app-header .header-lang-switcher { display: none; } /* langues : dans le menu */
+  #app-header .header-right { gap: 2px; }
+  #app-header .header-icon-btn,
+  #app-header .header-avatar-btn {
+    width: 40px; height: 40px; border: none; background: transparent; box-shadow: none;
+  }
+  #app-header .header-avatar-placeholder { width: 30px; height: 30px; }
+  #app-header .search-pill {
+    border-radius: 10px; height: 46px; padding: 0 4px 0 14px; box-shadow: none;
+  }
+  #app-header #color-picker-trigger {
+    width: 38px; height: 38px; border-radius: 8px; box-shadow: none;
+  }
+
+  /* ── Sous-barre : types en onglets, puis Filtres · Tri · compteur ── */
+  #sub-navbar { height: auto; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #sub-navbar .sub-navbar-inner {
+    flex-wrap: wrap; overflow: visible; padding: 0 16px; gap: 0; row-gap: 0;
+  }
+  #sub-navbar .media-type-pills {
+    order: -1; width: 100%; flex: 0 0 100%;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: none; border: none; border-radius: 0; padding: 0; margin: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #sub-navbar .media-pill-btn {
+    justify-content: center; height: 44px; padding: 0; border-radius: 0;
+    font-size: 0.86rem; font-weight: 500; color: var(--text-3);
+    background: none; box-shadow: none; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  #sub-navbar .media-pill-btn.active {
+    color: var(--text-1); background: none; box-shadow: none; font-weight: 600;
+    border-bottom-color: var(--text-1);
+  }
+  #sub-navbar .sub-navbar-divider { display: none; }
+  #sub-navbar .sub-nav-btn {
+    height: 44px; padding: 0 12px 0 0; border-radius: 0; font-size: 0.82rem; color: var(--text-2);
+    background: none;
+  }
+  #sub-navbar #sort-trigger .sub-nav-label { display: none; } /* l'icône de tri + « Popularité » suffisent */
+  #sub-navbar #sort-trigger .sub-nav-sort-label::before { content: none; }
+  #sub-navbar #filter-trigger .sub-nav-label { display: inline; }
+  #sub-navbar #filter-trigger { padding-right: 8px; }
+  #sub-navbar .sub-nav-sort-label { font-size: 0.82rem; color: var(--text-1); max-width: 130px; }
+  /* l'espaceur (div vide, flex: 1) passe avant le compteur pour le caler à droite */
+  #sub-navbar .sub-navbar-count { order: 3; }
+  #sub-navbar .sub-navbar-clear { order: 4; }
+  #sub-navbar .sub-navbar-count {
+    margin-left: auto; font-size: 0.8rem; color: var(--text-3); font-variant-numeric: tabular-nums;
+    background: none; border: none; padding: 0;
+  }
+  #sub-navbar .sub-navbar-clear { height: 44px; padding: 0 0 0 12px; font-size: 0.8rem; }
+
+  /* ── Couleurs actives : une ligne de pastilles compactes ── */
+  #active-filter-bar { padding: 10px 0 2px; }
+  #active-filter-bar .cosmos-filter-inner { padding: 0 16px; }
+  #active-filter-bar .cosmos-colors-rows {
+    flex-direction: row; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    width: 100%;
+  }
+  #active-filter-bar .cosmos-colors-rows::-webkit-scrollbar { display: none; }
+  #active-filter-bar .cosmos-color-line-item {
+    flex: 0 0 auto; width: auto; height: 36px; gap: 6px;
+    padding: 0 2px 0 10px; border: 1px solid var(--border-mid); border-radius: 8px; background: none;
+  }
+  #active-filter-bar .cosmos-color-left { gap: 8px; }
+  #active-filter-bar .cosmos-color-dot-lg {
+    width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127,127,127,0.25);
+  }
+  #active-filter-bar .cosmos-color-hex-title {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0; color: var(--text-1);
+  }
+  #active-filter-bar .btn-add-color { display: none; }
+  #sub-navbar.has-color-chips .sub-navbar-clear { display: none; }
+  #active-filter-bar .cosmos-clear-inline {
+    display: inline-flex; align-items: center; flex: 0 0 auto; height: 36px; padding: 0 4px;
+    font-size: 0.8rem; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+  }
+  #active-filter-bar .cosmos-icon-action-btn {
+    width: 28px; height: 32px; background: none; border: none; color: var(--text-3);
+  }
+
+  /* ── Galerie : affiches entières (2:3), sans recadrage ni effet de survol ── */
+  #app-main { padding: 12px 10px 64px; }
+  #film-grid .cosmos-masonry-container,
+  #film-grid .masonry-col { gap: 8px; }
+  #film-grid .film-card,
+  #film-grid .card-poster,
+  #film-grid .card-overlay { border-radius: 3px; }
+  #film-grid .film-card .card-poster { aspect-ratio: 2 / 3; object-fit: cover; }
+  #film-grid .film-card:hover,
+  #film-grid .film-card:hover .card-poster { transform: none; }
+
+  /* ── Accueil : court, aligné à gauche, sans halo ni animation ── */
+  #landing-hero.landing-hero {
+    min-height: 0; padding: 28px 20px 28px; text-align: left; align-items: stretch;
+    border-bottom: 1px solid var(--border);
+  }
+  #landing-hero .hero-ambient-glow,
+  #landing-hero .hero-mouse-spotlight,
+  #landing-hero .hero-tagline,
+  #landing-hero .hero-scroll-indicator,
+  #landing-hero #hero-cta-signup { display: none; }
+  #landing-hero .hero-content { align-items: flex-start; text-align: left; width: 100%; }
+  #landing-hero .hero-title {
+    font-size: 1.9rem; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;
+    margin: 0 40px 12px 0; text-align: left;
+    background: none; -webkit-text-fill-color: currentColor; animation: none;
+  }
+  #landing-hero .hero-word { animation: none; opacity: 1; transform: none; filter: none; margin-right: 0; }
+  #landing-hero .hero-letter { animation: none; opacity: 1; transform: none; filter: none; text-shadow: none; }
+  #landing-hero .hero-subtitle {
+    font-size: 0.95rem; line-height: 1.5; color: var(--text-2); text-align: left; margin: 0 0 22px; max-width: none;
+  }
+  #landing-hero .hero-ribbon-wrap {
+    width: 100%; flex-direction: column; align-items: stretch; gap: 10px; margin: 0 0 22px;
+    background: none; border: none; box-shadow: none; padding: 0; border-radius: 0;
+  }
+  #landing-hero .hero-ribbon-label { font-size: 0.8rem; font-weight: 500; color: var(--text-3); }
+  #landing-hero .hero-color-ribbon { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
+  #landing-hero .hero-color-dot {
+    width: 100%; height: 44px; border-radius: 6px; border: none; box-shadow: none; transform: none;
+  }
+  #landing-hero .hero-color-dot:hover,
+  #landing-hero .hero-color-dot.active { transform: none; box-shadow: inset 0 0 0 2px var(--bg), 0 0 0 2px var(--text-1); }
+  #landing-hero .hero-actions { width: 100%; margin: 0; justify-content: flex-start; }
+  #landing-hero .hero-btn-primary {
+    width: 100%; height: 48px; padding: 0; border-radius: 8px; box-shadow: none; transform: none; font-weight: 600;
+  }
+  #landing-hero .hero-close-btn { top: 22px; right: 14px; }
+
+  /* ── Sélecteur de couleur : panneau en bas d'écran ── */
+  #cosmos-color-modal { align-items: flex-end; padding: 0; }
+  #cosmos-color-modal .cosmos-modal-backdrop {
+    background: rgba(0, 0, 0, 0.55); backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  #cosmos-color-modal .cosmos-modal-card {
+    max-width: none; max-height: 92vh; border-radius: 14px 14px 0 0; border-width: 1px 0 0;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: none;
+    animation: cc-sheet-up 0.22s ease-out;
+  }
+  #cosmos-color-modal .cosmos-modal-close { top: 10px; right: 10px; width: 36px; height: 36px; }
+  #cosmos-color-modal .picker-2d-container { height: 200px; margin-top: 30px; border-radius: 6px; }
+  #cosmos-color-modal .picker-bottom-bar { gap: 10px; }
+  #cosmos-color-modal .picker-swatch-hex { flex: 1; height: 44px; border-radius: 8px; }
+  #cosmos-color-modal #picker-hex-input { font-size: 16px; } /* évite le zoom auto d'iOS */
+  #cosmos-color-modal #picker-search-btn {
+    height: 44px; padding: 0 16px; border-radius: 8px; box-shadow: none; font-weight: 600;
+  }
+  #cosmos-color-modal #picker-add-color-btn {
+    height: 44px; padding: 0 18px; border-radius: 8px; opacity: 1;
+    background: var(--accent); color: var(--accent-inverse); border: none; font-weight: 600;
+  }
+
+  /* ── Fiche film : titre d'abord, puis l'essentiel ── */
+  #film-modal .modal-ambient-glow { display: none; }
+  #film-modal .modal-info-col { padding-left: 20px; padding-right: 20px; }
+  #film-modal .modal-title-block { order: -10; margin-bottom: 4px; }
+  #film-modal .modal-film-title { font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.02em; text-align: left; }
+  #film-modal .modal-meta-top { order: -9; justify-content: flex-start; }
+  #film-modal .modal-palette-section { order: -8 !important; } /* une règle antérieure force -1 !important */
+  #film-modal .modal-rating-row { order: -7; }
+  #film-modal .modal-poster-cats-mobile { order: -6; justify-content: flex-start; }
+  #film-modal .modal-poster-dots-mobile { order: -5; justify-content: flex-start; }
+  #film-modal .modal-meta-grid { order: -4; }
+  #film-modal .modal-synopsis { order: -3; font-size: 0.95rem; line-height: 1.6; }
+  #film-modal .modal-legal { order: -2; }
+}
+
+@keyframes cc-sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}

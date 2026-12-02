@@ -1405,7 +1405,7 @@ function syncUIFromState() {
   else if (state.sort === 'rating') sortLabelKey = 'sort_rating';
   else if (state.sort === 'date') sortLabelKey = 'sort_date';
   else if (state.sort === 'title') sortLabelKey = 'sort_title';
-  dom.activeSortLabel.textContent = `: ${t(sortLabelKey)}`;
+  dom.activeSortLabel.textContent = t(sortLabelKey); // le « : » est ajouté en CSS (masqué sur mobile)
 
   // Show active genres & languages count badge on filters button
   const totalActiveFilters = state.activeGenres.size + state.activeLanguages.size;
@@ -1550,6 +1550,20 @@ function renderActiveFilterBar() {
 
       dom.cosmosColorsRows.appendChild(line);
     }
+  }
+
+  // Mobile : « Effacer » au bout de la rangée de couleurs (affiché en CSS ≤ 640 px),
+  // à la place du lien de la sous-barre qui tombait seul sur une ligne.
+  const hasChips = state.activeColors.length > 0;
+  document.getElementById('sub-navbar')?.classList.toggle('has-color-chips', hasChips);
+  if (hasChips) {
+    const clearInline = document.createElement('button');
+    clearInline.type = 'button';
+    clearInline.className = 'cosmos-clear-inline';
+    clearInline.textContent = ({ fr: 'Effacer', en: 'Clear', ja: 'クリア' })[state.lang] || 'Effacer';
+    clearInline.setAttribute('aria-label', t('clear_selection'));
+    clearInline.addEventListener('click', () => dom.clearAllColorsBtn.click());
+    dom.cosmosColorsRows.appendChild(clearInline);
   }
 }
 
