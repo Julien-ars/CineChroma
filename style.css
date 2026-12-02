@@ -11977,19 +11977,96 @@ body.page-exit {
     background: var(--accent); color: var(--accent-inverse); border: none; font-weight: 600;
   }
 
-  /* ── Fiche film : titre d'abord, puis l'essentiel ── */
-  #film-modal .modal-ambient-glow { display: none; }
-  #film-modal .modal-info-col { padding-left: 20px; padding-right: 20px; }
-  #film-modal .modal-title-block { order: -10; margin-bottom: 4px; }
-  #film-modal .modal-film-title { font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.02em; text-align: left; }
-  #film-modal .modal-meta-top { order: -9; justify-content: flex-start; }
-  #film-modal .modal-palette-section { order: -8 !important; } /* une règle antérieure force -1 !important */
-  #film-modal .modal-rating-row { order: -7; }
-  #film-modal .modal-poster-cats-mobile { order: -6; justify-content: flex-start; }
-  #film-modal .modal-poster-dots-mobile { order: -5; justify-content: flex-start; }
-  #film-modal .modal-meta-grid { order: -4; }
-  #film-modal .modal-synopsis { order: -3; font-size: 0.95rem; line-height: 1.6; }
-  #film-modal .modal-legal { order: -2; }
+  /* ── Fiche film (cartel) : une seule page qui défile ──
+     Avant : l'affiche restait figée en haut et les infos défilaient
+     dans le tiers inférieur de l'écran. */
+  #film-modal .modal-ambient-glow { display: none !important; }
+  #film-modal .modal-container { overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; }
+  #film-modal .modal-layout { height: auto !important; min-height: 100% !important; }
+  #film-modal #modal-close {
+    position: fixed !important; top: 12px !important; right: 12px !important; width: 40px !important; height: 40px !important; z-index: 20 !important;
+    background: rgba(0, 0, 0, 0.55) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+
+  /* L'affiche, entière (les anciennes règles mobiles sont en !important,
+     d'où les !important de ce bloc) */
+  #film-modal .modal-poster-col { flex: 0 0 auto !important; height: auto !important; min-height: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 60px 16px 0 !important; align-items: stretch !important; }
+  #film-modal #modal-poster-img {
+    width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 2 / 3 !important; object-fit: cover !important;
+    border-radius: 4px !important; box-shadow: none !important;
+  }
+  #film-modal .modal-poster-controls { display: none !important; }
+  #film-modal .modal-poster-col::before,
+  #film-modal .modal-poster-col::after { display: none !important; } /* halo coloré et fondu sur l'affiche */
+
+  /* Le cartel */
+  #film-modal .modal-info-col {
+    overflow: visible !important; height: auto !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important;
+    padding: 12px 16px 48px !important; background: transparent !important; box-shadow: none !important; gap: 0 !important;
+  }
+
+  /* La colonne ne doit jamais s'élargir à son contenu (barre des saisons) */
+  #film-modal .modal-info-col { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+  #film-modal .modal-info-col > * { min-width: 0 !important; max-width: 100% !important; }
+  #film-modal .modal-seasons-bar-mobile { order: -21 !important; margin: 0 0 12px !important; }
+  #film-modal .modal-seasons-pills { overflow-x: auto !important; scrollbar-width: none !important; flex-wrap: nowrap !important; }
+  #film-modal .modal-seasons-pills::-webkit-scrollbar { display: none; }
+
+  /* 1. Variantes d'affiche, juste sous l'affiche */
+  #film-modal .modal-poster-cats-mobile {
+    order: -20 !important; justify-content: flex-start !important; gap: 16px !important; margin: 0 0 10px !important; border: none !important;
+  }
+  #film-modal .modal-poster-cat-btn {
+    padding: 6px 0 !important; font-size: 0.78rem !important; letter-spacing: 0 !important; text-transform: none !important; border-radius: 0 !important;
+  }
+  #film-modal .modal-poster-dots-mobile { order: -19 !important; justify-content: flex-start !important; gap: 8px !important; margin: 0 0 24px !important; height: auto !important; }
+  #film-modal .modal-poster-dots-mobile .poster-thumb {
+    width: 44px !important; height: 66px !important; border-radius: 3px !important; object-fit: cover !important; transform: none !important;
+  }
+
+  /* 2. Titre, titre original, genres */
+  #film-modal .modal-title-block { order: -18 !important; align-items: flex-start !important; text-align: left !important; margin: 0 0 6px !important; }
+  #film-modal .modal-film-title { font-size: 1.6rem !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; text-align: left !important; }
+  #film-modal .modal-film-subtitle { text-align: left !important; font-style: normal !important; color: var(--text-3) !important; margin-top: 2px !important; }
+  #film-modal .modal-meta-top { order: -17 !important; justify-content: flex-start !important; margin: 0 0 18px !important; }
+  #film-modal .modal-genres { justify-content: flex-start !important; gap: 0 !important; flex-wrap: wrap !important; }
+  #film-modal .modal-genres .genre-tag {
+    background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important;
+    font-size: 0.85rem !important; font-weight: 400 !important; color: var(--text-2) !important;
+  }
+  #film-modal .modal-genres .genre-tag + .genre-tag::before { content: '·' !important; margin: 0 7px !important; color: var(--text-3) !important; }
+
+  /* 3. Note + actions sur une ligne */
+  #film-modal .modal-rating-row {
+    order: -16 !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important;
+    background: none !important; border: none !important; padding: 0 !important; margin: 0 0 22px !important; border-radius: 0 !important; box-shadow: none !important; gap: 12px !important;
+  }
+  #film-modal .modal-right-actions { width: auto !important; gap: 8px !important; justify-content: flex-end !important; }
+  #film-modal .modal-action-btn-circle {
+    width: 42px !important; height: 42px !important; border-radius: 8px !important; background: none !important; border: 1px solid var(--border-mid) !important; box-shadow: none !important;
+  }
+  #film-modal .modal-action-btn-circle svg { width: 18px !important; height: 18px !important; }
+
+  /* 4. Palette : 5 bandes pleine largeur, faciles à toucher */
+  #film-modal .modal-palette-section { order: -15 !important; margin: 0 0 24px !important; gap: 8px !important; } /* une règle antérieure force -1 !important */
+  #film-modal .modal-palette-click-hint,
+  #film-modal .modal-3d-toggle-btn,
+  #film-modal .modal-3d-cloud { display: none !important; }
+  #film-modal .modal-palette-label { font-size: 0.75rem !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-3) !important; font-weight: 500 !important; }
+  #film-modal .modal-palette-dots { gap: 4px !important; width: 100% !important; }
+  #film-modal .modal-palette-dot {
+    flex: 1 !important; width: auto !important; height: 40px !important; border-radius: 3px !important; box-shadow: none !important; border: none !important; transform: none !important;
+  }
+
+  /* 5. Informations en liste, sans encadré */
+  #film-modal .modal-meta-grid {
+    order: -14 !important; border: none !important; background: none !important; padding: 14px 0 0 !important; margin: 0 0 20px !important; border-radius: 0 !important;
+    border-top: 1px solid var(--border) !important; gap: 12px 16px !important;
+  }
+
+  /* 6. Résumé, source */
+  #film-modal .modal-synopsis { order: -13 !important; font-size: 0.95rem !important; line-height: 1.6 !important; text-align: left !important; }
+  #film-modal .modal-legal { order: -12 !important; text-align: left !important; }
 }
 
 @keyframes cc-sheet-up {
