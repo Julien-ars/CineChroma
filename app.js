@@ -2850,7 +2850,11 @@ function hideSplashScreen() {
 ============================================================ */
 function initLandingHero() {
   const isHiddenByPref = localStorage.getItem('cinechroma_hide_hero') === 'true';
-  if (isHiddenByPref || state.user) {
+  // Lien partagé (recherche pré-remplie dans l'URL) : afficher directement les résultats,
+  // sans enregistrer de préférence (le hero reviendra lors d'une visite sans paramètres).
+  const hasUrlSearch = state.activeColors.length > 0 || !!state.searchQuery
+    || state.activeGenres.size > 0 || state.activeLanguages.size > 0;
+  if (isHiddenByPref || state.user || hasUrlSearch) {
     dom.landingHero.setAttribute('hidden', '');
   } else {
     dom.landingHero.removeAttribute('hidden');
