@@ -34,16 +34,17 @@ from pipeline_core import (
     select_textless_posters,
     select_origin_posters,
     select_world_posters,
-    build_poster_object
+    build_poster_object,
+    fetch_tmdb_media_full
 )
 
 
 def is_film_in_window_for_poster_refresh(film: dict, today: datetime.date, max_days: int = 7) -> bool:
     """
-    Règle stricte : Un film n'est éligible au rafraîchissement d'affiches que si :
+    Une œuvre est éligible à l'actualisation complète (résumés, affiches, notes) si :
     - Sa date de sortie est dans le futur (film à venir), OU
-    - Sa date de sortie est comprise entre (Aujourd'hui - 7 jours) et Aujourd'hui.
-    Tous les films sortis il y a plus de 7 jours ne sont JAMAIS modifiés.
+    - Sa date de sortie est comprise entre (Aujourd'hui - max_days jours) et Aujourd'hui.
+    Au-delà, seule la popularité est actualisée (étape 2).
     """
     date_str = film.get("date_sortie")
     if not date_str:
@@ -159,61 +160,47 @@ def refresh_catalog_popularities(session, all_films: list, min_pop_threshold: fl
     return updated_count
 
 
-def refresh_single_film_posters(session, film: dict) -> bool:
-    """
-    Interroge TMDb pour actualiser les affiches d'un film récent si de nouvelles variantes sont disponibles.
-    """
-    movie_id = film.get("id")
-    if not movie_id:
-        return False
+def _is_empty(value) -> bool:
+    return value is None or value == "" or value == [] or value == {} or value == 0
 
-    url_main = f"https://api.themoviedb.org/3/movie/{movie_id}?append_to_response=release_dates"
-    url_images = f"https://api.themoviedb.org/3/movie/{movie_id}/images"
+
+def refresh_recent_media(session, film: dict) -> list:
+    """
+    Recharge depuis TMDb toutes les données d'une œuvre récente (résumés, affiches,
+    palettes, notes, bandes-annonces...) avec le même code que lors de son ajout
+    (fetch_tmdb_media_full), puis fusionne : une valeur vide renvoyée par TMDb
+    n'efface jamais une valeur déjà présente.
+    Retourne la liste des champs modifiés (vide si rien n'a changé ou en cas d'échec).
+
+    Remplace refresh_single_film_posters, qui repassait des affiches déjà construites
+    dans build_poster_object : celle-ci renvoyait toujours None (file_path retiré),
+    si bien qu'aucune affiche n'était jamais actualisée.
+    """
+    media_id = film.get("id")
+    media_type = film.get("type_media") or ("tv" if film.get("est_serie") else "movie")
+    if not media_id:
+        return []
     try:
-        resp = session.get(url_main, timeout=10, verify=False)
-        if resp.status_code != 200:
-            return False
-
-        data = resp.json()
-        resp_images = session.get(url_images, timeout=10, verify=False)
-        raw_posters = resp_images.json().get("posters", []) if resp_images.status_code == 200 else []
-        if not raw_posters:
-            return False
-
-        orig_lang = data.get("original_language", "en")
-        selected_textless = select_textless_posters(session, raw_posters, count=3)
-        selected_origin = select_origin_posters(session, raw_posters, orig_lang, count=3)
-        selected_world = select_world_posters(session, raw_posters, orig_lang, count=3)
-
-        new_affiches = []
-        for p in selected_textless:
-            obj = build_poster_object(session, p, "textless")
-            if obj: new_affiches.append(obj)
-        for p in selected_origin:
-            obj = build_poster_object(session, p, "origine")
-            if obj: new_affiches.append(obj)
-        for p in selected_world:
-            obj = build_poster_object(session, p, "monde")
-            if obj: new_affiches.append(obj)
-
-        if new_affiches:
-            film["affiches_globales"] = new_affiches
-            film["affiches"] = new_affiches
-            film["affiches_valides"] = len(new_affiches)
-            return True
-
-        # Mise à jour des métadonnées financières et de vote
-        film["budget"] = data.get("budget") or film.get("budget", 0)
-        film["revenue"] = data.get("revenue") or film.get("revenue", 0)
-        film["note_moyenne"] = round(data.get("vote_average", film.get("note_moyenne", 0)), 2)
-        film["popularite"] = round(data.get("popularity", film.get("popularite", 0)), 2)
-        return False
+        fresh = fetch_tmdb_media_full(media_id, media_type, session=session)
     except Exception as err:
-        print(f"  ⚠️ Erreur refresh film {movie_id} : {err}")
-        return False
+        print(f"  ⚠️ Erreur actualisation {media_type} {media_id} : {err}")
+        return []
+    if not fresh:
+        return []
+
+    changed = []
+    for key, value in fresh.items():
+        if key in ("id", "type_media") or _is_empty(value):
+            continue
+        if film.get(key) != value:
+            film[key] = value
+            changed.append(key)
+    if "affiches_globales" in changed and "affiches" in film:
+        film["affiches"] = film["affiches_globales"]
+    return changed
 
 
-def run_weekly_sync(max_new_films: int = 10, days_window: int = 7, dry_run: bool = False,
+def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: bool = False,
                     skip_new: bool = False, skip_refresh: bool = False):
     print("=" * 65)
     print("🎬 CINECHROMA — SYNCHRONISATION HEBDOMADAIRE AUTOMATISÉE")
@@ -227,22 +214,26 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 7, dry_run: bool
     today = datetime.date.today()
 
     # ─────────────────────────────────────────────────────────────
-    # ÉTAPE 1 : Actualisation des affiches (films récents <= 7 jours)
+    # ÉTAPE 1 : Actualisation complète des œuvres récentes
+    # (sorties depuis <= days_window jours ou à venir) : résumés, affiches, notes...
     # ─────────────────────────────────────────────────────────────
     refreshed_posters_count = 0
+    refreshed_media_count = 0
     if not skip_refresh:
-        print(f"\n🔍 [1/2] Recherche des films récents (sortis <= {days_window}j ou à venir) pour actualisation d'affiches...")
+        print(f"\n🔍 [1/2] Actualisation des œuvres récentes (sorties <= {days_window}j ou à venir)...")
         eligible_films = [f for f in all_films if is_film_in_window_for_poster_refresh(f, today, days_window)]
-        print(f"  📌 {len(eligible_films)} film(s) dans la fenêtre d'actualisation.")
+        print(f"  📌 {len(eligible_films)} œuvre(s) dans la fenêtre d'actualisation.")
 
         for idx, film in enumerate(eligible_films, 1):
             f_title = film.get("titre") or film.get("titre_original")
             f_date = film.get("date_sortie")
             print(f"  [{idx}/{len(eligible_films)}] Vérification : {f_title} ({f_date})")
-            updated = refresh_single_film_posters(session, film)
-            if updated:
-                refreshed_posters_count += 1
-                print(f"    ✨ Nouvelles affiches intégrées ! (Total: {len(film.get('affiches_globales', []))})")
+            changed = refresh_recent_media(session, film)
+            if changed:
+                refreshed_media_count += 1
+                if "affiches_globales" in changed:
+                    refreshed_posters_count += 1
+                print(f"    ✨ Mis à jour : {', '.join(changed)}")
     else:
         print("\n⏩ [1/2] Actualisation des affiches ignorée (--skip-refresh).")
 
@@ -314,12 +305,12 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 7, dry_run: bool
     print("\n" + "=" * 65)
     print("📊 BILAN DE LA SYNCHRONISATION :")
     print(f"  • Nouveaux films ajoutés : {added_films_count}")
-    print(f"  • Affiches de films récents actualisées : {refreshed_posters_count}")
+    print(f"  • Œuvres récentes actualisées : {refreshed_media_count} (dont affiches : {refreshed_posters_count})")
     print(f"  • Scores de popularité actualisés : {updated_pop_count}")
     print(f"  • Total films dans la base : {len(all_films)}")
     print("=" * 65)
 
-    if (added_films_count > 0 or refreshed_posters_count > 0 or updated_pop_count > 0) and not dry_run:
+    if (added_films_count > 0 or refreshed_media_count > 0 or updated_pop_count > 0) and not dry_run:
         save_database(all_films)
         print("\n🎉 Base de données mise à jour avec succès !")
     elif dry_run:
@@ -331,7 +322,7 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 7, dry_run: bool
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Synchronisation hebdomadaire CineChroma")
     parser.add_argument("--max-new-films", type=int, default=10, help="Nombre max de nouveaux films populaires à ajouter (défaut: 10)")
-    parser.add_argument("--days-window", type=int, default=7, help="Fenêtre en jours pour actualiser les affiches récentes (défaut: 7)")
+    parser.add_argument("--days-window", type=int, default=60, help="Fenêtre en jours pour actualiser les œuvres récentes : résumés, affiches, notes (défaut: 60)")
     parser.add_argument("--dry-run", action="store_true", help="Simuler l'exécution sans sauvegarder les JSON")
     parser.add_argument("--skip-new", action="store_true", help="Ne pas ajouter de nouveaux films")
     parser.add_argument("--skip-refresh", action="store_true", help="Ne pas actualiser les affiches des films récents")

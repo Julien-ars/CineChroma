@@ -12,9 +12,9 @@ on:
         required: false
         default: '10'
       days_window:
-        description: 'Fenêtre en jours pour actualiser les affiches des films récents'
+        description: 'Fenêtre en jours pour actualiser les œuvres récentes (résumés, affiches, notes)'
         required: false
-        default: '7'
+        default: '60'
 
 permissions:
   contents: write
@@ -47,7 +47,7 @@ jobs:
           TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: |
           MAX_FILMS="${{ github.event.inputs.max_new_films || '10' }}"
-          DAYS_WIN="${{ github.event.inputs.days_window || '7' }}"
+          DAYS_WIN="${{ github.event.inputs.days_window || '60' }}"
           python scripts/sync_weekly.py --max-new-films "$MAX_FILMS" --days-window "$DAYS_WIN"
 
       - name: 💾 Commit and push changes
