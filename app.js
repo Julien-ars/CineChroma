@@ -54,8 +54,30 @@ const GENRE_I18N = {
   'Familial': { fr: 'Familial', en: 'Family', ja: 'ファミリー' },
   'Western': { fr: 'Western', en: 'Western', ja: '西部劇' },
   'Musique': { fr: 'Musique', en: 'Music', ja: '音楽' },
-  'Téléfilm': { fr: 'Téléfilm', en: 'TV Movie', ja: 'テレビ映画' }
+  'Téléfilm': { fr: 'Téléfilm', en: 'TV Movie', ja: 'テレビ映画' },
+  'Feuilleton': { fr: 'Feuilleton', en: 'Soap', ja: 'ソープオペラ' },
+  'Télé-réalité': { fr: 'Télé-réalité', en: 'Reality', ja: 'リアリティ' },
+  'Talk-show': { fr: 'Talk-show', en: 'Talk', ja: 'トーク番組' },
+  'Actualités': { fr: 'Actualités', en: 'News', ja: 'ニュース' }
 };
+
+// Une partie de la base (surtout les séries) a ses genres en anglais, tels que
+// renvoyés par TMDb : on les ramène aux genres français pour éviter les doublons
+// dans les filtres (« Comédie » / « Comedy »). Les genres combinés des séries
+// sont répartis sur les genres simples correspondants.
+const GENRE_ALIASES = {
+  'Drama': ['Drame'], 'Comedy': ['Comédie'], 'Family': ['Familial'], 'Mystery': ['Mystère'],
+  'Horror': ['Horreur'], 'Fantasy': ['Fantastique'], 'History': ['Histoire'], 'War': ['Guerre'],
+  'Adventure': ['Aventure'], 'Documentary': ['Documentaire'], 'Music': ['Musique'],
+  'Science Fiction': ['Science-Fiction'], 'TV Movie': ['Téléfilm'],
+  'Sci-Fi & Fantasy': ['Science-Fiction', 'Fantastique'], 'Action & Adventure': ['Action', 'Aventure'],
+  'War & Politics': ['Guerre'], 'Kids': ['Familial'], 'Soap': ['Feuilleton'],
+  'Reality': ['Télé-réalité'], 'Talk': ['Talk-show'], 'News': ['Actualités'],
+};
+function normalizeGenres(genres) {
+  if (!Array.isArray(genres)) return genres;
+  return [...new Set(genres.flatMap(g => GENRE_ALIASES[g] || [g]))];
+}
 
 function translateGenre(g, lang) {
   if (GENRE_I18N[g]) return GENRE_I18N[g][lang] || g;
@@ -1228,6 +1250,7 @@ function normalizeFilmObject(film) {
   if (!film) return film;
   
   film.est_serie = Boolean(film.est_serie || film.type_media === 'tv');
+  film.genres = normalizeGenres(film.genres);
   const isAnimation = Array.isArray(film.genres) && film.genres.includes('Animation');
   const isJapan = (film.langue_origine === 'ja' || film.langue_originale === 'ja' || (Array.isArray(film.pays_origine) && film.pays_origine.includes('JP')));
   film.est_anime = Boolean(film.est_anime || (isAnimation && isJapan));
