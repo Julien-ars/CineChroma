@@ -11865,7 +11865,7 @@ body.page-exit {
   #sub-navbar #sort-trigger .sub-nav-sort-label::before { content: none; }
   #sub-navbar #filter-trigger .sub-nav-label { display: inline; }
   #sub-navbar #filter-trigger { padding-right: 8px; }
-  #sub-navbar .sub-nav-sort-label { font-size: 0.82rem; color: var(--text-1); max-width: 130px; }
+  #sub-navbar .sub-nav-sort-label { font-size: 0.82rem; color: var(--text-1); max-width: 190px; }
   /* l'espaceur (div vide, flex: 1) passe avant le compteur pour le caler à droite */
   #sub-navbar .sub-navbar-count { order: 3; }
   #sub-navbar .sub-navbar-clear { order: 4; }
@@ -11916,43 +11916,50 @@ body.page-exit {
   #film-grid .film-card:hover,
   #film-grid .film-card:hover .card-poster { transform: none; }
 
-  /* ── Accueil : court, aligné à gauche, sans halo ni animation ── */
+  /* ── Accueil : une présentation courte et légère ──
+     Titre, une phrase, une rangée de pastilles, un lien. Pas de gros
+     bouton coloré : les pastilles lancent déjà la recherche. */
   #landing-hero.landing-hero {
-    min-height: 0; padding: 28px 20px 28px; text-align: left; align-items: stretch;
-    border-bottom: 1px solid var(--border);
+    min-height: 0; padding: 22px 16px 20px; text-align: left; align-items: stretch;
+    border-bottom: 1px solid var(--border); background: none;
   }
   #landing-hero .hero-ambient-glow,
   #landing-hero .hero-mouse-spotlight,
   #landing-hero .hero-tagline,
   #landing-hero .hero-scroll-indicator,
+  #landing-hero .hero-ribbon-label,
   #landing-hero #hero-cta-signup { display: none; }
   #landing-hero .hero-content { align-items: flex-start; text-align: left; width: 100%; }
   #landing-hero .hero-title {
-    font-size: 1.9rem; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;
-    margin: 0 40px 12px 0; text-align: left;
+    font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700;
+    margin: 0 44px 8px 0; text-align: left;
     background: none; -webkit-text-fill-color: currentColor; animation: none;
   }
   #landing-hero .hero-word { animation: none; opacity: 1; transform: none; filter: none; margin-right: 0; }
   #landing-hero .hero-letter { animation: none; opacity: 1; transform: none; filter: none; text-shadow: none; }
   #landing-hero .hero-subtitle {
-    font-size: 0.95rem; line-height: 1.5; color: var(--text-2); text-align: left; margin: 0 0 22px; max-width: none;
+    font-size: 0.88rem; line-height: 1.5; color: var(--text-3); text-align: left; margin: 0 0 16px; max-width: none;
   }
   #landing-hero .hero-ribbon-wrap {
-    width: 100%; flex-direction: column; align-items: stretch; gap: 10px; margin: 0 0 22px;
-    background: none; border: none; box-shadow: none; padding: 0; border-radius: 0;
+    width: auto; margin: 0 0 14px; padding: 0;
+    background: none; border: none; box-shadow: none; border-radius: 0;
   }
-  #landing-hero .hero-ribbon-label { font-size: 0.8rem; font-weight: 500; color: var(--text-3); }
-  #landing-hero .hero-color-ribbon { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
+  #landing-hero .hero-color-ribbon { display: flex; gap: 10px; }
   #landing-hero .hero-color-dot {
-    width: 100%; height: 44px; border-radius: 6px; border: none; box-shadow: none; transform: none;
+    width: 30px; height: 30px; border-radius: 50%; border: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); transform: none;
   }
   #landing-hero .hero-color-dot:hover,
-  #landing-hero .hero-color-dot.active { transform: none; box-shadow: inset 0 0 0 2px var(--bg), 0 0 0 2px var(--text-1); }
-  #landing-hero .hero-actions { width: 100%; margin: 0; justify-content: flex-start; }
-  #landing-hero .hero-btn-primary {
-    width: 100%; height: 48px; padding: 0; border-radius: 8px; box-shadow: none; transform: none; font-weight: 600;
+  #landing-hero .hero-color-dot.active { transform: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text-1); }
+  #landing-hero .hero-actions { width: auto; margin: 0; justify-content: flex-start; }
+  /* le lien reste discret même quand une couleur est choisie (styles posés en JS) */
+  #landing-hero #hero-cta-explore {
+    width: auto; height: auto; padding: 4px 0; border: none !important; border-radius: 0;
+    background: none !important; box-shadow: none !important; color: var(--text-1) !important; transform: none;
+    font-size: 0.88rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px;
   }
-  #landing-hero .hero-close-btn { top: 22px; right: 14px; }
+  #landing-hero .hero-close-btn {
+    top: 16px; right: 10px; width: 32px; height: 32px; background: none; border: none; box-shadow: none; color: var(--text-3);
+  }
 
   /* ── Sélecteur de couleur : panneau en bas d'écran ── */
   #cosmos-color-modal { align-items: flex-end; padding: 0; }
