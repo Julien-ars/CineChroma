@@ -190,7 +190,8 @@ def refresh_recent_media(session, film: dict) -> list:
 
     changed = []
     for key, value in fresh.items():
-        if key in ("id", "type_media") or _is_empty(value):
+        # date_sortie est conservée : avec le titre, elle sert de clé aux favoris côté site.
+        if key in ("id", "type_media", "date_sortie") or _is_empty(value):
             continue
         if film.get(key) != value:
             film[key] = value

@@ -368,7 +368,8 @@ def fetch_tmdb_movie_full(movie_id: int, session: requests.Session = None) -> di
     realisateur = ", ".join(directors) if directors else ""
 
     # Genres
-    genres = [g.get("name") for g in data_main.get("genres", [])]
+    # Genres en français (comme le reste de la base) ; data_main est renvoyé en anglais.
+    genres = [g.get("name") for g in (data_fr.get("genres") or data_main.get("genres", []))]
     orig_lang = data_main.get("original_language", "en")
     est_animation = any("anim" in g.lower() for g in genres)
 
@@ -402,7 +403,7 @@ def fetch_tmdb_movie_full(movie_id: int, session: requests.Session = None) -> di
         "langue_origine": orig_lang,
         "note_moyenne": round(data_main.get("vote_average", 0), 2),
         "popularite": round(data_main.get("popularity", 0), 2),
-        "resume_fr": data_fr.get("overview") or data_main.get("overview", ""),
+        "resume_fr": data_fr.get("overview") or "",  # jamais de texte anglais ici : le site se rabat déjà sur resume_en
         "resume_en": data_en.get("overview") or "",
         "resume_ja": data_ja.get("overview") or "",
         "bande_annonce_url_fr": trailer_fr,
@@ -476,7 +477,8 @@ def fetch_tmdb_tv_full(tv_id: int, session: requests.Session = None) -> dict:
     realisateur = ", ".join(created_by[:3]) if created_by else ""
 
     # Genres & Détection Animation / Animé
-    genres = [g.get("name") for g in data_main.get("genres", [])]
+    # Genres en français (comme le reste de la base) ; data_main est renvoyé en anglais.
+    genres = [g.get("name") for g in (data_fr.get("genres") or data_main.get("genres", []))]
     orig_lang = data_main.get("original_language", "en")
     origin_countries = data_main.get("origin_country", [])
 
@@ -561,7 +563,7 @@ def fetch_tmdb_tv_full(tv_id: int, session: requests.Session = None) -> dict:
         "langue_origine": orig_lang,
         "note_moyenne": round(data_main.get("vote_average", 0), 2),
         "popularite": round(data_main.get("popularity", 0), 2),
-        "resume_fr": data_fr.get("overview") or data_main.get("overview", ""),
+        "resume_fr": data_fr.get("overview") or "",  # jamais de texte anglais ici : le site se rabat déjà sur resume_en
         "resume_en": data_en.get("overview") or "",
         "resume_ja": data_ja.get("overview") or "",
         "bande_annonce_url_fr": trailer_fr,
