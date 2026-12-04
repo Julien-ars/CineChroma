@@ -12082,3 +12082,102 @@ body.page-exit {
   from { transform: translateY(24px); opacity: 0; }
   to   { transform: none; opacity: 1; }
 }
+
+
+/* ============================================================
+   DESIGN SOBRE (déc. 2026) — toutes tailles d'écran
+   Moins de « bulles » : plus de pilules ni de cercles autour de
+   chaque bouton. Les choix actifs se lisent au texte (gras,
+   souligné) plutôt qu'à une pastille. Couche finale : les
+   !important répondent aux règles plus anciennes qui en ont.
+============================================================ */
+:root, [data-theme="dark"], [data-theme="light"] { --radius-pill: 6px; }
+
+/* Boutons-icônes : plus de cercle ni de fond */
+.header-icon-btn,
+.header-avatar-btn,
+.drawer-close-btn,
+.cosmos-modal-close,
+.hero-close-btn {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+}
+.header-icon-btn:hover, .header-avatar-btn:hover, .drawer-close-btn:hover { background: transparent !important; opacity: 0.7; }
+
+/* Recherche et bouton « Couleur » : coins droits adoucis, pas d'ombre */
+#search-pill { border-radius: 8px !important; box-shadow: none !important; }
+#color-picker-trigger { border-radius: 6px !important; box-shadow: none !important; }
+
+/* Types de média : onglets soulignés, sans boîte */
+.media-type-pills { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+.media-pill-btn { background: none !important; box-shadow: none !important; border-radius: 0 !important; border-bottom: 2px solid transparent !important; }
+.media-pill-btn.active { color: var(--text-1) !important; border-bottom-color: var(--text-1) !important; }
+
+/* Panneau Filtres */
+.drawer-option-btn { background: none !important; color: var(--text-3) !important; border-radius: 0 !important; }
+.drawer-option-btn.active { background: none !important; color: var(--text-1) !important; font-weight: 600 !important; }
+.drawer-option-btn.active::before { content: '→ '; }
+.drawer-mode-btn {
+  background: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  border-bottom: 2px solid var(--border) !important; color: var(--text-3) !important;
+}
+.drawer-mode-btn.active { color: var(--text-1) !important; border-bottom-color: var(--text-1) !important; }
+.drawer-mode-btn.active * { color: var(--text-1) !important; }
+.drawer-chip,
+.drawer-chip--fav,
+.drawer-chip--classics {
+  background: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 4px 0 !important; margin-right: 12px !important; color: var(--text-2) !important; font-weight: 400 !important;
+}
+.drawer-chip:hover { color: var(--text-1) !important; }
+.drawer-chip.active {
+  color: var(--text-1) !important; font-weight: 600 !important;
+  text-decoration: underline !important; text-underline-offset: 4px !important; text-decoration-thickness: 1.5px !important;
+}
+.lang-search-input { border-radius: 6px !important; }
+.drawer-btn-primary, .drawer-btn-outline { border-radius: 6px !important; box-shadow: none !important; }
+.drawer-btn-outline { border: none !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Menu ☰ */
+.nav-menu-link--active { background: none !important; font-weight: 600 !important; color: var(--text-1) !important; }
+.lang-switch-btn {
+  background: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 4px 6px !important; color: var(--text-3) !important;
+}
+.lang-switch-btn.active {
+  color: var(--text-1) !important; font-weight: 600 !important;
+  text-decoration: underline !important; text-underline-offset: 4px !important;
+}
+
+/* Fiche film */
+.modal-genres .genre-tag {
+  background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important;
+  color: var(--text-2) !important; font-weight: 400 !important;
+}
+.modal-genres .genre-tag + .genre-tag::before { content: '·'; margin: 0 7px; color: var(--text-3); }
+.modal-action-btn-circle {
+  border-radius: 8px !important; background: none !important; border: 1px solid var(--border-mid) !important; box-shadow: none !important;
+}
+.modal-3d-toggle-btn {
+  background: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; text-decoration: underline; text-underline-offset: 3px; color: var(--text-3) !important;
+}
+.modal-palette-validate-btn { border-radius: 6px !important; box-shadow: none !important; }
+.modal-meta-grid { background: none !important; border: none !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+.modal-rating-row { background: none !important; border: none !important; box-shadow: none !important; }
+
+/* Sélecteur de couleur */
+.modal-color-chip { border-radius: 4px !important; box-shadow: none !important; }
+.picker-btn-add-text, .picker-search-btn-confirm { border-radius: 6px !important; box-shadow: none !important; }
+
+/* Accueil */
+.hero-ribbon-wrap { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+.hero-btn-primary { border-radius: 6px !important; box-shadow: none !important; }
+.hero-btn-secondary {
+  background: none !important; border: none !important; box-shadow: none !important;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Couleurs actives (mobile) : pastille + code, sans cadre */
+@media (max-width: 640px) {
+  #active-filter-bar .cosmos-color-line-item { border: none !important; padding: 0 !important; }
+}
