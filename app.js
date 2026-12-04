@@ -148,16 +148,16 @@ const I18N = {
     popularity:          'popularité',
     color_added:         'Couleur ajoutée',
     color_max:           'Maximum 5 couleurs',
-    picker_title:        'Couleurs recherchées',
-    picker_sub:          'Jusqu\'à 5. Les affiches doivent contenir toutes les couleurs choisies.',
+    picker_title:        'Votre palette',
+    picker_sub:          'Jusqu\'à 5 couleurs. Chaque affiche trouvée les contient toutes.',
     picker_presets:      'Nuancier',
-    picker_custom:       'Couleur précise',
+    picker_custom:       'Choisir une couleur',
     picker_clear:        'Tout retirer',
     picker_empty:        'Aucune couleur. Touchez une teinte du nuancier ou réglez une couleur précise.',
     picker_remove:       'Retirer',
     picker_replace:      'Remplacer',
     picker_added:        'Déjà ajoutée',
-    picker_add:          'Ajouter',
+    picker_add:          'Ajouter à la palette',
     picker_apply:        'Voir les affiches',
     picker_apply_none:   'Retirer les couleurs',
     color_removed:       'Couleur retirée',
@@ -359,16 +359,16 @@ const I18N = {
     popularity:          'popularity',
     color_added:         'Color added',
     color_max:           'Maximum 5 colors',
-    picker_title:        'Colors to search',
-    picker_sub:          'Up to 5. Posters must contain every color you pick.',
+    picker_title:        'Your palette',
+    picker_sub:          'Up to 5 colors. Every poster found contains all of them.',
     picker_presets:      'Swatches',
-    picker_custom:       'Exact color',
+    picker_custom:       'Pick a color',
     picker_clear:        'Remove all',
     picker_empty:        'No color yet. Tap a swatch or set an exact color.',
     picker_remove:       'Remove',
     picker_replace:      'Replace',
     picker_added:        'Already added',
-    picker_add:          'Add',
+    picker_add:          'Add to palette',
     picker_apply:        'Show posters',
     picker_apply_none:   'Clear colors',
     color_removed:       'Color removed',
@@ -570,16 +570,16 @@ const I18N = {
       popularity:          '人気度',
       color_added:         '色が追加されました',
       color_max:           '最大5色',
-      picker_title:        '検索する色',
-      picker_sub:          '最大5色。選んだすべての色を含むポスターを表示します。',
+      picker_title:        'あなたのパレット',
+      picker_sub:          '最大5色。見つかるポスターはすべての色を含みます。',
       picker_presets:      'カラーパレット',
-      picker_custom:       '色を細かく指定',
+      picker_custom:       '色を選ぶ',
       picker_clear:        'すべて削除',
       picker_empty:        '色が選ばれていません。パレットの色をタップするか、色を指定してください。',
       picker_remove:       '削除',
       picker_replace:      '置き換え',
       picker_added:        '追加済み',
-      picker_add:          '追加',
+      picker_add:          'パレットに追加',
       picker_apply:        'ポスターを表示',
       picker_apply_none:   '色をクリア',
       color_removed:       '色が削除されました',
@@ -848,7 +848,6 @@ const dom = {
   pickerSearchBtn:      $('#picker-search-btn'),
   pickerValidationRow:  $('#picker-validation-row'),
   modalActiveColorsRow: $('#modal-active-colors-row'),
-  ccPresets:            $('#cc-presets'),
   ccClearBtn:           $('#cc-clear-btn'),
   modalAmbientGlow:     $('#modal-ambient-glow'),
 
@@ -1740,45 +1739,10 @@ function setupCosmosColorPicker() {
     });
   }
 
-  buildPickerPresets();
 
   dom.colorPickerTrigger.addEventListener('click', openColorModal);
   dom.colorModalClose.addEventListener('click', closeColorModal);
   dom.colorModalBackdrop.addEventListener('click', closeColorModal);
-}
-
-// Nuancier : teintes courantes sur les affiches (rouges, chauds, verts, bleus, violets, neutres)
-const PICKER_PRESETS = [
-  '#E50914', '#C1121F', '#7F1D1D', '#E85D04', '#F4A261', '#FFD60A',
-  '#E9C46A', '#6A994E', '#2D6A4F', '#2A9D8F', '#0F7C8C', '#48CAE4',
-  '#1D4ED8', '#0B1F3A', '#5A189A', '#C77DFF', '#FF4D9D', '#F8C8DC',
-  '#7F4F24', '#D4A373', '#F1FAEE', '#ADB5BD', '#495057', '#000000',
-];
-
-function buildPickerPresets() {
-  if (!dom.ccPresets) return;
-  dom.ccPresets.innerHTML = '';
-  for (const hex of PICKER_PRESETS) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'cc-swatch';
-    b.style.background = hex;
-    b.dataset.hex = hex;
-    b.title = hex;
-    b.setAttribute('aria-label', hex);
-    b.addEventListener('click', () => {
-      const draft = state.pickerDraft;
-      if (draft.includes(hex)) {
-        draft.splice(draft.indexOf(hex), 1);
-      } else {
-        if (draft.length >= CONFIG.MAX_COLORS) { showToast(t('color_max')); return; }
-        draft.push(hex);
-      }
-      setPickerColorFromHex(hex);
-      renderModalActiveColorsRow();
-    });
-    dom.ccPresets.appendChild(b);
-  }
 }
 
 // editHex : couleur active à modifier (clic sur sa pastille dans la barre des couleurs)
@@ -1787,8 +1751,10 @@ function openColorModal(editHex) {
   document.body.style.overflow = 'hidden';
   state.pickerDraft = [...state.activeColors];
   state.editingColorHex = (typeof editHex === 'string' && state.activeColors.includes(editHex)) ? editHex : null;
+  // Démarrer le réglage sur une couleur qui n'est pas encore dans la palette
+  const starters = ['#E50914', '#1D4ED8', '#FFD60A', '#2A9D8F', '#8B5CF6', '#E85D04'];
   const initial = state.editingColorHex
-    || (state.activeColors.length ? state.activeColors[state.activeColors.length - 1] : '#E50914');
+    || starters.find(h => !state.pickerDraft.includes(h)) || '#808080';
   setPickerColorFromHex(initial);
   renderModalActiveColorsRow();
 }
@@ -1831,42 +1797,48 @@ function updatePickerColorOutputs() {
 
 function renderModalActiveColorsRow() {
   const draft = state.pickerDraft;
-  const row = dom.modalActiveColorsRow;
-  row.innerHTML = '';
+  const strip = dom.modalActiveColorsRow;
+  strip.innerHTML = '';
 
-  if (!draft.length) {
-    const empty = document.createElement('p');
-    empty.className = 'cc-empty';
-    empty.textContent = t('picker_empty');
-    row.appendChild(empty);
-  }
-  for (const hex of draft) {
-    const chip = document.createElement('span');
-    chip.className = 'cc-chip' + (hex === state.editingColorHex ? ' is-editing' : '');
-    chip.innerHTML = `<span class="cc-chip-dot" style="background:${hex}"></span><span class="cc-chip-hex">${hex}</span>`;
+  // 5 cases, comme les palettes des affiches : couleurs choisies puis cases libres
+  for (let i = 0; i < CONFIG.MAX_COLORS; i++) {
+    const hex = draft[i];
+    const slot = document.createElement('div');
+    if (!hex) {
+      slot.className = 'cc-slot is-empty';
+      // la première case libre montre la couleur en cours de réglage
+      if (i === draft.length && !state.editingColorHex && !draft.includes(state.pickerHex)) {
+        slot.classList.add('is-preview');
+        slot.style.setProperty('--preview', state.pickerHex);
+      }
+      strip.appendChild(slot);
+      continue;
+    }
+    const rgb = hexToRgb(hex);
+    const light = rgb && (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) > 150;
+    slot.className = 'cc-slot' + (hex === state.editingColorHex ? ' is-editing' : '') + (light ? ' is-light' : '');
+    slot.style.background = hex;
+    slot.title = hex;
+    slot.innerHTML = `<span class="cc-slot-hex">${hex.replace('#', '')}</span>`;
+    // toucher la case : la reprendre pour l'ajuster
+    slot.addEventListener('click', () => {
+      state.editingColorHex = (state.editingColorHex === hex) ? null : hex;
+      setPickerColorFromHex(hex);
+      renderModalActiveColorsRow();
+    });
     const del = document.createElement('button');
     del.type = 'button';
-    del.className = 'cc-chip-del';
+    del.className = 'cc-slot-del';
     del.setAttribute('aria-label', `${t('picker_remove')} ${hex}`);
     del.textContent = '×';
-    del.addEventListener('click', () => {
+    del.addEventListener('click', (e) => {
+      e.stopPropagation();
       draft.splice(draft.indexOf(hex), 1);
       if (state.editingColorHex === hex) state.editingColorHex = null;
       renderModalActiveColorsRow();
     });
-    chip.appendChild(del);
-    // toucher la pastille : la reprendre dans « Couleur précise » pour l'ajuster
-    chip.querySelector('.cc-chip-dot').addEventListener('click', () => {
-      state.editingColorHex = hex;
-      setPickerColorFromHex(hex);
-      renderModalActiveColorsRow();
-    });
-    row.appendChild(chip);
-  }
-
-  // Nuancier : marquer les teintes déjà choisies
-  if (dom.ccPresets) {
-    dom.ccPresets.querySelectorAll('.cc-swatch').forEach(b => b.classList.toggle('is-selected', draft.includes(b.dataset.hex)));
+    slot.appendChild(del);
+    strip.appendChild(slot);
   }
 
   // Bouton « Ajouter » : dit ce qu'il va faire

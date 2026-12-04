@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shrikhand&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2.9.0" />
+  <link rel="stylesheet" href="style.css?v=3.0.0" />
 
   <!-- Three.js & OrbitControls -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -267,8 +267,8 @@
       <!-- En-tête -->
       <div class="cc-head">
         <div>
-          <h2 class="cc-title" data-i18n="picker_title">Couleurs recherchées</h2>
-          <p class="cc-sub" data-i18n="picker_sub">Jusqu'à 5. Les affiches doivent contenir toutes les couleurs choisies.</p>
+          <h2 class="cc-title" data-i18n="picker_title">Votre palette</h2>
+          <p class="cc-sub" data-i18n="picker_sub">Jusqu'à 5 couleurs. Chaque affiche trouvée les contient toutes.</p>
         </div>
         <button class="cosmos-modal-close" id="color-modal-close" aria-label="Fermer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
@@ -277,15 +277,11 @@
         </button>
       </div>
 
-      <!-- Couleurs déjà choisies (brouillon, appliqué au clic sur le bouton principal) -->
-      <div id="modal-active-colors-row" class="cc-selected" aria-live="polite"></div>
+      <!-- La palette : 5 cases, comme les palettes des affiches (brouillon, appliqué au clic sur le bouton principal) -->
+      <div id="modal-active-colors-row" class="cc-strip" aria-live="polite"></div>
 
-      <!-- Nuancier : un toucher ajoute ou retire la couleur -->
-      <p class="cc-label" data-i18n="picker_presets">Nuancier</p>
-      <div id="cc-presets" class="cc-presets"></div>
-
-      <!-- Couleur précise -->
-      <p class="cc-label" data-i18n="picker_custom">Couleur précise</p>
+      <!-- Choisir une couleur -->
+      <p class="cc-label" data-i18n="picker_custom">Choisir une couleur</p>
       <div class="picker-2d-container" id="picker-2d-box">
         <div class="picker-2d-bg" id="picker-2d-bg"></div>
         <div class="picker-2d-white"></div>
@@ -300,7 +296,7 @@
           <div id="picker-swatch-dot" class="picker-swatch-dot" style="background:#ff0000"></div>
           <input type="text" id="picker-hex-input" value="#FF0000" maxlength="7" spellcheck="false" aria-label="Code hexadécimal" />
         </div>
-        <button id="picker-add-color-btn" class="cc-btn-secondary" type="button">Ajouter</button>
+        <button id="picker-add-color-btn" class="cc-btn-secondary" type="button">Ajouter à la palette</button>
       </div>
 
       <!-- Pied : une seule action principale -->
@@ -992,6 +988,6 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="./three-cloud.js?v=2.0.7"></script>
-  <script src="./app.js?v=2.3.0"></script>
+  <script src="./app.js?v=2.4.0"></script>
 </body>
 </html>
