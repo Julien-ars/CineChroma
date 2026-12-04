@@ -12262,3 +12262,81 @@ body.page-exit {
   #cosmos-color-modal .picker-2d-container { height: 140px; margin-top: 0; }
   #cosmos-color-modal .cc-btn-primary { flex: 1; }
 }
+
+
+/* ============================================================
+   MENU ☰ (déc. 2026)
+   Partout : « Ajouter une œuvre » sans violet.
+   Téléphone : plein écran, grands liens sans icônes, deux niveaux.
+============================================================ */
+#nav-link-add-movie,
+[data-theme="light"] #nav-link-add-movie { color: var(--text-2) !important; }
+#nav-link-add-movie svg,
+[data-theme="light"] #nav-link-add-movie svg { color: currentColor !important; stroke: currentColor !important; }
+#nav-link-add-movie:hover,
+[data-theme="light"] #nav-link-add-movie:hover { color: var(--text-1) !important; background: none !important; }
+
+@media (max-width: 640px) {
+  .nav-menu-backdrop { display: none !important; }
+  .nav-menu-content {
+    width: 100% !important; max-width: none !important; height: 100% !important; height: 100dvh !important;
+    border: none !important; box-shadow: none !important; background: var(--bg) !important;
+    animation: cc-menu-fade 0.18s ease-out !important;
+  }
+  /* En-tête aligné sur celui de la page : la croix remplace le ☰ au même endroit */
+  .nav-menu-header { height: 58px; padding: 0 12px 0 16px !important; border-bottom: none !important; }
+  .nav-menu-header .drawer-close-btn { width: 40px; height: 40px; color: var(--text-1); }
+  .nav-menu-header .drawer-close-btn svg { width: 20px; height: 20px; }
+
+  .nav-menu-links { padding: 18px 24px 24px !important; gap: 0 !important; }
+  .nav-menu-link svg,
+  .nav-menu-lang-section > svg { display: none !important; }
+
+  /* 1er niveau : les rubriques, en grand */
+  .nav-menu-link {
+    padding: 7px 0 !important; border-radius: 0 !important; background: none !important;
+    font-size: 1.75rem !important; font-weight: 600 !important; letter-spacing: -0.025em; line-height: 1.2;
+    color: var(--text-3) !important;
+    animation: cc-menu-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .nav-menu-link--active { color: var(--text-1) !important; }
+  .nav-menu-link:active { opacity: 0.6; }
+
+  /* 2e niveau : liens secondaires, en petit, sous un espace */
+  /* repérés par leur adresse (les id varient d'une page à l'autre) */
+  .nav-menu-links a[id="nav-link-add-movie"], .nav-menu-links a[href*="add=open"],
+  .nav-menu-links a[href$="contact.html"], .nav-menu-links a[href$="about.html"], .nav-menu-links a.logout-link {
+    font-size: 1rem !important; font-weight: 500 !important; letter-spacing: 0; padding: 6px 0 !important;
+    color: var(--text-2) !important;
+  }
+  .nav-menu-links a[href$="contact.html"].nav-menu-link--active,
+  .nav-menu-links a[href$="about.html"].nav-menu-link--active { color: var(--text-1) !important; font-weight: 600 !important; }
+  .nav-menu-links a#nav-link-gallery, .nav-menu-links a[href$="index.html"] { order: 1; }
+  .nav-menu-links a[href$="game.html"] { order: 2; }
+  .nav-menu-links a[href*="tab=likes"] { order: 3; }
+  .nav-menu-links a[href*="tab=collections"] { order: 4; }
+  .nav-menu-links a[href$="profile.html"] { order: 5; }
+  .nav-menu-separator { order: 6; height: 0 !important; background: none !important; margin: 18px 0 8px !important; }
+  .nav-menu-links a#nav-link-add-movie, .nav-menu-links a[href*="add=open"] { order: 7; }
+  .nav-menu-links a[href$="about.html"] { order: 8; }
+  .nav-menu-links a[href$="contact.html"] { order: 9; }
+  .nav-menu-links a.logout-link { order: 10; }
+
+  /* Langue tout en bas, en texte */
+  .nav-menu-lang-section { order: 11; margin-top: auto; padding: 24px 0 0 !important; }
+  .nav-menu-lang-section .lang-switch-btn { font-size: 0.9rem !important; padding: 4px 14px 4px 0 !important; }
+  .nav-menu-footer { border-top: none !important; padding: 8px 24px calc(16px + env(safe-area-inset-bottom)) !important; }
+
+  /* Apparition en léger décalé */
+  .nav-menu-links > :nth-child(1) { animation-delay: 0.02s; }
+  .nav-menu-links > :nth-child(2) { animation-delay: 0.05s; }
+  .nav-menu-links > :nth-child(3) { animation-delay: 0.08s; }
+  .nav-menu-links > :nth-child(4) { animation-delay: 0.11s; }
+  .nav-menu-links > :nth-child(5) { animation-delay: 0.14s; }
+  .nav-menu-links > :nth-child(n+6) { animation-delay: 0.17s; }
+}
+@keyframes cc-menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cc-menu-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu-content, .nav-menu-link { animation: none !important; }
+}
