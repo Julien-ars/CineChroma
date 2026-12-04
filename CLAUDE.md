@@ -21,10 +21,12 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 
 ## Moteur (app.js)
 - `colorDistance` = ΔE CIE76 en LAB. `getSingleColorScoreForPoster` → `getFilmMultiColorScore` (ET = produit des scores, OU = somme).
+- Une couleur ne compte que si les couleurs de la palette proches d'elle couvrent au moins `CONFIG.MIN_COLOR_COVERAGE` = 10 % de l'affiche (depuis le 4/12).
+- L'affiche montrée (`getMatchingPosterUrl`) est la meilleure du style préféré (sans texte) qui contient la couleur ; sinon la meilleure toutes catégories.
 - `applyFiltersAndRender` filtre les œuvres. Le filtre de style d'affiche ne joue que sur l'affiche affichée (`getMatchingPosterUrl`).
-- URL : `readURL` / `updateURL` (vers la ligne 4060). Paramètres `colors` (sans `#`), `tol`, `mode` (écrit seulement si `or`). Défauts : ET, tolérance 30, tri par popularité.
+- URL : `readURL` / `updateURL` (vers la ligne 4110). Paramètres `colors` (sans `#`), `tol`, `mode` (écrit seulement si `or`), `sort`. Défauts : ET, tolérance 30, tri par popularité ; tri par pertinence dès qu'une couleur est choisie (accueil, sélecteur, lien sans `sort`).
 - Un lien avec recherche (`colors`, `q`, `genres`, `langs`) masque le hero d'accueil (`initLandingHero`).
-- Références (tolérance 30, base du 15/11) : `#0F7C8C` + `#E07B1A` → 2 626 œuvres / 4 514 affiches ; `#E50914` → 6 488 / 16 104.
+- Références (tolérance 30, base de 16 249 œuvres, règle des 10 %) : `#0F7C8C` + `#E07B1A` → 1 395 œuvres / 2 254 affiches ; `#E50914` → 3 923 / 8 436. Avant la règle des 10 % (base du 15/11, chiffres du PDF MVP) : 2 626 / 4 514 et 6 488 / 16 104.
 
 ## Points connus
 - Les 3 JSON (106 Mo, ~19 Mo en brotli) sont téléchargés en entier au démarrage : ne passera pas à 100 000 œuvres.
