@@ -12581,3 +12581,25 @@ body.page-exit {
     flex: 1 !important; height: 48px; border-radius: 0 !important; font-size: 0.95rem !important; font-weight: 600 !important;
   }
 }
+
+
+/* ============================================================
+   VISIONNEUSE D'AFFICHE (déc. 2026)
+   Petit « Télécharger » sous l'affiche agrandie.
+============================================================ */
+.poster-lightbox { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.9) !important; }
+.poster-lightbox .lightbox-glow { display: none !important; }
+.poster-lightbox-content { flex-direction: column; gap: 14px; }
+.lightbox-img { max-height: calc(90vh - 44px) !important; border-radius: 0 !important; box-shadow: none !important; }
+.lightbox-download {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px;
+  background: none; border: none; color: rgba(255,255,255,0.85); font-size: 0.85rem; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.lightbox-download::before {
+  content: ''; width: 12px; height: 12px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.lightbox-download:hover { color: #fff; }

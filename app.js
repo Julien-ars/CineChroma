@@ -4567,6 +4567,15 @@ function bindEvents() {
       dom.lightbox.classList.add('active');
     });
 
+    // « Télécharger » sous l'affiche agrandie (ne ferme pas la visionneuse)
+    const lbDownload = document.getElementById('lightbox-download-btn');
+    if (lbDownload) {
+      lbDownload.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.modalFilm) downloadPosterImage(state.modalFilm);
+      });
+    }
+
     dom.lightbox.addEventListener('click', () => {
       dom.lightbox.classList.remove('active');
       setTimeout(() => {
