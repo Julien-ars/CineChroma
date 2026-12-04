@@ -148,6 +148,18 @@ const I18N = {
     popularity:          'popularité',
     color_added:         'Couleur ajoutée',
     color_max:           'Maximum 5 couleurs',
+    picker_title:        'Couleurs recherchées',
+    picker_sub:          'Jusqu\'à 5. Les affiches doivent contenir toutes les couleurs choisies.',
+    picker_presets:      'Nuancier',
+    picker_custom:       'Couleur précise',
+    picker_clear:        'Tout retirer',
+    picker_empty:        'Aucune couleur. Touchez une teinte du nuancier ou réglez une couleur précise.',
+    picker_remove:       'Retirer',
+    picker_replace:      'Remplacer',
+    picker_added:        'Déjà ajoutée',
+    picker_add:          'Ajouter',
+    picker_apply:        'Voir les affiches',
+    picker_apply_none:   'Retirer les couleurs',
     color_removed:       'Couleur retirée',
     favorites:           'Favoris',
     fav_added:           'Ajouté aux favoris',
@@ -347,6 +359,18 @@ const I18N = {
     popularity:          'popularity',
     color_added:         'Color added',
     color_max:           'Maximum 5 colors',
+    picker_title:        'Colors to search',
+    picker_sub:          'Up to 5. Posters must contain every color you pick.',
+    picker_presets:      'Swatches',
+    picker_custom:       'Exact color',
+    picker_clear:        'Remove all',
+    picker_empty:        'No color yet. Tap a swatch or set an exact color.',
+    picker_remove:       'Remove',
+    picker_replace:      'Replace',
+    picker_added:        'Already added',
+    picker_add:          'Add',
+    picker_apply:        'Show posters',
+    picker_apply_none:   'Clear colors',
     color_removed:       'Color removed',
     favorites:           'Favorites',
     fav_added:           'Added to favorites',
@@ -546,6 +570,18 @@ const I18N = {
       popularity:          '人気度',
       color_added:         '色が追加されました',
       color_max:           '最大5色',
+      picker_title:        '検索する色',
+      picker_sub:          '最大5色。選んだすべての色を含むポスターを表示します。',
+      picker_presets:      'カラーパレット',
+      picker_custom:       '色を細かく指定',
+      picker_clear:        'すべて削除',
+      picker_empty:        '色が選ばれていません。パレットの色をタップするか、色を指定してください。',
+      picker_remove:       '削除',
+      picker_replace:      '置き換え',
+      picker_added:        '追加済み',
+      picker_add:          '追加',
+      picker_apply:        'ポスターを表示',
+      picker_apply_none:   '色をクリア',
       color_removed:       '色が削除されました',
       favorites:           'お気に入り',
       fav_added:           'お気に入りに追加しました',
@@ -756,6 +792,7 @@ const state = {
   pickerVal:       1,
   pickerHex:       '#FF0000',
   editingColorHex: null,
+  pickerDraft:     [],   // couleurs choisies dans le sélecteur, appliquées au clic sur « Voir les affiches »
   isDragging2D:    false,
 };
 
@@ -811,6 +848,8 @@ const dom = {
   pickerSearchBtn:      $('#picker-search-btn'),
   pickerValidationRow:  $('#picker-validation-row'),
   modalActiveColorsRow: $('#modal-active-colors-row'),
+  ccPresets:            $('#cc-presets'),
+  ccClearBtn:           $('#cc-clear-btn'),
   modalAmbientGlow:     $('#modal-ambient-glow'),
 
   // Image Search Modal
@@ -1448,7 +1487,6 @@ function syncUIFromState() {
   // Clear selections button inside sub-navbar
   dom.clearAllColorsBtn.hidden = (state.activeColors.length === 0 && state.activeGenres.size === 0 && state.activeLanguages.size === 0 && !state.activeImageSrc);
 
-  dom.pickerSearchBtn.hidden = (state.activeColors.length === 0);
 }
 
 /* ============================================================
@@ -1552,9 +1590,7 @@ function renderActiveFilterBar() {
 
       // Click dot -> modify/edit color in modal
       line.querySelector('.cosmos-color-dot-lg').addEventListener('click', () => {
-        setPickerColorFromHex(hex);
-        state.editingColorHex = hex;
-        openColorModal();
+        openColorModal(hex);
       });
 
       // Click #HEX text -> copy to clipboard
@@ -1664,62 +1700,97 @@ function setupCosmosColorPicker() {
     }
   });
 
+  // Ajouter (ou remplacer) la couleur précise dans le brouillon
   dom.pickerAddColorBtn.addEventListener('click', () => {
-    if (state.activeColors.length >= CONFIG.MAX_COLORS) {
-      showToast(t('color_max'));
-      return;
-    }
-    if (state.editingColorHex && state.activeColors.includes(state.editingColorHex)) {
-      const idx = state.activeColors.indexOf(state.editingColorHex);
-      state.activeColors[idx] = state.pickerHex;
+    const hex = state.pickerHex;
+    const draft = state.pickerDraft;
+    if (state.editingColorHex && draft.includes(state.editingColorHex)) {
+      draft[draft.indexOf(state.editingColorHex)] = hex;
       state.editingColorHex = null;
-    } else if (!state.activeColors.includes(state.pickerHex)) {
-      state.activeColors.push(state.pickerHex);
+    } else if (!draft.includes(hex)) {
+      if (draft.length >= CONFIG.MAX_COLORS) { showToast(t('color_max')); return; }
+      draft.push(hex);
     }
+    state.pickerDraft = [...new Set(draft)];
     renderModalActiveColorsRow();
-    if (dom.pickerValidationRow) {
-      dom.pickerValidationRow.removeAttribute('hidden');
-      dom.pickerValidationRow.style.display = 'flex';
-    }
-    dom.pickerAddColorBtn.classList.remove('initial-dark');
-    showToast(t('color_added'));
   });
 
+  // Seule action qui modifie la recherche
   dom.pickerSearchBtn.addEventListener('click', () => {
-    if (state.activeColors.length === 0 && state.pickerHex) {
-      state.activeColors.push(state.pickerHex);
-    }
+    const changed = state.pickerDraft.join() !== state.activeColors.join();
+    state.activeColors = [...state.pickerDraft];
     if (state.activeColors.length > 0) {
-      // When validating a color, activate all 3 poster styles
+      // Comme avant : les 3 styles d'affiche et le tri par pertinence couleur
       state.activePosterStyles = new Set(['textless', 'origine', 'monde']);
-      closeColorModal();
-      if (state.sort !== 'relevance') state.sort = 'relevance';
-      applyFiltersAndRender();
-      updateURL();
-      syncUIFromState();
+      if (changed && state.sort !== 'relevance') state.sort = 'relevance';
+    } else if (state.sort === 'relevance') {
+      state.sort = CONFIG.DEFAULT_SORT;
     }
+    closeColorModal();
+    applyFiltersAndRender();
+    updateURL();
+    syncUIFromState();
   });
+
+  if (dom.ccClearBtn) {
+    dom.ccClearBtn.addEventListener('click', () => {
+      state.pickerDraft = [];
+      state.editingColorHex = null;
+      renderModalActiveColorsRow();
+    });
+  }
+
+  buildPickerPresets();
 
   dom.colorPickerTrigger.addEventListener('click', openColorModal);
   dom.colorModalClose.addEventListener('click', closeColorModal);
   dom.colorModalBackdrop.addEventListener('click', closeColorModal);
 }
 
-function openColorModal() {
+// Nuancier : teintes courantes sur les affiches (rouges, chauds, verts, bleus, violets, neutres)
+const PICKER_PRESETS = [
+  '#E50914', '#C1121F', '#7F1D1D', '#E85D04', '#F4A261', '#FFD60A',
+  '#E9C46A', '#6A994E', '#2D6A4F', '#2A9D8F', '#0F7C8C', '#48CAE4',
+  '#1D4ED8', '#0B1F3A', '#5A189A', '#C77DFF', '#FF4D9D', '#F8C8DC',
+  '#7F4F24', '#D4A373', '#F1FAEE', '#ADB5BD', '#495057', '#000000',
+];
+
+function buildPickerPresets() {
+  if (!dom.ccPresets) return;
+  dom.ccPresets.innerHTML = '';
+  for (const hex of PICKER_PRESETS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cc-swatch';
+    b.style.background = hex;
+    b.dataset.hex = hex;
+    b.title = hex;
+    b.setAttribute('aria-label', hex);
+    b.addEventListener('click', () => {
+      const draft = state.pickerDraft;
+      if (draft.includes(hex)) {
+        draft.splice(draft.indexOf(hex), 1);
+      } else {
+        if (draft.length >= CONFIG.MAX_COLORS) { showToast(t('color_max')); return; }
+        draft.push(hex);
+      }
+      setPickerColorFromHex(hex);
+      renderModalActiveColorsRow();
+    });
+    dom.ccPresets.appendChild(b);
+  }
+}
+
+// editHex : couleur active à modifier (clic sur sa pastille dans la barre des couleurs)
+function openColorModal(editHex) {
   dom.cosmosColorModal.removeAttribute('hidden');
   document.body.style.overflow = 'hidden';
-
-  const initial = state.activeColors.length > 0
-    ? state.activeColors[state.activeColors.length - 1]
-    : '#FF0000';
+  state.pickerDraft = [...state.activeColors];
+  state.editingColorHex = (typeof editHex === 'string' && state.activeColors.includes(editHex)) ? editHex : null;
+  const initial = state.editingColorHex
+    || (state.activeColors.length ? state.activeColors[state.activeColors.length - 1] : '#E50914');
   setPickerColorFromHex(initial);
   renderModalActiveColorsRow();
-  
-  if (state.activeColors.length === 0) {
-    dom.pickerAddColorBtn.classList.add('initial-dark');
-  } else {
-    dom.pickerAddColorBtn.classList.remove('initial-dark');
-  }
 }
 
 function closeColorModal() {
@@ -1746,10 +1817,7 @@ function setPickerColorFromHex(hex) {
 
   dom.pickerSwatchDot.style.background = state.pickerHex;
   dom.pickerHexInput.value = state.pickerHex;
-  
-  if (dom.pickerAddColorBtn) {
-    dom.pickerAddColorBtn.classList.remove('initial-dark');
-  }
+  if (!dom.cosmosColorModal.hidden) renderModalActiveColorsRow();
 }
 
 function updatePickerColorOutputs() {
@@ -1758,50 +1826,69 @@ function updatePickerColorOutputs() {
 
   dom.pickerSwatchDot.style.background = state.pickerHex;
   dom.pickerHexInput.value = state.pickerHex;
-  
-  if (dom.pickerAddColorBtn) {
-    dom.pickerAddColorBtn.classList.remove('initial-dark');
-  }
+  if (!dom.cosmosColorModal.hidden) renderModalActiveColorsRow();
 }
 
 function renderModalActiveColorsRow() {
-  dom.modalActiveColorsRow.innerHTML = '';
+  const draft = state.pickerDraft;
+  const row = dom.modalActiveColorsRow;
+  row.innerHTML = '';
 
-  if (!state.activeColors.length) {
-    if (dom.pickerValidationRow) {
-      dom.pickerValidationRow.setAttribute('hidden', '');
-      dom.pickerValidationRow.style.display = 'none';
-    }
-    if (dom.pickerSearchBtn) {
-      dom.pickerSearchBtn.setAttribute('hidden', '');
-      dom.pickerSearchBtn.style.display = 'none';
-    }
-    return;
+  if (!draft.length) {
+    const empty = document.createElement('p');
+    empty.className = 'cc-empty';
+    empty.textContent = t('picker_empty');
+    row.appendChild(empty);
   }
-
-  if (dom.pickerValidationRow) {
-    dom.pickerValidationRow.removeAttribute('hidden');
-    dom.pickerValidationRow.style.display = 'flex';
-  }
-  if (dom.pickerSearchBtn) {
-    dom.pickerSearchBtn.removeAttribute('hidden');
-    dom.pickerSearchBtn.style.display = 'inline-flex';
-  }
-
-  for (const hex of state.activeColors) {
-    const chip = document.createElement('div');
-    chip.className = 'modal-color-chip';
-    chip.innerHTML = `
-      <div class="modal-chip-dot" style="background:${hex}"></div>
-      <span>${hex}</span>
-      <span class="modal-chip-del" aria-label="Supprimer">×</span>
-    `;
-    chip.querySelector('.modal-chip-del').addEventListener('click', () => {
-      state.activeColors.splice(state.activeColors.indexOf(hex), 1);
+  for (const hex of draft) {
+    const chip = document.createElement('span');
+    chip.className = 'cc-chip' + (hex === state.editingColorHex ? ' is-editing' : '');
+    chip.innerHTML = `<span class="cc-chip-dot" style="background:${hex}"></span><span class="cc-chip-hex">${hex}</span>`;
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'cc-chip-del';
+    del.setAttribute('aria-label', `${t('picker_remove')} ${hex}`);
+    del.textContent = '×';
+    del.addEventListener('click', () => {
+      draft.splice(draft.indexOf(hex), 1);
+      if (state.editingColorHex === hex) state.editingColorHex = null;
       renderModalActiveColorsRow();
     });
-    dom.modalActiveColorsRow.appendChild(chip);
+    chip.appendChild(del);
+    // toucher la pastille : la reprendre dans « Couleur précise » pour l'ajuster
+    chip.querySelector('.cc-chip-dot').addEventListener('click', () => {
+      state.editingColorHex = hex;
+      setPickerColorFromHex(hex);
+      renderModalActiveColorsRow();
+    });
+    row.appendChild(chip);
   }
+
+  // Nuancier : marquer les teintes déjà choisies
+  if (dom.ccPresets) {
+    dom.ccPresets.querySelectorAll('.cc-swatch').forEach(b => b.classList.toggle('is-selected', draft.includes(b.dataset.hex)));
+  }
+
+  // Bouton « Ajouter » : dit ce qu'il va faire
+  const pickerIn = draft.includes(state.pickerHex);
+  if (state.editingColorHex && draft.includes(state.editingColorHex) && state.editingColorHex !== state.pickerHex) {
+    dom.pickerAddColorBtn.textContent = t('picker_replace');
+    dom.pickerAddColorBtn.disabled = false;
+  } else {
+    dom.pickerAddColorBtn.textContent = pickerIn ? t('picker_added') : t('picker_add');
+    dom.pickerAddColorBtn.disabled = pickerIn || draft.length >= CONFIG.MAX_COLORS;
+  }
+
+  // Bouton principal
+  const n = draft.length;
+  if (n === 0) {
+    dom.pickerSearchBtn.textContent = state.activeColors.length ? t('picker_apply_none') : t('picker_apply');
+    dom.pickerSearchBtn.disabled = state.activeColors.length === 0;
+  } else {
+    dom.pickerSearchBtn.textContent = `${t('picker_apply')} (${n})`;
+    dom.pickerSearchBtn.disabled = false;
+  }
+  if (dom.ccClearBtn) dom.ccClearBtn.hidden = n === 0;
 }
 
 /* ============================================================
