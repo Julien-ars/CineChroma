@@ -12476,3 +12476,45 @@ body.page-exit {
   #film-modal .modal-palette-dot { height: 40px !important; }
   #film-modal .modal-palette-section { margin-bottom: 30px !important; }
 }
+
+
+/* ============================================================
+   « TRIER PAR » (déc. 2026)
+   Bouton : libellé complet et un chevron. Liste : angles droits,
+   filet fin, choix actif coché, pas d'ombre ni de rebond.
+   Téléphone : panneau en bas d'écran, lignes de 48 px.
+============================================================ */
+#sort-trigger .sub-nav-sort-label { max-width: none !important; color: var(--text-1) !important; font-size: 0.75rem; }
+#sort-trigger::after {
+  content: ''; width: 6px; height: 6px; margin-left: 2px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+  opacity: 0.6;
+}
+.sort-popover {
+  border-radius: 0 !important; box-shadow: 0 8px 24px rgba(0,0,0,0.18) !important;
+  border: 1px solid var(--border-mid) !important; background: var(--bg) !important;
+  padding: 4px 0 !important; min-width: 230px !important;
+  animation: cc-menu-fade 0.12s ease-out !important;
+}
+.sort-popover-item {
+  display: flex !important; align-items: center; gap: 10px;
+  padding: 10px 16px !important; border-radius: 0 !important;
+  font-size: 0.85rem !important; font-weight: 400 !important; color: var(--text-2) !important;
+}
+.sort-popover-item::before { content: ''; width: 12px; flex: 0 0 12px; font-size: 0.8rem; color: var(--text-1); }
+.sort-popover-item:hover { background: var(--bg-surface) !important; color: var(--text-1) !important; }
+.sort-popover-item.active { color: var(--text-1) !important; font-weight: 600 !important; }
+.sort-popover-item.active::before { content: '✓'; }
+
+@media (max-width: 640px) {
+  #sort-trigger .sub-nav-sort-label { font-size: 0.82rem; }
+  .sort-popover {
+    position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important;
+    width: 100% !important; min-width: 0 !important; z-index: 650 !important;
+    border-width: 1px 0 0 !important; box-shadow: 0 -12px 40px rgba(0,0,0,0.35) !important;
+    padding: 8px 0 calc(10px + env(safe-area-inset-bottom)) !important;
+    animation: cc-sheet-up 0.2s ease-out !important;
+  }
+  .sort-popover-item { min-height: 48px; padding: 0 20px !important; font-size: 1rem !important; }
+  .sort-popover-item:hover { background: none !important; }
+}
