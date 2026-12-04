@@ -3507,7 +3507,10 @@ function populateModal(film, startingPosterIndex = 0) {
     }
   }
 
-  renderModalPalette(getFirstPalette(film));
+  // Palette de l'affiche réellement affichée (celle cliquée dans la galerie),
+  // et non celle de la première affiche du film.
+  const shownPoster = (film.affiches || [])[state.modalPosterIndex];
+  renderModalPalette(shownPoster?.palette?.length ? shownPoster.palette : getFirstPalette(film));
 
   if (dom.modalCertification) {
     if (film.certification) {
