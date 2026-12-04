@@ -12518,3 +12518,66 @@ body.page-exit {
   .sort-popover-item { min-height: 48px; padding: 0 20px !important; font-size: 1rem !important; }
   .sort-popover-item:hover { background: none !important; }
 }
+
+
+/* ============================================================
+   PANNEAU FILTRES SUR TÉLÉPHONE (déc. 2026)
+   Plein écran comme le menu ☰ ; sections séparées par des filets ;
+   genres en liste à deux colonnes avec coche ; boutons fixés en bas.
+   « Type de média » et « Trier par » sont masqués ici : ils sont
+   déjà sous la barre de recherche (onglets et menu de tri).
+============================================================ */
+@media (max-width: 640px) {
+  #burger-drawer .drawer-backdrop { display: none !important; }
+  #burger-drawer .drawer-content {
+    max-width: none !important; width: 100% !important; height: 100% !important; height: 100dvh !important;
+    background: var(--bg) !important; border: none !important; box-shadow: none !important;
+    animation: cc-menu-fade 0.18s ease-out !important;
+  }
+  #burger-drawer .drawer-header { height: 58px; padding: 0 12px 0 20px !important; border-bottom: 1px solid var(--border) !important; }
+  #burger-drawer .drawer-title { font-size: 1.15rem !important; font-weight: 700 !important; letter-spacing: -0.01em; }
+  #burger-drawer .drawer-close-btn { width: 40px !important; height: 40px !important; color: var(--text-1) !important; }
+  #burger-drawer .drawer-close-btn svg { width: 20px; height: 20px; }
+
+  #burger-drawer .drawer-body { padding: 0 !important; gap: 0 !important; }
+  #burger-drawer .drawer-section:has(#drawer-media-options),
+  #burger-drawer .drawer-section:has(#drawer-sort-options) { display: none !important; }
+  #burger-drawer .drawer-section { padding: 18px 20px !important; border-bottom: 1px solid var(--border); gap: 12px !important; }
+  #burger-drawer .drawer-section-title {
+    text-transform: none !important; letter-spacing: 0 !important; font-size: 0.95rem !important;
+    font-weight: 600 !important; color: var(--text-1) !important;
+  }
+  #burger-drawer .drawer-tol-display { font-size: 0.85rem !important; color: var(--text-2) !important; }
+
+  /* Curseur de précision : trait fin, poignée carrée */
+  #burger-drawer .drawer-range-input { height: 2px !important; border-radius: 0 !important; background: var(--border-strong) !important; }
+  #burger-drawer .drawer-range-input::-webkit-slider-thumb { width: 18px !important; height: 18px !important; border-radius: 0 !important; box-shadow: none !important; background: var(--text-1) !important; border: none !important; }
+  #burger-drawer .drawer-range-input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 0; box-shadow: none; background: var(--text-1); border: none; }
+
+  /* Recherche de langue : simple ligne soulignée */
+  #burger-drawer .lang-search-input {
+    border: none !important; border-bottom: 1px solid var(--border-strong) !important; border-radius: 0 !important;
+    background: none !important; font-size: 16px !important; height: 40px; padding-left: 26px !important;
+  }
+
+  /* Styles d'affiche et genres : liste à deux colonnes, coche pour l'actif */
+  #burger-drawer .drawer-chips-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 16px !important; }
+  #burger-drawer .drawer-chip {
+    display: flex !important; align-items: center; gap: 8px; min-height: 42px; margin: 0 !important; padding: 0 !important;
+    text-align: left; font-size: 0.95rem !important; text-decoration: none !important; color: var(--text-2) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  #burger-drawer .drawer-chip::before { content: ''; flex: 0 0 14px; font-size: 0.85rem; color: var(--text-1); }
+  #burger-drawer .drawer-chip.active { color: var(--text-1) !important; font-weight: 600 !important; text-decoration: none !important; }
+  #burger-drawer .drawer-chip.active::before { content: '✓'; }
+
+  /* Boutons fixés en bas */
+  #burger-drawer .drawer-footer {
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom)) !important; gap: 16px !important;
+    border-top: 1px solid var(--border) !important; background: var(--bg) !important; align-items: center;
+  }
+  #burger-drawer .drawer-btn-outline { flex: 0 0 auto !important; padding: 0 !important; font-size: 0.88rem !important; color: var(--text-2) !important; }
+  #burger-drawer .drawer-btn-primary {
+    flex: 1 !important; height: 48px; border-radius: 0 !important; font-size: 0.95rem !important; font-weight: 600 !important;
+  }
+}
