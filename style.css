@@ -12414,8 +12414,18 @@ body.page-exit {
   }
   #film-modal .modal-poster-col::before, #film-modal .modal-poster-col::after { display: none !important; }
   #film-modal #modal-poster-img {
-    width: 100% !important; max-width: none !important; height: auto !important; aspect-ratio: 2 / 3; box-shadow: none !important;
+    width: auto !important; max-width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; box-shadow: none !important;
+    /* l'affiche se réduit pour laisser la place aux saisons, variantes et « Télécharger »
+       (sinon le bas de la colonne était coupé sur les écrans peu hauts ou zoomés) */
+    max-height: calc(100vh - 64px - 56px - var(--cc-poster-controls, 150px)) !important;
+    align-self: flex-start;
   }
+  #film-modal:has(.modal-seasons-bar-desktop:not([hidden])) { --cc-poster-controls: 205px; }
+  /* les deux colonnes restent dans la hauteur de la fiche et défilent si besoin */
+  #film-modal .modal-layout { grid-template-rows: minmax(0, 1fr); height: auto; max-height: calc(100vh - 66px) !important; }
+  #film-modal .modal-poster-col { min-height: 0 !important; max-height: calc(100vh - 66px) !important; }
+  #film-modal .modal-seasons-bar-desktop .modal-seasons-pills { justify-content: flex-start !important; flex-wrap: wrap; }
+  #film-modal .modal-palette-validate-btn { border-radius: 0 !important; }
   #film-modal .modal-poster-cat-btn {
     text-transform: none !important; letter-spacing: 0 !important; font-size: 0.78rem !important; font-weight: 500 !important; padding: 4px 0 !important; margin-right: 14px;
   }
