@@ -11812,6 +11812,9 @@ body.page-exit {
 
 
 
+/* Langue : choisie dans le menu (☰), plus dans l'en-tête — toutes pages, toutes tailles */
+.header-lang-switcher { display: none !important; }
+
 .cosmos-clear-inline { display: none; }
 
 /* ============================================================
@@ -11822,7 +11825,6 @@ body.page-exit {
 @media (max-width: 640px) {
 
   /* ── En-tête : logo + 3 icônes, recherche pleine largeur ── */
-  #app-header .header-lang-switcher { display: none; } /* langues : dans le menu */
   #app-header .header-right { gap: 2px; }
   #app-header .header-icon-btn,
   #app-header .header-avatar-btn {
