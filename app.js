@@ -134,6 +134,7 @@ const I18N = {
     no_results_hint:     'Essayez de modifier votre recherche ou vos filtres.',
     reset_filters:       'Réinitialiser',
     download_poster:     'Télécharger',
+    similar_title:       'Palettes proches',
     share_card:          '📸 Partager la carte',
     generating_card:     'Génération de la carte...',
     watch_trailer:       'Bande-annonce',
@@ -345,6 +346,7 @@ const I18N = {
     no_results_hint:     'Try adjusting your search or filters.',
     reset_filters:       'Reset',
     download_poster:     'Download',
+    similar_title:       'Similar palettes',
     share_card:          '📸 Share Card',
     generating_card:     'Generating card...',
     watch_trailer:       'Trailer',
@@ -673,6 +675,7 @@ const I18N = {
       recent_release_badge:'新作映画',
       data_updated_success:'TMDbデータが正常に更新されました！',
       mode_3d:             '3Dモード',
+      similar_title:       '近いパレット',
       mode_3d_close:       '3Dを閉じる',
       new_to_cinechroma:   'CineChromaは初めてですか？',
       add_to_collections_title: 'コレクションに追加',
@@ -3723,6 +3726,87 @@ function updateModalPoster(film, idx) {
   }
   if (a.palette?.length) renderModalPalette(a.palette);
   updateModalAmbientGlowColor(film, idx);
+  scheduleSimilarPalettes(film, a);
+}
+
+/* ------------------------------------------------------------
+   PALETTES PROCHES
+   Distance entre deux palettes = moyenne, pondérée par la part de
+   chaque couleur, du ΔE (LAB) vers la couleur la plus proche de
+   l'autre palette, calculée dans les deux sens. Pour chaque œuvre on
+   garde sa meilleure affiche ; on affiche les 8 plus proches.
+------------------------------------------------------------ */
+function getPosterLab(affiche) {
+  if (!affiche._lab) {
+    affiche._lab = (affiche.palette || []).map(p => {
+      const rgb = hexToRgb(p.hex);
+      return rgb ? { ...rgbToLab(rgb), w: p.weight || 1 } : null;
+    }).filter(Boolean);
+  }
+  return affiche._lab;
+}
+
+function paletteDistance(A, B) {
+  const oneWay = (X, Y) => {
+    let sum = 0, wsum = 0;
+    for (const x of X) {
+      let best = Infinity;
+      for (const y of Y) {
+        const d = (x.L - y.L) ** 2 + (x.a - y.a) ** 2 + (x.b - y.b) ** 2;
+        if (d < best) best = d;
+      }
+      sum += x.w * Math.sqrt(best);
+      wsum += x.w;
+    }
+    return wsum ? sum / wsum : Infinity;
+  };
+  return (oneWay(A, B) + oneWay(B, A)) / 2;
+}
+
+function findSimilarPalettes(film, poster, count = 8) {
+  const ref = getPosterLab(poster);
+  if (ref.length < 3) return [];
+  const results = [];
+  for (const f of state.allFilms) {
+    if (f === film || !f.affiches) continue;
+    let best = Infinity, bestIdx = -1;
+    f.affiches.forEach((a, i) => {
+      if (!a.palette || a.palette.length < 3) return;
+      const d = paletteDistance(ref, getPosterLab(a));
+      if (d < best) { best = d; bestIdx = i; }
+    });
+    if (bestIdx >= 0) results.push({ film: f, idx: bestIdx, d: best });
+  }
+  results.sort((x, y) => x.d - y.d);
+  return results.slice(0, count);
+}
+
+let _similarTimer = null;
+function scheduleSimilarPalettes(film, poster) {
+  const box = document.getElementById('modal-similar');
+  const grid = document.getElementById('modal-similar-grid');
+  if (!box || !grid) return;
+  clearTimeout(_similarTimer);
+  if (!poster || !poster.palette || !poster.palette.length) { box.hidden = true; return; }
+  // calcul après l'affichage de la fiche, pour ne pas la ralentir
+  _similarTimer = setTimeout(() => {
+    if (state.modalFilm !== film) return;
+    const items = findSimilarPalettes(film, poster);
+    grid.innerHTML = '';
+    for (const { film: f, idx } of items) {
+      const a = f.affiches[idx];
+      const title = (state.lang === 'ja' && f.titre_ja) ? f.titre_ja : (state.lang === 'en' && f.titre_en) ? f.titre_en : (f.titre || f.titre_original || '');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'modal-similar-item';
+      btn.title = `${title}${f.date_sortie ? ' (' + formatYear(f.date_sortie) + ')' : ''}`;
+      btn.innerHTML = `<img src="${esc(a.affiche_w500 || a.affiche_original)}" alt="${esc(title)}" loading="lazy" decoding="async" />`
+        + `<span class="modal-similar-title">${esc(title)}</span>`;
+      btn.addEventListener('click', () => openModal(f, idx));
+      grid.appendChild(btn);
+    }
+    box.hidden = items.length === 0;
+  }, 120);
 }
 
 // Download poster function
