@@ -18,6 +18,7 @@ const CONFIG = {
   DEFAULT_SORT:      'popularity',
   DEFAULT_THRESHOLD: 30,
   MAX_COLORS:        5,
+  MIN_COLOR_COVERAGE: 10, // % minimal de l'affiche couvert par la couleur demandée
   SCROLL_TOP_OFFSET: 350,
 };
 
@@ -1159,6 +1160,7 @@ function colorDistance(hexA, hexB) {
 
 function getSingleColorScoreForPoster(affiche, targetHex, threshold) {
   let totalScore = 0;
+  let matchedWeight = 0; // part de l'affiche (en %) couverte par des couleurs proches
   for (const item of (affiche.palette || [])) {
     const hex = typeof item === 'string' ? item : (item.hex || '');
     if (!hex) continue;
@@ -1168,8 +1170,12 @@ function getSingleColorScoreForPoster(affiche, targetHex, threshold) {
       const proximity = Math.pow(1 - d / threshold, 1.5);
       const coverage = weight;
       totalScore += proximity * coverage;
+      matchedWeight += weight;
     }
   }
+  // Une simple touche de la couleur ne suffit pas : elle doit couvrir
+  // au moins CONFIG.MIN_COLOR_COVERAGE % de l'affiche.
+  if (matchedWeight < CONFIG.MIN_COLOR_COVERAGE) return 0;
   return totalScore;
 }
 
@@ -1218,30 +1224,28 @@ function getMatchingPosterUrl(film) {
     return defaultPoster.affiche_w500 || defaultPoster.affiche_original || null;
   }
 
-  let bestPoster = candidates[0];
-  let maxScore = -1;
-
-  for (const affiche of candidates) {
-    let posterScore = 0;
+  const posterScore = (affiche) => {
     if (state.filterMode === 'and') {
       let product = 1;
       for (const targetHex of state.activeColors) {
         const s = getSingleColorScoreForPoster(affiche, targetHex, state.colorThreshold);
-        if (s <= 0) { product = 0; break; }
+        if (s <= 0) return 0;
         product *= s;
       }
-      posterScore = product;
-    } else {
-      for (const targetHex of state.activeColors) {
-        posterScore += getSingleColorScoreForPoster(affiche, targetHex, state.colorThreshold);
-      }
+      return product;
     }
-    
-    if (posterScore > maxScore) {
-      maxScore = posterScore;
-      bestPoster = affiche;
+    let sum = 0;
+    for (const targetHex of state.activeColors) {
+      sum += getSingleColorScoreForPoster(affiche, targetHex, state.colorThreshold);
     }
-  }
+    return sum;
+  };
+  const bestOf = (list) => list.reduce((best, a) => (posterScore(a) > posterScore(best) ? a : best), list[0]);
+
+  // Le style préféré (ex. « sans texte ») ne l'emporte que s'il contient la couleur :
+  // sinon on montre l'affiche qui a fait retenir l'œuvre, quelle que soit sa catégorie.
+  let bestPoster = bestOf(candidates);
+  if (posterScore(bestPoster) <= 0) bestPoster = bestOf(film.affiches);
 
   return bestPoster.affiche_w500 || bestPoster.affiche_original || null;
 }
@@ -2944,6 +2948,8 @@ function triggerHeroColorSearch(colorHex) {
       state.activeColors.shift();
     }
     state.activeColors.push(colorHex);
+    // Comme « Valider » dans le sélecteur : tri par pertinence couleur
+    if (state.sort !== 'relevance') state.sort = 'relevance';
     applyFiltersAndRender();
     updateURL();
     showToast(t('color_added'));
@@ -4122,6 +4128,7 @@ function readURL() {
       .filter(h => /^#[0-9a-fA-F]{6}$/.test(h));
   }
   if (p.has('sort'))   state.sort = p.get('sort');
+  else if (state.activeColors.length) state.sort = 'relevance'; // lien de recherche couleur sans tri explicite
   if (p.has('tol'))    state.colorThreshold = parseInt(p.get('tol'),10) || CONFIG.DEFAULT_THRESHOLD;
   if (p.has('mode'))   state.filterMode = p.get('mode') === 'or' ? 'or' : 'and';
   else                 state.filterMode = 'and';
