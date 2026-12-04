@@ -3183,6 +3183,16 @@ function openModal(film, startingPosterIndex = 0) {
   if (dom.filmModal) {
     dom.filmModal.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
+
+    // Toujours repartir du haut de la fiche. À faire APRÈS l'affichage : tant que la
+    // fiche est masquée, le navigateur ignore scrollTop et garde l'ancienne position
+    // (on rouvrait une fiche là où la précédente avait été quittée, tout en bas).
+    const resetScroll = () => {
+      dom.filmModal.querySelectorAll('.modal-container, .modal-layout, .modal-info-col, .modal-poster-col')
+        .forEach(el => { el.scrollTop = 0; });
+    };
+    resetScroll();
+    requestAnimationFrame(resetScroll);
     
     // Trigger animation classes
     requestAnimationFrame(() => {
@@ -3193,7 +3203,7 @@ function openModal(film, startingPosterIndex = 0) {
   }
   
   if (dom.modalClose) {
-    setTimeout(() => dom.modalClose.focus(), 80);
+    setTimeout(() => dom.modalClose.focus({ preventScroll: true }), 80);
   }
 }
 
