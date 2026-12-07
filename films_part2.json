@@ -1,5 +1,703 @@
 [
   {
+    "id": 16337,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Massacre à la tronçonneuse 2",
+    "titre_en": "The Texas Chainsaw Massacre 2",
+    "titre_ja": "悪魔のいけにえ2",
+    "titre_original": "The Texas Chainsaw Massacre 2",
+    "date_sortie": "1986-08-22",
+    "genres": [
+      "Horreur",
+      "Comédie"
+    ],
+    "duree_minutes": 100,
+    "realisateur": "Tobe Hooper",
+    "langue_origine": "en",
+    "note_moyenne": 5.664,
+    "popularite": 4.0311,
+    "resume_fr": "Depuis plus de 10 ans, le Texas Ranger Lefty Enright cherche sans relâche à venger le meurtre brutal des enfants de son frère par Leatherface et sa famille de cannibales. Aujourd’hui est son jour de chance : une présentatrice de radio vient de les enregistrer en train de se livrer à leur activité favorite. Faîtes chauffer les tronçonneuses et préparez-vous à des batailles épiques au sein même du repaire de la famille Sawyer !",
+    "resume_en": "A radio host is victimised by the notorious cannibal family while a former Texas Marshal hunts them.",
+    "resume_ja": "人を殺して、その肉を売っていた殺人鬼一家。彼らの凶行がうやむやになってから12年がたった。\r 2人の高校生がダラスに遊びに行くため車を走らせ、自動車電話でラジオ局のＤＪストレッチ（キャロライン・ウィリアムズ）に話しかける。2人が追い抜いたバンが攻撃してきた。バンの屋根に立った怪人レザーフェイス（ビル・ジョンソン）が、電動のこぎりで2人を切りさいた。翌日、2人の死体をテキサス・レンジャーのレフティ・エンライト（デニス・ホッパー）が見に来た。彼は甥が11年前に行方不明になって以来、執念深く行方を追っていたのだ。",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=hoR94Oe8eDg",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=cJi0AOSoKXA",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/uOhl3RjA8JrvxXHgp98FRq0HJGR.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/uOhl3RjA8JrvxXHgp98FRq0HJGR.jpg",
+        "palette": [
+          {
+            "hex": "#151145",
+            "weight": 38.57
+          },
+          {
+            "hex": "#f6f1f7",
+            "weight": 25.41
+          },
+          {
+            "hex": "#0b0406",
+            "weight": 17.65
+          },
+          {
+            "hex": "#572e2b",
+            "weight": 9.83
+          },
+          {
+            "hex": "#ab8185",
+            "weight": 8.54
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/8ezje97sV0i1JSRjuP4wbTw9E7l.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/8ezje97sV0i1JSRjuP4wbTw9E7l.jpg",
+        "palette": [
+          {
+            "hex": "#16151a",
+            "weight": 33.79
+          },
+          {
+            "hex": "#29447c",
+            "weight": 27.69
+          },
+          {
+            "hex": "#d8d8dd",
+            "weight": 23.81
+          },
+          {
+            "hex": "#7b6f6f",
+            "weight": 12.33
+          },
+          {
+            "hex": "#7b8dcd",
+            "weight": 2.38
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/ilLnF9dFV2OakMocwQ4PkyONiRi.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/ilLnF9dFV2OakMocwQ4PkyONiRi.jpg",
+        "palette": [
+          {
+            "hex": "#e1ded7",
+            "weight": 34.09
+          },
+          {
+            "hex": "#14131a",
+            "weight": 25.69
+          },
+          {
+            "hex": "#0c3a91",
+            "weight": 18.0
+          },
+          {
+            "hex": "#547ea1",
+            "weight": 13.82
+          },
+          {
+            "hex": "#ada44a",
+            "weight": 8.4
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/cO1Dvg7k87lHSPOdumn3ddJEKdX.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/cO1Dvg7k87lHSPOdumn3ddJEKdX.jpg",
+        "palette": [
+          {
+            "hex": "#111116",
+            "weight": 31.99
+          },
+          {
+            "hex": "#cfced3",
+            "weight": 26.45
+          },
+          {
+            "hex": "#664f53",
+            "weight": 14.26
+          },
+          {
+            "hex": "#394c82",
+            "weight": 13.97
+          },
+          {
+            "hex": "#e90e12",
+            "weight": 13.33
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/dssMSbgkuyCoSkHJe19PegLpYgf.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/dssMSbgkuyCoSkHJe19PegLpYgf.jpg",
+        "palette": [
+          {
+            "hex": "#273b74",
+            "weight": 27.61
+          },
+          {
+            "hex": "#cdc5cf",
+            "weight": 25.42
+          },
+          {
+            "hex": "#30151e",
+            "weight": 24.27
+          },
+          {
+            "hex": "#805f6d",
+            "weight": 17.25
+          },
+          {
+            "hex": "#e4151c",
+            "weight": 5.45
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/uGAc33aPLNgSWw8r6fjJh2i4JyO.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/uGAc33aPLNgSWw8r6fjJh2i4JyO.jpg",
+        "palette": [
+          {
+            "hex": "#c4402d",
+            "weight": 28.6
+          },
+          {
+            "hex": "#e0b994",
+            "weight": 26.51
+          },
+          {
+            "hex": "#873d30",
+            "weight": 20.25
+          },
+          {
+            "hex": "#2b0e0c",
+            "weight": 17.74
+          },
+          {
+            "hex": "#403a4b",
+            "weight": 6.91
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/qUpQtCAjyNLpndY9q1bACY6Q56H.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/qUpQtCAjyNLpndY9q1bACY6Q56H.jpg",
+        "palette": [
+          {
+            "hex": "#261a18",
+            "weight": 28.48
+          },
+          {
+            "hex": "#e3a68f",
+            "weight": 23.18
+          },
+          {
+            "hex": "#9f75ab",
+            "weight": 21.27
+          },
+          {
+            "hex": "#6b4f4d",
+            "weight": 15.88
+          },
+          {
+            "hex": "#93b17e",
+            "weight": 11.19
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/jiPsRi5NPnZkhEbMb4KF1hCivUM.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/jiPsRi5NPnZkhEbMb4KF1hCivUM.jpg",
+        "palette": [
+          {
+            "hex": "#14131a",
+            "weight": 38.99
+          },
+          {
+            "hex": "#d5d5db",
+            "weight": 24.99
+          },
+          {
+            "hex": "#2f4678",
+            "weight": 21.25
+          },
+          {
+            "hex": "#776868",
+            "weight": 12.54
+          },
+          {
+            "hex": "#c72118",
+            "weight": 2.23
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/l5LDUW8fYdDR5B1yJimZ1bAhqCl.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/l5LDUW8fYdDR5B1yJimZ1bAhqCl.jpg",
+        "palette": [
+          {
+            "hex": "#0c0303",
+            "weight": 51.97
+          },
+          {
+            "hex": "#4f110a",
+            "weight": 16.84
+          },
+          {
+            "hex": "#9b280a",
+            "weight": 14.26
+          },
+          {
+            "hex": "#d3ac33",
+            "weight": 10.39
+          },
+          {
+            "hex": "#825825",
+            "weight": 6.53
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 8027706,
+    "budget": 4500000,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 97430,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "L'Homme aux poings de fer",
+    "titre_en": "The Man with the Iron Fists",
+    "titre_ja": "アイアン・フィスト",
+    "titre_original": "The Man with the Iron Fists",
+    "date_sortie": "2012-11-02",
+    "genres": [
+      "Action"
+    ],
+    "duree_minutes": 96,
+    "realisateur": "RZA",
+    "langue_origine": "en",
+    "note_moyenne": 5.522,
+    "popularite": 5.5792,
+    "resume_fr": "Depuis son arrivée dans un village de la jungle chinoise, un forgeron venu de la ville (RZA) est contraint par des factions tribales radicales à fabriquer des armes de destruction élaborées. Quand l'irruption d'une guerre clanique semble inévitable, l'étranger fait appel à une énergie ancestrale qui le transforme en une véritable arme humaine. Combattant aux côtés de héros de légende et d'implacables brutes, cet ancien reclus va devoir apprendre à contenir et maîtriser son nouveau pouvoir s'il veut parvenir à sauver ceux à qui il a choisi de se rallier.",
+    "resume_en": "In feudal China, a blacksmith who makes weapons for a small village is put in the position where he must defend himself and his fellow villagers.",
+    "resume_ja": "数多くの部族が抗争に明け暮れる19世紀中国のジャングル・ヴィレッジで、後継者問題から族長が暗殺されたことを発端にライオン族の内部紛争が勃発。それは部族内にとどまらず他部族も巻き込んだ巨大抗争へと発展してしまう。争いの絶えない街の中で唯一平和だった娼館ピンク・ブロッサムでも、ついにし烈な戦いが巻き起こる。",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=E07QyTELOeI",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=ZBUpXKzmJww",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/wuSkepGQcAvpHrbqWzAwGfPRphz.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/wuSkepGQcAvpHrbqWzAwGfPRphz.jpg",
+        "palette": [
+          {
+            "hex": "#080403",
+            "weight": 55.56
+          },
+          {
+            "hex": "#48332c",
+            "weight": 16.93
+          },
+          {
+            "hex": "#867a74",
+            "weight": 11.99
+          },
+          {
+            "hex": "#dbd6cf",
+            "weight": 8.39
+          },
+          {
+            "hex": "#9d6543",
+            "weight": 7.13
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/nHgkRj6Igx3QsHmTyF4oAfBjAE7.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/nHgkRj6Igx3QsHmTyF4oAfBjAE7.jpg",
+        "palette": [
+          {
+            "hex": "#090404",
+            "weight": 53.21
+          },
+          {
+            "hex": "#967d6e",
+            "weight": 14.77
+          },
+          {
+            "hex": "#483934",
+            "weight": 14.21
+          },
+          {
+            "hex": "#dad6d3",
+            "weight": 10.81
+          },
+          {
+            "hex": "#6a3724",
+            "weight": 7.0
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/qheU5tQAq6FLEcqUHkxLITiUe58.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/qheU5tQAq6FLEcqUHkxLITiUe58.jpg",
+        "palette": [
+          {
+            "hex": "#dedbd1",
+            "weight": 41.63
+          },
+          {
+            "hex": "#52514e",
+            "weight": 18.54
+          },
+          {
+            "hex": "#171515",
+            "weight": 17.81
+          },
+          {
+            "hex": "#92908b",
+            "weight": 17.0
+          },
+          {
+            "hex": "#a22624",
+            "weight": 5.01
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/x14PXv8AuFjwhAWXqafJ8jXx3k7.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/x14PXv8AuFjwhAWXqafJ8jXx3k7.jpg",
+        "palette": [
+          {
+            "hex": "#6b819a",
+            "weight": 28.04
+          },
+          {
+            "hex": "#2d3f5f",
+            "weight": 26.14
+          },
+          {
+            "hex": "#76344a",
+            "weight": 16.7
+          },
+          {
+            "hex": "#af2d34",
+            "weight": 15.19
+          },
+          {
+            "hex": "#af96a2",
+            "weight": 13.93
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/cJ9CbEyHEJ3jK5QbUmwHArWwgcj.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/cJ9CbEyHEJ3jK5QbUmwHArWwgcj.jpg",
+        "palette": [
+          {
+            "hex": "#0c0a0d",
+            "weight": 52.64
+          },
+          {
+            "hex": "#563d3a",
+            "weight": 19.19
+          },
+          {
+            "hex": "#c6bdb6",
+            "weight": 12.34
+          },
+          {
+            "hex": "#a56951",
+            "weight": 12.05
+          },
+          {
+            "hex": "#d1262f",
+            "weight": 3.79
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/7CUWjm9ZQUX8AI5B7GjOrqh1NXc.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/7CUWjm9ZQUX8AI5B7GjOrqh1NXc.jpg",
+        "palette": [
+          {
+            "hex": "#070607",
+            "weight": 63.68
+          },
+          {
+            "hex": "#383538",
+            "weight": 10.66
+          },
+          {
+            "hex": "#6c6a6c",
+            "weight": 9.83
+          },
+          {
+            "hex": "#e9e9ea",
+            "weight": 9.0
+          },
+          {
+            "hex": "#a2a2a4",
+            "weight": 6.83
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/5RgQulKvhwz69Ef6vJLpmDH6i2R.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/5RgQulKvhwz69Ef6vJLpmDH6i2R.jpg",
+        "palette": [
+          {
+            "hex": "#090708",
+            "weight": 46.82
+          },
+          {
+            "hex": "#7a7a7f",
+            "weight": 18.61
+          },
+          {
+            "hex": "#39393c",
+            "weight": 17.59
+          },
+          {
+            "hex": "#dfe0e2",
+            "weight": 12.5
+          },
+          {
+            "hex": "#4e1b33",
+            "weight": 4.48
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 20546518,
+    "budget": 15000000,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
+    "id": 74723,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Le Chien Milliardaire",
+    "titre_en": "Dog Gone",
+    "titre_ja": "わんぱくバディーズ ダイヤ泥棒をやっつけろ！",
+    "titre_original": "Dog Gone",
+    "date_sortie": "2008-10-07",
+    "genres": [
+      "Comédie",
+      "Familial"
+    ],
+    "duree_minutes": 93,
+    "realisateur": "Mark Stouffer",
+    "langue_origine": "en",
+    "note_moyenne": 6.5,
+    "popularite": 3.383,
+    "resume_fr": "Owen, un jeune garçon intelligent trouve un golden retriever abandonné. Très vite, il s'attache à l'animal mais découvre dans son collier une poignée de diamants. En réalité, les pierres ont été placées par une bande de voleurs en cavale qui n'aspirent qu'à remettre la main sur le chien.",
+    "resume_en": "A courageous boy battles a gang of bumbling thieves to rescue a dog carrying a fortune in stolen diamonds.",
+    "resume_ja": "ある日、12歳のオーウェンは、犬を手荒く連れまわしている怪しげな３人組を目撃。首輪がきつすぎるのを見るに見かねてゆるめてあげたところ、犬が脱走！なんと、その犬には、泥棒たちが盗んだ500万ドルのダイヤが隠されていた！オーウェンは、泥棒3人衆から犬を守るために“森のマッドマン”と恐れられる伝説の男が住む山に建てた秘密の小屋で犬をかくまう。しかし、ついに隠れ家が見つかってしまい、泥棒たちとの全面対決が始まる。",
+    "bande_annonce_url_fr": null,
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=lqufby9HnyY",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/1ndojRuuCbKfqt9YgHotJ8aP4gP.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/1ndojRuuCbKfqt9YgHotJ8aP4gP.jpg",
+        "palette": [
+          {
+            "hex": "#d3d5d1",
+            "weight": 25.13
+          },
+          {
+            "hex": "#50433a",
+            "weight": 21.79
+          },
+          {
+            "hex": "#c69a6b",
+            "weight": 20.73
+          },
+          {
+            "hex": "#44a2d9",
+            "weight": 19.95
+          },
+          {
+            "hex": "#cd4923",
+            "weight": 12.41
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/3945eNmMd3dky4r6dSKKoPJ6EVx.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/3945eNmMd3dky4r6dSKKoPJ6EVx.jpg",
+        "palette": [
+          {
+            "hex": "#dee1e5",
+            "weight": 29.3
+          },
+          {
+            "hex": "#64514b",
+            "weight": 23.48
+          },
+          {
+            "hex": "#c89f89",
+            "weight": 21.78
+          },
+          {
+            "hex": "#e26143",
+            "weight": 13.0
+          },
+          {
+            "hex": "#58aedc",
+            "weight": 12.44
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/vsMLlX9hOqckneLaZOAHjFyjWQ9.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/vsMLlX9hOqckneLaZOAHjFyjWQ9.jpg",
+        "palette": [
+          {
+            "hex": "#a1d0e7",
+            "weight": 28.87
+          },
+          {
+            "hex": "#ccb098",
+            "weight": 22.6
+          },
+          {
+            "hex": "#746255",
+            "weight": 20.15
+          },
+          {
+            "hex": "#2c2721",
+            "weight": 18.38
+          },
+          {
+            "hex": "#d1482e",
+            "weight": 9.99
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/5dMLwZjPORLQUQf0uDg8TBSgqiD.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/5dMLwZjPORLQUQf0uDg8TBSgqiD.jpg",
+        "palette": [
+          {
+            "hex": "#f6f4f0",
+            "weight": 28.93
+          },
+          {
+            "hex": "#8e6559",
+            "weight": 19.47
+          },
+          {
+            "hex": "#c6b4a7",
+            "weight": 18.78
+          },
+          {
+            "hex": "#b4693c",
+            "weight": 17.32
+          },
+          {
+            "hex": "#33292b",
+            "weight": 15.5
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/2x2rRINDuZLX9EG71H5M2BIIqeD.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/2x2rRINDuZLX9EG71H5M2BIIqeD.jpg",
+        "palette": [
+          {
+            "hex": "#49452c",
+            "weight": 28.03
+          },
+          {
+            "hex": "#bda173",
+            "weight": 21.87
+          },
+          {
+            "hex": "#3f87ce",
+            "weight": 21.44
+          },
+          {
+            "hex": "#aec6d5",
+            "weight": 16.73
+          },
+          {
+            "hex": "#c46229",
+            "weight": 11.93
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/61NM9YVbWO1rbn3vPrUrf4zxgXf.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/61NM9YVbWO1rbn3vPrUrf4zxgXf.jpg",
+        "palette": [
+          {
+            "hex": "#41382a",
+            "weight": 24.71
+          },
+          {
+            "hex": "#bacfcd",
+            "weight": 22.59
+          },
+          {
+            "hex": "#287fd4",
+            "weight": 21.72
+          },
+          {
+            "hex": "#cda763",
+            "weight": 17.47
+          },
+          {
+            "hex": "#d35129",
+            "weight": 13.51
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
     "id": 646683,
     "est_serie": false,
     "type_media": "movie",
@@ -181321,8 +182019,8 @@
     "duree_minutes": 132,
     "realisateur": "László Nemes",
     "langue_origine": "fr",
-    "note_moyenne": 6.4,
-    "popularite": 2.54,
+    "note_moyenne": 6.41,
+    "popularite": 2.75,
     "revenue": 0,
     "budget": 0,
     "resume_fr": "Juin 1943, Jean Moulin, chef de la Résistance, est arrêté alors qu’il tente de réunifier les forces de l’Armée Secrète Interrogé par Klaus Barbie, le chef de la Gestapo de Lyon, Moulin est entraîné dans une confrontation implacable. Son ultime combat face à la manipulation et la brutalité commence. Le destin de la France libre en dépend.",
@@ -181340,46 +182038,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/iLznRv0WTMNvn35LAmTDkMZXMj6.jpg",
         "palette": [
           {
-            "hex": "#656762",
-            "weight": 45.63
+            "hex": "#656763",
+            "weight": 45.64
           },
           {
             "hex": "#1b1f30",
-            "weight": 27.5
+            "weight": 27.54
           },
           {
             "hex": "#3f3a3b",
-            "weight": 13.51
+            "weight": 13.54
           },
           {
-            "hex": "#8a7963",
-            "weight": 9.51
+            "hex": "#8a7861",
+            "weight": 9.34
           },
           {
-            "hex": "#c7ccc7",
-            "weight": 3.85
+            "hex": "#c6cbc5",
+            "weight": 3.94
           }
         ],
         "palette_brute": [
           {
-            "hex": "#656762",
-            "weight": 45.63
+            "hex": "#656763",
+            "weight": 45.64
           },
           {
             "hex": "#1b1f30",
-            "weight": 27.5
+            "weight": 27.54
           },
           {
             "hex": "#3f3a3b",
-            "weight": 13.51
+            "weight": 13.54
           },
           {
-            "hex": "#8a7963",
-            "weight": 9.51
+            "hex": "#8a7861",
+            "weight": 9.34
           },
           {
-            "hex": "#c7ccc7",
-            "weight": 3.85
+            "hex": "#c6cbc5",
+            "weight": 3.94
           }
         ]
       },
@@ -181392,45 +182090,45 @@
         "palette": [
           {
             "hex": "#0b0b13",
-            "weight": 41.53
+            "weight": 40.84
           },
           {
-            "hex": "#606363",
-            "weight": 22.67
+            "hex": "#5f6262",
+            "weight": 22.55
           },
           {
-            "hex": "#322f37",
-            "weight": 20.46
+            "hex": "#312e36",
+            "weight": 20.59
           },
           {
-            "hex": "#929587",
-            "weight": 7.89
+            "hex": "#909386",
+            "weight": 8.49
           },
           {
-            "hex": "#865e49",
-            "weight": 7.45
+            "hex": "#855d49",
+            "weight": 7.52
           }
         ],
         "palette_brute": [
           {
             "hex": "#0b0b13",
-            "weight": 41.53
+            "weight": 40.84
           },
           {
-            "hex": "#606363",
-            "weight": 22.67
+            "hex": "#5f6262",
+            "weight": 22.55
           },
           {
-            "hex": "#322f37",
-            "weight": 20.46
+            "hex": "#312e36",
+            "weight": 20.59
           },
           {
-            "hex": "#929587",
-            "weight": 7.89
+            "hex": "#909386",
+            "weight": 8.49
           },
           {
-            "hex": "#865e49",
-            "weight": 7.45
+            "hex": "#855d49",
+            "weight": 7.52
           }
         ]
       },
@@ -181443,45 +182141,45 @@
         "palette": [
           {
             "hex": "#100e0e",
-            "weight": 49.11
+            "weight": 48.95
           },
           {
-            "hex": "#3d2e27",
-            "weight": 19.72
+            "hex": "#3c2e27",
+            "weight": 19.83
           },
           {
             "hex": "#f9f4ee",
-            "weight": 15.85
+            "weight": 15.72
           },
           {
-            "hex": "#846451",
-            "weight": 9.08
+            "hex": "#846551",
+            "weight": 9.25
           },
           {
-            "hex": "#d2b49a",
-            "weight": 6.25
+            "hex": "#d3b79d",
+            "weight": 6.26
           }
         ],
         "palette_brute": [
           {
             "hex": "#100e0e",
-            "weight": 49.11
+            "weight": 48.95
           },
           {
-            "hex": "#3d2e27",
-            "weight": 19.72
+            "hex": "#3c2e27",
+            "weight": 19.83
           },
           {
             "hex": "#f9f4ee",
-            "weight": 15.85
+            "weight": 15.72
           },
           {
-            "hex": "#846451",
-            "weight": 9.08
+            "hex": "#846551",
+            "weight": 9.25
           },
           {
-            "hex": "#d2b49a",
-            "weight": 6.25
+            "hex": "#d3b79d",
+            "weight": 6.26
           }
         ]
       },
@@ -181494,45 +182192,45 @@
         "palette": [
           {
             "hex": "#08080e",
-            "weight": 29.57
+            "weight": 29.84
           },
           {
             "hex": "#484243",
-            "weight": 22.66
+            "weight": 22.58
           },
           {
-            "hex": "#6c706d",
-            "weight": 19.79
+            "hex": "#6d706d",
+            "weight": 19.89
           },
           {
-            "hex": "#1b1c2a",
-            "weight": 17.31
+            "hex": "#1c1d2b",
+            "weight": 17.15
           },
           {
-            "hex": "#9f846c",
-            "weight": 10.67
+            "hex": "#9f846b",
+            "weight": 10.55
           }
         ],
         "palette_brute": [
           {
             "hex": "#08080e",
-            "weight": 29.57
+            "weight": 29.84
           },
           {
             "hex": "#484243",
-            "weight": 22.66
+            "weight": 22.58
           },
           {
-            "hex": "#6c706d",
-            "weight": 19.79
+            "hex": "#6d706d",
+            "weight": 19.89
           },
           {
-            "hex": "#1b1c2a",
-            "weight": 17.31
+            "hex": "#1c1d2b",
+            "weight": 17.15
           },
           {
-            "hex": "#9f846c",
-            "weight": 10.67
+            "hex": "#9f846b",
+            "weight": 10.55
           }
         ]
       },
@@ -181544,46 +182242,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/niEnEAPjqc2Mey6IiVPtBun45ZV.jpg",
         "palette": [
           {
-            "hex": "#0f0f11",
-            "weight": 46.34
+            "hex": "#0e0f11",
+            "weight": 46.22
           },
           {
-            "hex": "#3e3330",
-            "weight": 19.44
+            "hex": "#3d3330",
+            "weight": 19.51
           },
           {
-            "hex": "#f5f2ef",
-            "weight": 16.23
+            "hex": "#f5f2ee",
+            "weight": 16.36
           },
           {
-            "hex": "#7e6356",
-            "weight": 10.7
+            "hex": "#7d6356",
+            "weight": 10.65
           },
           {
-            "hex": "#c3a890",
-            "weight": 7.29
+            "hex": "#c2a68e",
+            "weight": 7.26
           }
         ],
         "palette_brute": [
           {
-            "hex": "#0f0f11",
-            "weight": 46.34
+            "hex": "#0e0f11",
+            "weight": 46.22
           },
           {
-            "hex": "#3e3330",
-            "weight": 19.44
+            "hex": "#3d3330",
+            "weight": 19.51
           },
           {
-            "hex": "#f5f2ef",
-            "weight": 16.23
+            "hex": "#f5f2ee",
+            "weight": 16.36
           },
           {
-            "hex": "#7e6356",
-            "weight": 10.7
+            "hex": "#7d6356",
+            "weight": 10.65
           },
           {
-            "hex": "#c3a890",
-            "weight": 7.29
+            "hex": "#c2a68e",
+            "weight": 7.26
           }
         ]
       },
@@ -181596,45 +182294,45 @@
         "palette": [
           {
             "hex": "#0b0c13",
-            "weight": 33.05
+            "weight": 33.01
           },
           {
             "hex": "#393331",
-            "weight": 21.85
+            "weight": 21.86
           },
           {
             "hex": "#585a57",
-            "weight": 18.32
+            "weight": 18.17
           },
           {
-            "hex": "#84887a",
-            "weight": 16.52
+            "hex": "#83887a",
+            "weight": 16.66
           },
           {
             "hex": "#695042",
-            "weight": 10.25
+            "weight": 10.31
           }
         ],
         "palette_brute": [
           {
             "hex": "#0b0c13",
-            "weight": 33.05
+            "weight": 33.01
           },
           {
             "hex": "#393331",
-            "weight": 21.85
+            "weight": 21.86
           },
           {
             "hex": "#585a57",
-            "weight": 18.32
+            "weight": 18.17
           },
           {
-            "hex": "#84887a",
-            "weight": 16.52
+            "hex": "#83887a",
+            "weight": 16.66
           },
           {
             "hex": "#695042",
-            "weight": 10.25
+            "weight": 10.31
           }
         ]
       },
@@ -181646,46 +182344,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/f3yopLJXRBcPvgkfRji1jloDrxd.jpg",
         "palette": [
           {
-            "hex": "#0e0c09",
-            "weight": 55.77
+            "hex": "#0f0c09",
+            "weight": 56.19
           },
           {
             "hex": "#f9f2e9",
-            "weight": 15.96
+            "weight": 15.85
           },
           {
-            "hex": "#3f2e23",
-            "weight": 14.77
+            "hex": "#402f24",
+            "weight": 14.58
           },
           {
-            "hex": "#8d684e",
-            "weight": 7.46
+            "hex": "#8f6b4f",
+            "weight": 7.5
           },
           {
-            "hex": "#d3b191",
-            "weight": 6.04
+            "hex": "#d5b394",
+            "weight": 5.88
           }
         ],
         "palette_brute": [
           {
-            "hex": "#0e0c09",
-            "weight": 55.77
+            "hex": "#0f0c09",
+            "weight": 56.19
           },
           {
             "hex": "#f9f2e9",
-            "weight": 15.96
+            "weight": 15.85
           },
           {
-            "hex": "#3f2e23",
-            "weight": 14.77
+            "hex": "#402f24",
+            "weight": 14.58
           },
           {
-            "hex": "#8d684e",
-            "weight": 7.46
+            "hex": "#8f6b4f",
+            "weight": 7.5
           },
           {
-            "hex": "#d3b191",
-            "weight": 6.04
+            "hex": "#d5b394",
+            "weight": 5.88
           }
         ]
       }
@@ -241183,7 +241881,7 @@
     "realisateur": "Jon Watts",
     "langue_origine": "en",
     "note_moyenne": 7.94,
-    "popularite": 41.94,
+    "popularite": 46.87,
     "resume_fr": "Après les événements liés à l'affrontement avec Mysterio, l'identité secrète de Spider-Man a été révélée. Il est poursuivi par le gouvernement américain, qui l'accuse du meurtre de Mysterio, et traqué par les médias. Cet événement a également des conséquences terribles sur la vie de sa petite-amie M.J. et de son meilleur ami Ned. Désemparé, Peter Parker demande alors de l'aide au docteur Strange. Ce dernier lance un sort pour que tout le monde oublie que Peter est Spider-Man. Mais les choses ne se passent pas comme prévu, et cette action altère la stabilité de l'espace-temps. Cela ouvre le « multivers », un concept terrifiant dont ils ne savent quasiment rien...",
     "resume_en": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero. When he asks for help from Doctor Strange the stakes become even more dangerous, forcing him to discover what it truly means to be Spider-Man.",
     "resume_ja": "倒した敵の暴露により、世間から悪評を受けるスパイダーマン。自分の正体が知られていない世界に戻りたいと思うようになった彼は、友人のドクター・ストレンジに助けを求める。やがて魔法の力で、彼は違う世界線で2つの人生を同時に歩み始める",
@@ -241441,7 +242139,7 @@
     "budget": 200000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 23673
+    "vote_count": 23718
   },
   {
     "id": 1368166,
@@ -295391,8 +296089,8 @@
     "duree_minutes": 103,
     "realisateur": "Chris Columbus",
     "langue_origine": "en",
-    "note_moyenne": 7.469,
-    "popularite": 1.4113,
+    "note_moyenne": 7.48,
+    "popularite": 106.87,
     "resume_fr": "La famille McCallister a décidé de passer les fêtes de Noël à Paris. Seulement Kate et Peter McCallister s'aperçoivent dans l'avion qu'il leur manque le plus jeune de leurs enfants, Kevin, âgé de 9 ans. D'abord désespéré, Kevin reprend vite les choses en main et s'organise pour vivre le mieux possible. Quand deux cambrioleurs choisissent sa maison pour commettre leurs méfaits.",
     "resume_en": "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas vacation. When thieves try to break into his home, he puts up a fight like no other.",
     "resume_ja": "クリスマス休暇をパリで過ごそうと計画する、ある家族の親戚を含む15人。無事出発したと思った矢先、ママは飛行機の中で重大な忘れ物に気付く。なんと8歳の息子ケビンを家に置き忘れてしまったのだ！　こうして、ケビンはひとりぼっちで夜を過ごすことになるが、さらにその夜、空巣狙いの泥棒2人組が家に忍び込む。それに気付いたケビンは自分が家を守らなくちゃと、2人組相手にたったひとりで奇想天外な撃退作戦を展開する。",
@@ -295649,7 +296347,8 @@
     "revenue": 476684675,
     "budget": 18000000,
     "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
+    "statut_traitement": "v2_mis_a_jour",
+    "vote_count": 13227
   },
   {
     "id": 36657,
@@ -1046443,7 +1047142,7 @@
     "realisateur": "Philippe Le Guay",
     "langue_origine": "fr",
     "note_moyenne": 6.77,
-    "popularite": 1.98,
+    "popularite": 1.54,
     "revenue": 0,
     "budget": 0,
     "resume_fr": "Paris, années 60. Depuis des générations, la famille Joubert vit dans un grand appartement du 16ème arrondissement. Jean-Louis est marié à Suzanne et exerce sans grande conviction le métier d'agent de change. Il ne sait pas que tout au dessus de sa tête, au sixième étage, vit une colonie d'Espagnoles, venues travailler dans le quartier comme femmes de ménage. L'arrivée de Maria, qui vient d'être engagée chez les Joubert, va permettre à Jean-Louis de découvrir la présence de ces Espagnoles. Grâce à leur bonne humeur et leur énergie, Jean-Louis va se laisser aller et goûter les plaisirs simples de la vie. Il n'en faut pas davantage pour que son univers bascule pour de bon…",
@@ -1169366,8 +1170065,8 @@
     "duree_minutes": 160,
     "realisateur": "Na Hong-jin",
     "langue_origine": "ko",
-    "note_moyenne": 6.91,
-    "popularite": 90.8,
+    "note_moyenne": 7.0,
+    "popularite": 81.28,
     "resume_fr": "Alors que les secours sont mobilisés ailleurs et que toute communication est interrompue, les habitants de Hope doivent faire face seuls à une menace grandissante. Tandis que certains tentent de protéger le village, d’autres s’aventurent dans la montagne… mais deviennent à leur tour des proies. L’ignorance et la peur déclenchent une spirale incontrôlable aux conséquences dévastatrices.",
     "resume_en": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
     "resume_ja": "",
@@ -1169598,7 +1170297,7 @@
     "budget": 40000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 829
+    "vote_count": 914
   },
   {
     "id": 1367220,
@@ -1177620,8 +1178319,8 @@
     "duree_minutes": 193,
     "realisateur": "Nitesh Tiwari",
     "langue_origine": "hi",
-    "note_moyenne": 7.44,
-    "popularite": 62.92,
+    "note_moyenne": 7.4,
+    "popularite": 53.89,
     "resume_fr": "Une épopée ancienne suit un jeune prince et une jeune princesse dont le mariage et l'exil qui a suivi marquent le début d'un voyage légendaire. Leur histoire d'amour, de devoir et de destin ouvre la voie à de nouveaux défis.",
     "resume_en": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
     "resume_ja": "",
@@ -1177637,46 +1178336,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/cyYX9qT6df39Sct4FfeBicPyNo2.jpg",
         "palette": [
           {
-            "hex": "#100808",
-            "weight": 40.53
+            "hex": "#110909",
+            "weight": 41.99
           },
           {
-            "hex": "#491815",
-            "weight": 16.5
+            "hex": "#41354f",
+            "weight": 16.87
           },
           {
-            "hex": "#3c324c",
-            "weight": 16.32
+            "hex": "#4e1916",
+            "weight": 16.55
           },
           {
-            "hex": "#aa685a",
-            "weight": 15.57
+            "hex": "#ae6e60",
+            "weight": 14.7
           },
           {
-            "hex": "#68829b",
-            "weight": 11.08
+            "hex": "#6485a0",
+            "weight": 9.89
           }
         ],
         "palette_brute": [
           {
-            "hex": "#100808",
-            "weight": 40.53
+            "hex": "#110909",
+            "weight": 41.99
           },
           {
-            "hex": "#491815",
-            "weight": 16.5
+            "hex": "#41354f",
+            "weight": 16.87
           },
           {
-            "hex": "#3c324c",
-            "weight": 16.32
+            "hex": "#4e1916",
+            "weight": 16.55
           },
           {
-            "hex": "#aa685a",
-            "weight": 15.57
+            "hex": "#ae6e60",
+            "weight": 14.7
           },
           {
-            "hex": "#68829b",
-            "weight": 11.08
+            "hex": "#6485a0",
+            "weight": 9.89
           }
         ]
       },
@@ -1177688,46 +1178387,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/s9o3BABxHzg71WJ8BUB7evLNMzq.jpg",
         "palette": [
           {
-            "hex": "#442219",
-            "weight": 27.27
+            "hex": "#45221a",
+            "weight": 26.53
           },
           {
             "hex": "#7b412a",
-            "weight": 26.47
+            "weight": 26.12
           },
           {
             "hex": "#22120f",
-            "weight": 23.57
+            "weight": 24.74
           },
           {
             "hex": "#ba5a35",
-            "weight": 13.54
+            "weight": 13.53
           },
           {
             "hex": "#d1975a",
-            "weight": 9.15
+            "weight": 9.08
           }
         ],
         "palette_brute": [
           {
-            "hex": "#442219",
-            "weight": 27.27
+            "hex": "#45221a",
+            "weight": 26.53
           },
           {
             "hex": "#7b412a",
-            "weight": 26.47
+            "weight": 26.12
           },
           {
             "hex": "#22120f",
-            "weight": 23.57
+            "weight": 24.74
           },
           {
             "hex": "#ba5a35",
-            "weight": 13.54
+            "weight": 13.53
           },
           {
             "hex": "#d1975a",
-            "weight": 9.15
+            "weight": 9.08
           }
         ]
       },
@@ -1177739,46 +1178438,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/A4N1HAOFSnTh9uSpPlnrALifbYf.jpg",
         "palette": [
           {
-            "hex": "#271a14",
-            "weight": 30.54
+            "hex": "#281a14",
+            "weight": 30.93
           },
           {
-            "hex": "#501a14",
-            "weight": 20.55
+            "hex": "#511a14",
+            "weight": 20.48
           },
           {
-            "hex": "#f2e4d6",
-            "weight": 18.75
+            "hex": "#f2e4d5",
+            "weight": 18.97
           },
           {
-            "hex": "#996349",
-            "weight": 15.41
+            "hex": "#9b654a",
+            "weight": 15.22
           },
           {
             "hex": "#e7c5a1",
-            "weight": 14.75
+            "weight": 14.4
           }
         ],
         "palette_brute": [
           {
-            "hex": "#271a14",
-            "weight": 30.54
+            "hex": "#281a14",
+            "weight": 30.93
           },
           {
-            "hex": "#501a14",
-            "weight": 20.55
+            "hex": "#511a14",
+            "weight": 20.48
           },
           {
-            "hex": "#f2e4d6",
-            "weight": 18.75
+            "hex": "#f2e4d5",
+            "weight": 18.97
           },
           {
-            "hex": "#996349",
-            "weight": 15.41
+            "hex": "#9b654a",
+            "weight": 15.22
           },
           {
             "hex": "#e7c5a1",
-            "weight": 14.75
+            "weight": 14.4
           }
         ]
       },
@@ -1177791,45 +1178490,45 @@
         "palette": [
           {
             "hex": "#1b0f13",
-            "weight": 41.24
+            "weight": 41.18
           },
           {
-            "hex": "#4d4461",
-            "weight": 21.29
+            "hex": "#4d4460",
+            "weight": 21.34
           },
           {
-            "hex": "#ad7d6d",
-            "weight": 15.01
+            "hex": "#ad7c6d",
+            "weight": 14.98
           },
           {
             "hex": "#6d2b28",
-            "weight": 14.31
+            "weight": 14.32
           },
           {
-            "hex": "#5495b2",
-            "weight": 8.15
+            "hex": "#5695b3",
+            "weight": 8.18
           }
         ],
         "palette_brute": [
           {
             "hex": "#1b0f13",
-            "weight": 41.24
+            "weight": 41.18
           },
           {
-            "hex": "#4d4461",
-            "weight": 21.29
+            "hex": "#4d4460",
+            "weight": 21.34
           },
           {
-            "hex": "#ad7d6d",
-            "weight": 15.01
+            "hex": "#ad7c6d",
+            "weight": 14.98
           },
           {
             "hex": "#6d2b28",
-            "weight": 14.31
+            "weight": 14.32
           },
           {
-            "hex": "#5495b2",
-            "weight": 8.15
+            "hex": "#5695b3",
+            "weight": 8.18
           }
         ]
       },
@@ -1177841,46 +1178540,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/5NP1n2GX4jO4c6QILay7kaCm41k.jpg",
         "palette": [
           {
-            "hex": "#3c2019",
-            "weight": 23.73
+            "hex": "#3d2019",
+            "weight": 24.53
           },
           {
-            "hex": "#653726",
-            "weight": 22.43
+            "hex": "#6a3a27",
+            "weight": 23.72
           },
           {
-            "hex": "#1f1310",
-            "weight": 22.03
+            "hex": "#201411",
+            "weight": 22.73
           },
           {
-            "hex": "#964b2e",
-            "weight": 19.98
+            "hex": "#9e4d2f",
+            "weight": 18.05
           },
           {
-            "hex": "#d18b54",
-            "weight": 11.83
+            "hex": "#d08e55",
+            "weight": 10.97
           }
         ],
         "palette_brute": [
           {
-            "hex": "#3c2019",
-            "weight": 23.73
+            "hex": "#3d2019",
+            "weight": 24.53
           },
           {
-            "hex": "#653726",
-            "weight": 22.43
+            "hex": "#6a3a27",
+            "weight": 23.72
           },
           {
-            "hex": "#1f1310",
-            "weight": 22.03
+            "hex": "#201411",
+            "weight": 22.73
           },
           {
-            "hex": "#964b2e",
-            "weight": 19.98
+            "hex": "#9e4d2f",
+            "weight": 18.05
           },
           {
-            "hex": "#d18b54",
-            "weight": 11.83
+            "hex": "#d08e55",
+            "weight": 10.97
           }
         ]
       },
@@ -1177892,46 +1178591,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/qSb13MDWY96bZRyHdSIwjuxaXTC.jpg",
         "palette": [
           {
-            "hex": "#382b33",
-            "weight": 35.04
+            "hex": "#392c34",
+            "weight": 35.09
           },
           {
-            "hex": "#602e17",
-            "weight": 25.05
+            "hex": "#602e18",
+            "weight": 24.91
           },
           {
-            "hex": "#b15915",
-            "weight": 22.62
+            "hex": "#b05815",
+            "weight": 22.46
           },
           {
-            "hex": "#f2b31d",
-            "weight": 9.4
+            "hex": "#f1b11d",
+            "weight": 9.77
           },
           {
-            "hex": "#af9981",
-            "weight": 7.89
+            "hex": "#af9a83",
+            "weight": 7.77
           }
         ],
         "palette_brute": [
           {
-            "hex": "#382b33",
-            "weight": 35.04
+            "hex": "#392c34",
+            "weight": 35.09
           },
           {
-            "hex": "#602e17",
-            "weight": 25.05
+            "hex": "#602e18",
+            "weight": 24.91
           },
           {
-            "hex": "#b15915",
-            "weight": 22.62
+            "hex": "#b05815",
+            "weight": 22.46
           },
           {
-            "hex": "#f2b31d",
-            "weight": 9.4
+            "hex": "#f1b11d",
+            "weight": 9.77
           },
           {
-            "hex": "#af9981",
-            "weight": 7.89
+            "hex": "#af9a83",
+            "weight": 7.77
           }
         ]
       },
@@ -1177943,46 +1178642,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
         "palette": [
           {
-            "hex": "#110908",
-            "weight": 38.23
+            "hex": "#120a0a",
+            "weight": 39.89
           },
           {
-            "hex": "#4b1b18",
-            "weight": 17.76
+            "hex": "#501c19",
+            "weight": 17.79
           },
           {
-            "hex": "#3c324b",
-            "weight": 16.24
+            "hex": "#3f354f",
+            "weight": 16.34
           },
           {
-            "hex": "#a96856",
-            "weight": 16.17
+            "hex": "#ac6f5d",
+            "weight": 15.38
           },
           {
-            "hex": "#6e8299",
-            "weight": 11.6
+            "hex": "#69849e",
+            "weight": 10.59
           }
         ],
         "palette_brute": [
           {
-            "hex": "#110908",
-            "weight": 38.23
+            "hex": "#120a0a",
+            "weight": 39.89
           },
           {
-            "hex": "#4b1b18",
-            "weight": 17.76
+            "hex": "#501c19",
+            "weight": 17.79
           },
           {
-            "hex": "#3c324b",
-            "weight": 16.24
+            "hex": "#3f354f",
+            "weight": 16.34
           },
           {
-            "hex": "#a96856",
-            "weight": 16.17
+            "hex": "#ac6f5d",
+            "weight": 15.38
           },
           {
-            "hex": "#6e8299",
-            "weight": 11.6
+            "hex": "#69849e",
+            "weight": 10.59
           }
         ]
       },
@@ -1177994,97 +1178693,97 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/2B67vLTkLIACYeq0xfrIOpCAum1.jpg",
         "palette": [
           {
-            "hex": "#2b1712",
-            "weight": 32.89
+            "hex": "#2c1713",
+            "weight": 33.12
           },
           {
             "hex": "#5a3222",
-            "weight": 22.84
+            "weight": 22.6
           },
           {
-            "hex": "#824129",
-            "weight": 21.72
+            "hex": "#814129",
+            "weight": 21.57
           },
           {
-            "hex": "#be5f38",
-            "weight": 12.63
+            "hex": "#bd5f38",
+            "weight": 12.72
           },
           {
-            "hex": "#c9955a",
-            "weight": 9.93
+            "hex": "#ca9559",
+            "weight": 9.99
           }
         ],
         "palette_brute": [
           {
-            "hex": "#2b1712",
-            "weight": 32.89
+            "hex": "#2c1713",
+            "weight": 33.12
           },
           {
             "hex": "#5a3222",
-            "weight": 22.84
+            "weight": 22.6
           },
           {
-            "hex": "#824129",
-            "weight": 21.72
+            "hex": "#814129",
+            "weight": 21.57
           },
           {
-            "hex": "#be5f38",
-            "weight": 12.63
+            "hex": "#bd5f38",
+            "weight": 12.72
           },
           {
-            "hex": "#c9955a",
-            "weight": 9.93
+            "hex": "#ca9559",
+            "weight": 9.99
           }
         ]
       },
       {
         "categorie": "monde",
         "type": "monde",
-        "iso_639_1": "pt",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/lV7b3n4tqwlKGUsl72r3fI7COH1.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/lV7b3n4tqwlKGUsl72r3fI7COH1.jpg",
+        "iso_639_1": "ar",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/burWHHGBfFsv4Q1e6NkH6C9RiCJ.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/burWHHGBfFsv4Q1e6NkH6C9RiCJ.jpg",
         "palette": [
           {
-            "hex": "#1f1f30",
-            "weight": 27.61
+            "hex": "#92908e",
+            "weight": 46.35
           },
           {
-            "hex": "#311413",
-            "weight": 24.96
+            "hex": "#664f3d",
+            "weight": 18.39
           },
           {
-            "hex": "#815b66",
-            "weight": 20.05
+            "hex": "#c1af99",
+            "weight": 15.65
           },
           {
-            "hex": "#ac6a51",
-            "weight": 15.31
+            "hex": "#2e241c",
+            "weight": 13.91
           },
           {
-            "hex": "#558aa8",
-            "weight": 12.06
+            "hex": "#a27b4b",
+            "weight": 5.71
           }
         ],
         "palette_brute": [
           {
-            "hex": "#1f1f30",
-            "weight": 27.61
+            "hex": "#92908e",
+            "weight": 46.35
           },
           {
-            "hex": "#311413",
-            "weight": 24.96
+            "hex": "#664f3d",
+            "weight": 18.39
           },
           {
-            "hex": "#815b66",
-            "weight": 20.05
+            "hex": "#c1af99",
+            "weight": 15.65
           },
           {
-            "hex": "#ac6a51",
-            "weight": 15.31
+            "hex": "#2e241c",
+            "weight": 13.91
           },
           {
-            "hex": "#558aa8",
-            "weight": 12.06
+            "hex": "#a27b4b",
+            "weight": 5.71
           }
         ]
       }
@@ -1178095,7 +1178794,7 @@
     "budget": 260000000,
     "affiches_valides": 9,
     "statut_traitement": "valide",
-    "vote_count": 80
+    "vote_count": 85
   },
   {
     "id": 1469342,
@@ -1178369,7 +1179068,7 @@
     "realisateur": "Louis Leterrier",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 4.24,
+    "popularite": 4.41,
     "resume_fr": "Onzième et dernier volet de la saga Fast & Furious.",
     "resume_en": "The eleventh and final installment in The Fast Saga. Plot TBA.",
     "resume_ja": "",
@@ -1178386,45 +1179085,45 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 87.99
+            "weight": 88.09
           },
           {
-            "hex": "#e6e4df",
-            "weight": 4.41
+            "hex": "#e6e4de",
+            "weight": 4.43
           },
           {
-            "hex": "#726530",
-            "weight": 2.83
+            "hex": "#2f2810",
+            "weight": 2.74
           },
           {
-            "hex": "#2d260f",
-            "weight": 2.71
+            "hex": "#756832",
+            "weight": 2.73
           },
           {
-            "hex": "#c2b98c",
-            "weight": 2.06
+            "hex": "#c2b98b",
+            "weight": 2.01
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 87.99
+            "weight": 88.09
           },
           {
-            "hex": "#e6e4df",
-            "weight": 4.41
+            "hex": "#e6e4de",
+            "weight": 4.43
           },
           {
-            "hex": "#726530",
-            "weight": 2.83
+            "hex": "#2f2810",
+            "weight": 2.74
           },
           {
-            "hex": "#2d260f",
-            "weight": 2.71
+            "hex": "#756832",
+            "weight": 2.73
           },
           {
-            "hex": "#c2b98c",
-            "weight": 2.06
+            "hex": "#c2b98b",
+            "weight": 2.01
           }
         ]
       }
@@ -1186573,8 +1187272,8 @@
     "duree_minutes": 0,
     "realisateur": "Zach Cregger",
     "langue_origine": "en",
-    "note_moyenne": 7.53,
-    "popularite": 114.77,
+    "note_moyenne": 7.5,
+    "popularite": 76.75,
     "resume_fr": "Bryan, un coursier médical, est en train d'effectuer une livraison lorsqu'une épidémie soudaine se déclare, le forçant à lutter pour sa survie.",
     "resume_en": "Bryan, a medical courier, is in the process of making a delivery when a sudden outbreak occurs, forcing him to fight for survival.",
     "resume_ja": "ある医療品の配送を請け負った男を襲う、地獄の一夜。\r 男は、己の命運を懸けた壮絶なサバイバルを余儀なくされる…",
@@ -1186805,7 +1187504,7 @@
     "budget": 80000000,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 2724
+    "vote_count": 2816
   },
   {
     "id": 1398655,
@@ -1187023,7 +1187722,7 @@
     "realisateur": "Joe Russo, Anthony Russo",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 11.1,
+    "popularite": 13.08,
     "resume_fr": "Adaptation de Secret Wars de Jim Shooter et un prochain film de la phase 6 du Marvel Cinematic Universe qui conclura la saga du multivers.",
     "resume_en": "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU) and the finale of The Multiverse Saga.",
     "resume_ja": "",
@@ -1187039,46 +1187738,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg",
         "palette": [
           {
-            "hex": "#000000",
-            "weight": 80.35
+            "hex": "#010000",
+            "weight": 83.15
           },
           {
-            "hex": "#4c281c",
-            "weight": 6.86
+            "hex": "#4b291d",
+            "weight": 7.14
           },
           {
-            "hex": "#893a1c",
-            "weight": 4.8
+            "hex": "#85351b",
+            "weight": 4.74
           },
           {
-            "hex": "#e45510",
-            "weight": 4.73
+            "hex": "#e03b0a",
+            "weight": 3.86
           },
           {
-            "hex": "#0e0807",
-            "weight": 3.26
+            "hex": "#e7a62d",
+            "weight": 1.11
           }
         ],
         "palette_brute": [
           {
-            "hex": "#000000",
-            "weight": 80.35
+            "hex": "#010000",
+            "weight": 83.15
           },
           {
-            "hex": "#4c281c",
-            "weight": 6.86
+            "hex": "#4b291d",
+            "weight": 7.14
           },
           {
-            "hex": "#893a1c",
-            "weight": 4.8
+            "hex": "#85351b",
+            "weight": 4.74
           },
           {
-            "hex": "#e45510",
-            "weight": 4.73
+            "hex": "#e03b0a",
+            "weight": 3.86
           },
           {
-            "hex": "#0e0807",
-            "weight": 3.26
+            "hex": "#e7a62d",
+            "weight": 1.11
           }
         ]
       },
@@ -1187090,46 +1187789,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/8chwENebfUEJzZ7sMUA0nOgiCKk.jpg",
         "palette": [
           {
-            "hex": "#030408",
-            "weight": 74.41
+            "hex": "#020205",
+            "weight": 61.32
           },
           {
-            "hex": "#141a22",
-            "weight": 12.6
+            "hex": "#050a0f",
+            "weight": 20.48
           },
           {
-            "hex": "#32373e",
-            "weight": 7.09
+            "hex": "#262c33",
+            "weight": 10.73
           },
           {
-            "hex": "#60646a",
-            "weight": 4.59
+            "hex": "#585c62",
+            "weight": 5.72
           },
           {
-            "hex": "#b7a6a9",
-            "weight": 1.31
+            "hex": "#aa9ea1",
+            "weight": 1.75
           }
         ],
         "palette_brute": [
           {
-            "hex": "#030408",
-            "weight": 74.41
+            "hex": "#020205",
+            "weight": 61.32
           },
           {
-            "hex": "#141a22",
-            "weight": 12.6
+            "hex": "#050a0f",
+            "weight": 20.48
           },
           {
-            "hex": "#32373e",
-            "weight": 7.09
+            "hex": "#262c33",
+            "weight": 10.73
           },
           {
-            "hex": "#60646a",
-            "weight": 4.59
+            "hex": "#585c62",
+            "weight": 5.72
           },
           {
-            "hex": "#b7a6a9",
-            "weight": 1.31
+            "hex": "#aa9ea1",
+            "weight": 1.75
           }
         ]
       },
@@ -1187142,45 +1187841,45 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 83.22
+            "weight": 83.29
           },
           {
-            "hex": "#802412",
-            "weight": 6.86
+            "hex": "#822512",
+            "weight": 6.72
           },
           {
-            "hex": "#d72d0b",
-            "weight": 5.85
+            "hex": "#d72e0b",
+            "weight": 5.83
           },
           {
-            "hex": "#412119",
-            "weight": 3.03
+            "hex": "#432118",
+            "weight": 3.11
           },
           {
-            "hex": "#df902d",
-            "weight": 1.04
+            "hex": "#df8c29",
+            "weight": 1.06
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 83.22
+            "weight": 83.29
           },
           {
-            "hex": "#802412",
-            "weight": 6.86
+            "hex": "#822512",
+            "weight": 6.72
           },
           {
-            "hex": "#d72d0b",
-            "weight": 5.85
+            "hex": "#d72e0b",
+            "weight": 5.83
           },
           {
-            "hex": "#412119",
-            "weight": 3.03
+            "hex": "#432118",
+            "weight": 3.11
           },
           {
-            "hex": "#df902d",
-            "weight": 1.04
+            "hex": "#df8c29",
+            "weight": 1.06
           }
         ]
       },
@@ -1187193,45 +1187892,45 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 83.59
+            "weight": 83.86
           },
           {
-            "hex": "#5a2615",
-            "weight": 5.73
+            "hex": "#5c2916",
+            "weight": 5.67
           },
           {
-            "hex": "#99290f",
-            "weight": 3.87
+            "hex": "#97280e",
+            "weight": 3.86
           },
           {
-            "hex": "#ed500c",
-            "weight": 3.72
+            "hex": "#ec4d0b",
+            "weight": 3.75
           },
           {
-            "hex": "#0c0604",
-            "weight": 3.09
+            "hex": "#0f0704",
+            "weight": 2.86
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 83.59
+            "weight": 83.86
           },
           {
-            "hex": "#5a2615",
-            "weight": 5.73
+            "hex": "#5c2916",
+            "weight": 5.67
           },
           {
-            "hex": "#99290f",
-            "weight": 3.87
+            "hex": "#97280e",
+            "weight": 3.86
           },
           {
-            "hex": "#ed500c",
-            "weight": 3.72
+            "hex": "#ec4d0b",
+            "weight": 3.75
           },
           {
-            "hex": "#0c0604",
-            "weight": 3.09
+            "hex": "#0f0704",
+            "weight": 2.86
           }
         ]
       }
@@ -1199989,7 +1200688,7 @@
     "realisateur": "Jeremy Wiles",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 0.85,
+    "popularite": 0.77,
     "resume_fr": "Une femme est emprisonnée pour le crime de son mari et sa seule issue est de résoudre les énigmes de son passé mystérieux.",
     "resume_en": "Jailed for her husband's crime, a woman discovers that her only way out is to solve riddles from her mysterious past.",
     "resume_ja": "",
@@ -1200006,45 +1200705,45 @@
         "palette": [
           {
             "hex": "#1f1912",
-            "weight": 41.68
+            "weight": 41.73
           },
           {
-            "hex": "#4a3928",
-            "weight": 33.02
+            "hex": "#4a3929",
+            "weight": 32.51
           },
           {
-            "hex": "#34343b",
-            "weight": 13.85
+            "hex": "#34343a",
+            "weight": 14.35
           },
           {
-            "hex": "#4d6d99",
+            "hex": "#4d6e9a",
             "weight": 6.25
           },
           {
-            "hex": "#a68768",
-            "weight": 5.2
+            "hex": "#a78868",
+            "weight": 5.16
           }
         ],
         "palette_brute": [
           {
             "hex": "#1f1912",
-            "weight": 41.68
+            "weight": 41.73
           },
           {
-            "hex": "#4a3928",
-            "weight": 33.02
+            "hex": "#4a3929",
+            "weight": 32.51
           },
           {
-            "hex": "#34343b",
-            "weight": 13.85
+            "hex": "#34343a",
+            "weight": 14.35
           },
           {
-            "hex": "#4d6d99",
+            "hex": "#4d6e9a",
             "weight": 6.25
           },
           {
-            "hex": "#a68768",
-            "weight": 5.2
+            "hex": "#a78868",
+            "weight": 5.16
           }
         ]
       }
@@ -1201874,7 +1202573,7 @@
     "realisateur": "Peter Spierig",
     "langue_origine": "en",
     "note_moyenne": 7.2,
-    "popularite": 40.3,
+    "popularite": 27.32,
     "resume_fr": "Submergée par la mort de sa sœur Hunter, Jax se connecte avec Luce, l'amie intrépide de Hunter. Pour guérir, ils tentent la tristement célèbre promenade en planches du mont Kwan en Thaïlande. Après qu'un éboulement soudain les ait laissés bloqués sur une planche fragile à 3 000 pieds dans les airs, Jax doit affronter ses peurs les plus profondes et se battre pour survivre afin de trouver une solution.",
     "resume_en": "On a perilous climb across Thailand's Mount Kwan, two climbers become trapped thousands of feet above the ground, where vertigo-inducing heights, sheer exposure, and impossible odds turn every moment into a fight for survival.",
     "resume_ja": "",
@@ -1202024,7 +1202723,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 932
+    "vote_count": 948
   },
   {
     "id": 1278162,
@@ -1202241,13 +1202940,13 @@
     "duree_minutes": 115,
     "realisateur": "Ti West",
     "langue_origine": "en",
-    "note_moyenne": 7.5,
-    "popularite": 47.9,
+    "note_moyenne": 7.46,
+    "popularite": 52.39,
     "resume_fr": "Ebenezer Scrooge est un vieil homme avare, pingre et solitaire. Bien évidemment, il déteste et méprise Noël et tout ce qui engendre le bonheur. C'est alors qu'il reçoit la visite du fantôme d'un ancien associé ainsi que par les esprits de Noëls du passé, du présent et du futur.",
     "resume_en": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
     "resume_ja": "",
     "bande_annonce_url_fr": "https://www.youtube.com/watch?v=Vqj6wsUoXP8",
-    "bande_annonce_url_en": "https://www.youtube.com/watch?v=2lHIiQFvmNE",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=5Sl2dj2apn8",
     "bande_annonce_url_ja": "https://www.youtube.com/watch?v=hzmWC1V7w0o",
     "affiches_globales": [
       {
@@ -1202259,45 +1202958,45 @@
         "palette": [
           {
             "hex": "#131419",
-            "weight": 34.55
+            "weight": 34.47
           },
           {
-            "hex": "#293a53",
-            "weight": 31.54
+            "hex": "#293b53",
+            "weight": 31.59
           },
           {
-            "hex": "#536f8f",
-            "weight": 14.77
+            "hex": "#546f8f",
+            "weight": 14.71
           },
           {
             "hex": "#ced4d9",
             "weight": 14.65
           },
           {
-            "hex": "#a46950",
-            "weight": 4.49
+            "hex": "#a1674e",
+            "weight": 4.57
           }
         ],
         "palette_brute": [
           {
             "hex": "#131419",
-            "weight": 34.55
+            "weight": 34.47
           },
           {
-            "hex": "#293a53",
-            "weight": 31.54
+            "hex": "#293b53",
+            "weight": 31.59
           },
           {
-            "hex": "#536f8f",
-            "weight": 14.77
+            "hex": "#546f8f",
+            "weight": 14.71
           },
           {
             "hex": "#ced4d9",
             "weight": 14.65
           },
           {
-            "hex": "#a46950",
-            "weight": 4.49
+            "hex": "#a1674e",
+            "weight": 4.57
           }
         ]
       },
@@ -1202309,46 +1203008,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/wjCL5X8tdAWtpA5BHntsSQn2J8d.jpg",
         "palette": [
           {
-            "hex": "#283226",
-            "weight": 28.97
+            "hex": "#293a2d",
+            "weight": 29.92
           },
           {
-            "hex": "#32574a",
-            "weight": 23.04
+            "hex": "#171c17",
+            "weight": 26.83
           },
           {
-            "hex": "#131915",
-            "weight": 21.37
+            "hex": "#3e6356",
+            "weight": 19.13
           },
           {
-            "hex": "#604f33",
-            "weight": 16.0
+            "hex": "#604e33",
+            "weight": 16.4
           },
           {
-            "hex": "#7c8a79",
-            "weight": 10.63
+            "hex": "#8b927f",
+            "weight": 7.71
           }
         ],
         "palette_brute": [
           {
-            "hex": "#283226",
-            "weight": 28.97
+            "hex": "#293a2d",
+            "weight": 29.92
           },
           {
-            "hex": "#32574a",
-            "weight": 23.04
+            "hex": "#171c17",
+            "weight": 26.83
           },
           {
-            "hex": "#131915",
-            "weight": 21.37
+            "hex": "#3e6356",
+            "weight": 19.13
           },
           {
-            "hex": "#604f33",
-            "weight": 16.0
+            "hex": "#604e33",
+            "weight": 16.4
           },
           {
-            "hex": "#7c8a79",
-            "weight": 10.63
+            "hex": "#8b927f",
+            "weight": 7.71
           }
         ]
       },
@@ -1202360,46 +1203059,97 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/zzQWtbslpJ8B8OV3A2UpL0UUZaV.jpg",
         "palette": [
           {
-            "hex": "#897a78",
-            "weight": 29.87
+            "hex": "#a19390",
+            "weight": 29.96
           },
           {
-            "hex": "#564f4c",
-            "weight": 22.33
+            "hex": "#776a67",
+            "weight": 24.82
           },
           {
-            "hex": "#ad9f9c",
-            "weight": 17.91
+            "hex": "#4a4441",
+            "weight": 19.09
           },
           {
-            "hex": "#2f2a4d",
-            "weight": 15.21
+            "hex": "#2f2b4d",
+            "weight": 15.15
           },
           {
-            "hex": "#2c282b",
-            "weight": 14.68
+            "hex": "#272327",
+            "weight": 10.99
           }
         ],
         "palette_brute": [
           {
-            "hex": "#897a78",
-            "weight": 29.87
+            "hex": "#a19390",
+            "weight": 29.96
           },
           {
-            "hex": "#564f4c",
-            "weight": 22.33
+            "hex": "#776a67",
+            "weight": 24.82
           },
           {
-            "hex": "#ad9f9c",
-            "weight": 17.91
+            "hex": "#4a4441",
+            "weight": 19.09
           },
           {
-            "hex": "#2f2a4d",
-            "weight": 15.21
+            "hex": "#2f2b4d",
+            "weight": 15.15
           },
           {
-            "hex": "#2c282b",
-            "weight": 14.68
+            "hex": "#272327",
+            "weight": 10.99
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/aIa9MXUMp0kfyVjD9AokUfaOsgA.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/aIa9MXUMp0kfyVjD9AokUfaOsgA.jpg",
+        "palette": [
+          {
+            "hex": "#101120",
+            "weight": 40.59
+          },
+          {
+            "hex": "#e3c8b7",
+            "weight": 17.25
+          },
+          {
+            "hex": "#93909b",
+            "weight": 15.19
+          },
+          {
+            "hex": "#483f4a",
+            "weight": 14.61
+          },
+          {
+            "hex": "#ae5e4d",
+            "weight": 12.36
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#101120",
+            "weight": 40.59
+          },
+          {
+            "hex": "#e3c8b7",
+            "weight": 17.25
+          },
+          {
+            "hex": "#93909b",
+            "weight": 15.19
+          },
+          {
+            "hex": "#483f4a",
+            "weight": 14.61
+          },
+          {
+            "hex": "#ae5e4d",
+            "weight": 12.36
           }
         ]
       },
@@ -1202411,97 +1203161,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/6H2N59jJW1hZEzn2ZdrMvJw5vNI.jpg",
         "palette": [
           {
-            "hex": "#0d0708",
-            "weight": 33.33
+            "hex": "#0e0708",
+            "weight": 33.37
           },
           {
             "hex": "#9b8f8e",
-            "weight": 19.76
+            "weight": 19.71
           },
           {
             "hex": "#452924",
-            "weight": 18.35
+            "weight": 18.44
           },
           {
-            "hex": "#a8724c",
-            "weight": 14.62
+            "hex": "#a9734d",
+            "weight": 14.49
           },
           {
-            "hex": "#6d2418",
-            "weight": 13.93
+            "hex": "#6e2518",
+            "weight": 13.99
           }
         ],
         "palette_brute": [
           {
-            "hex": "#0d0708",
-            "weight": 33.33
+            "hex": "#0e0708",
+            "weight": 33.37
           },
           {
             "hex": "#9b8f8e",
-            "weight": 19.76
+            "weight": 19.71
           },
           {
             "hex": "#452924",
-            "weight": 18.35
+            "weight": 18.44
           },
           {
-            "hex": "#a8724c",
-            "weight": 14.62
+            "hex": "#a9734d",
+            "weight": 14.49
           },
           {
-            "hex": "#6d2418",
-            "weight": 13.93
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "type": "origine",
-        "iso_639_1": "en",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/bmemRcNQgljyRNNM9kPeqmt8HNO.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/bmemRcNQgljyRNNM9kPeqmt8HNO.jpg",
-        "palette": [
-          {
-            "hex": "#16171f",
-            "weight": 37.17
-          },
-          {
-            "hex": "#384e6c",
-            "weight": 36.53
-          },
-          {
-            "hex": "#c8cdd3",
-            "weight": 16.47
-          },
-          {
-            "hex": "#844a3c",
-            "weight": 6.03
-          },
-          {
-            "hex": "#d0172d",
-            "weight": 3.79
-          }
-        ],
-        "palette_brute": [
-          {
-            "hex": "#16171f",
-            "weight": 37.17
-          },
-          {
-            "hex": "#384e6c",
-            "weight": 36.53
-          },
-          {
-            "hex": "#c8cdd3",
-            "weight": 16.47
-          },
-          {
-            "hex": "#844a3c",
-            "weight": 6.03
-          },
-          {
-            "hex": "#d0172d",
-            "weight": 3.79
+            "hex": "#6e2518",
+            "weight": 13.99
           }
         ]
       },
@@ -1202513,46 +1203212,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/a8MfrabbeEqjRCyfPr7pIcd8X5X.jpg",
         "palette": [
           {
-            "hex": "#fbfbfb",
-            "weight": 41.71
+            "hex": "#fbfbfa",
+            "weight": 41.83
           },
           {
-            "hex": "#161414",
-            "weight": 30.77
+            "hex": "#171414",
+            "weight": 30.85
           },
           {
-            "hex": "#c0a193",
-            "weight": 13.41
+            "hex": "#c0a092",
+            "weight": 13.26
           },
           {
-            "hex": "#645750",
-            "weight": 10.47
+            "hex": "#655750",
+            "weight": 10.49
           },
           {
-            "hex": "#a42017",
-            "weight": 3.64
+            "hex": "#a72117",
+            "weight": 3.57
           }
         ],
         "palette_brute": [
           {
-            "hex": "#fbfbfb",
-            "weight": 41.71
+            "hex": "#fbfbfa",
+            "weight": 41.83
           },
           {
-            "hex": "#161414",
-            "weight": 30.77
+            "hex": "#171414",
+            "weight": 30.85
           },
           {
-            "hex": "#c0a193",
-            "weight": 13.41
+            "hex": "#c0a092",
+            "weight": 13.26
           },
           {
-            "hex": "#645750",
-            "weight": 10.47
+            "hex": "#655750",
+            "weight": 10.49
           },
           {
-            "hex": "#a42017",
-            "weight": 3.64
+            "hex": "#a72117",
+            "weight": 3.57
           }
         ]
       },
@@ -1202564,46 +1203263,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/gnG15MkiNeObCoPbHcLUX4zrNWh.jpg",
         "palette": [
           {
-            "hex": "#140b0a",
-            "weight": 37.47
+            "hex": "#150b0a",
+            "weight": 37.61
           },
           {
             "hex": "#622118",
-            "weight": 21.19
+            "weight": 21.01
           },
           {
             "hex": "#a9734d",
-            "weight": 14.77
+            "weight": 14.75
           },
           {
-            "hex": "#afa5a3",
-            "weight": 13.31
+            "hex": "#afa4a3",
+            "weight": 13.46
           },
           {
-            "hex": "#665755",
-            "weight": 13.27
+            "hex": "#655654",
+            "weight": 13.17
           }
         ],
         "palette_brute": [
           {
-            "hex": "#140b0a",
-            "weight": 37.47
+            "hex": "#150b0a",
+            "weight": 37.61
           },
           {
             "hex": "#622118",
-            "weight": 21.19
+            "weight": 21.01
           },
           {
             "hex": "#a9734d",
-            "weight": 14.77
+            "weight": 14.75
           },
           {
-            "hex": "#afa5a3",
-            "weight": 13.31
+            "hex": "#afa4a3",
+            "weight": 13.46
           },
           {
-            "hex": "#665755",
-            "weight": 13.27
+            "hex": "#655654",
+            "weight": 13.17
           }
         ]
       },
@@ -1202615,46 +1203314,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/mgWk3zPFLKisvKNtJGf6zxDX5gA.jpg",
         "palette": [
           {
-            "hex": "#f8f8f8",
-            "weight": 37.33
+            "hex": "#f9f9f8",
+            "weight": 37.15
           },
           {
-            "hex": "#181514",
-            "weight": 31.4
+            "hex": "#181414",
+            "weight": 31.0
           },
           {
-            "hex": "#c2a194",
-            "weight": 14.44
+            "hex": "#c0a194",
+            "weight": 14.91
           },
           {
-            "hex": "#625a55",
-            "weight": 11.95
+            "hex": "#5f5751",
+            "weight": 12.08
           },
           {
-            "hex": "#b13230",
-            "weight": 4.89
+            "hex": "#b53532",
+            "weight": 4.85
           }
         ],
         "palette_brute": [
           {
-            "hex": "#f8f8f8",
-            "weight": 37.33
+            "hex": "#f9f9f8",
+            "weight": 37.15
           },
           {
-            "hex": "#181514",
-            "weight": 31.4
+            "hex": "#181414",
+            "weight": 31.0
           },
           {
-            "hex": "#c2a194",
-            "weight": 14.44
+            "hex": "#c0a194",
+            "weight": 14.91
           },
           {
-            "hex": "#625a55",
-            "weight": 11.95
+            "hex": "#5f5751",
+            "weight": 12.08
           },
           {
-            "hex": "#b13230",
-            "weight": 4.89
+            "hex": "#b53532",
+            "weight": 4.85
           }
         ]
       },
@@ -1202666,57 +1203365,57 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/8UAXXtVaAlX31vSzhBpR7GbNcj4.jpg",
         "palette": [
           {
-            "hex": "#181921",
-            "weight": 36.67
+            "hex": "#191a23",
+            "weight": 37.75
           },
           {
-            "hex": "#3a506e",
-            "weight": 35.53
+            "hex": "#3b5170",
+            "weight": 34.68
           },
           {
-            "hex": "#c8ccd2",
-            "weight": 16.77
+            "hex": "#c9ced4",
+            "weight": 16.51
           },
           {
-            "hex": "#81443a",
-            "weight": 6.95
+            "hex": "#844a3d",
+            "weight": 6.77
           },
           {
-            "hex": "#ca152b",
-            "weight": 4.07
+            "hex": "#c7152c",
+            "weight": 4.29
           }
         ],
         "palette_brute": [
           {
-            "hex": "#181921",
-            "weight": 36.67
+            "hex": "#191a23",
+            "weight": 37.75
           },
           {
-            "hex": "#3a506e",
-            "weight": 35.53
+            "hex": "#3b5170",
+            "weight": 34.68
           },
           {
-            "hex": "#c8ccd2",
-            "weight": 16.77
+            "hex": "#c9ced4",
+            "weight": 16.51
           },
           {
-            "hex": "#81443a",
-            "weight": 6.95
+            "hex": "#844a3d",
+            "weight": 6.77
           },
           {
-            "hex": "#ca152b",
-            "weight": 4.07
+            "hex": "#c7152c",
+            "weight": 4.29
           }
         ]
       }
     ],
     "saisons": [],
     "v2_complete": true,
-    "revenue": 82940765,
+    "revenue": 114549000,
     "budget": 38000000,
     "affiches_valides": 9,
     "statut_traitement": "valide",
-    "vote_count": 244
+    "vote_count": 283
   },
   {
     "id": 579974,
@@ -1210838,7 +1211537,7 @@
     "realisateur": "Ryan Coogler",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 2.48,
+    "popularite": 2.78,
     "resume_fr": "",
     "resume_en": "T'Challa's son, T'Challa, comes of age with eyes on the crown of Wakanda.",
     "resume_ja": "",
@@ -1210855,45 +1211554,45 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 75.61
+            "weight": 75.48
           },
           {
-            "hex": "#312b27",
-            "weight": 9.07
+            "hex": "#302a26",
+            "weight": 9.03
           },
           {
-            "hex": "#5e534c",
-            "weight": 6.69
+            "hex": "#5d534b",
+            "weight": 7.01
           },
           {
-            "hex": "#090706",
-            "weight": 6.25
+            "hex": "#080606",
+            "weight": 6.19
           },
           {
-            "hex": "#9b8c86",
-            "weight": 2.39
+            "hex": "#a28e88",
+            "weight": 2.29
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 75.61
+            "weight": 75.48
           },
           {
-            "hex": "#312b27",
-            "weight": 9.07
+            "hex": "#302a26",
+            "weight": 9.03
           },
           {
-            "hex": "#5e534c",
-            "weight": 6.69
+            "hex": "#5d534b",
+            "weight": 7.01
           },
           {
-            "hex": "#090706",
-            "weight": 6.25
+            "hex": "#080606",
+            "weight": 6.19
           },
           {
-            "hex": "#9b8c86",
-            "weight": 2.39
+            "hex": "#a28e88",
+            "weight": 2.29
           }
         ]
       },
@@ -1210906,45 +1211605,45 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 79.15
+            "weight": 78.91
           },
           {
-            "hex": "#2e2824",
-            "weight": 6.85
+            "hex": "#362f2a",
+            "weight": 8.95
           },
           {
-            "hex": "#4f463e",
-            "weight": 6.65
+            "hex": "#64574e",
+            "weight": 5.79
           },
           {
             "hex": "#0a0807",
-            "weight": 4.41
+            "weight": 5.39
           },
           {
-            "hex": "#7e746f",
-            "weight": 2.93
+            "hex": "#ae9a99",
+            "weight": 0.96
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 79.15
+            "weight": 78.91
           },
           {
-            "hex": "#2e2824",
-            "weight": 6.85
+            "hex": "#362f2a",
+            "weight": 8.95
           },
           {
-            "hex": "#4f463e",
-            "weight": 6.65
+            "hex": "#64574e",
+            "weight": 5.79
           },
           {
             "hex": "#0a0807",
-            "weight": 4.41
+            "weight": 5.39
           },
           {
-            "hex": "#7e746f",
-            "weight": 2.93
+            "hex": "#ae9a99",
+            "weight": 0.96
           }
         ]
       }
@@ -1219790,7 +1220489,7 @@
     "realisateur": "Walt Dohrn, Conrad Vernon",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 8.35,
+    "popularite": 8.45,
     "resume_fr": "La suite de Shrek 4 : Il était une fin...",
     "resume_en": "Shrek, Donkey and Fiona team up for another whirlwind, big-city adventure—this time, along with their sons Fergus and Farkle, they travel to the magical city of Further, Further Away to rescue Felicia, who has left the swamp to learn magic.",
     "resume_ja": "",
@@ -1219807,45 +1220506,45 @@
         "palette": [
           {
             "hex": "#0b421d",
-            "weight": 28.25
+            "weight": 28.01
           },
           {
             "hex": "#093017",
-            "weight": 26.61
+            "weight": 26.6
           },
           {
-            "hex": "#0d5324",
-            "weight": 23.27
+            "hex": "#0d5323",
+            "weight": 22.98
           },
           {
-            "hex": "#1a682a",
-            "weight": 16.66
+            "hex": "#19672a",
+            "weight": 17.11
           },
           {
-            "hex": "#87ab17",
-            "weight": 5.22
+            "hex": "#85a917",
+            "weight": 5.3
           }
         ],
         "palette_brute": [
           {
             "hex": "#0b421d",
-            "weight": 28.25
+            "weight": 28.01
           },
           {
             "hex": "#093017",
-            "weight": 26.61
+            "weight": 26.6
           },
           {
-            "hex": "#0d5324",
-            "weight": 23.27
+            "hex": "#0d5323",
+            "weight": 22.98
           },
           {
-            "hex": "#1a682a",
-            "weight": 16.66
+            "hex": "#19672a",
+            "weight": 17.11
           },
           {
-            "hex": "#87ab17",
-            "weight": 5.22
+            "hex": "#85a917",
+            "weight": 5.3
           }
         ]
       },
@@ -1219857,46 +1220556,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/8XwmMjwiQ91Rm0eU4AcxyFA3XUZ.jpg",
         "palette": [
           {
-            "hex": "#f6fafc",
-            "weight": 34.91
+            "hex": "#f7fbfc",
+            "weight": 34.84
           },
           {
             "hex": "#22aff9",
-            "weight": 20.89
+            "weight": 20.92
           },
           {
-            "hex": "#99bf24",
-            "weight": 18.59
+            "hex": "#9bc225",
+            "weight": 18.26
           },
           {
             "hex": "#8ed5f7",
             "weight": 15.35
           },
           {
-            "hex": "#364a11",
-            "weight": 10.27
+            "hex": "#3a4f12",
+            "weight": 10.63
           }
         ],
         "palette_brute": [
           {
-            "hex": "#f6fafc",
-            "weight": 34.91
+            "hex": "#f7fbfc",
+            "weight": 34.84
           },
           {
             "hex": "#22aff9",
-            "weight": 20.89
+            "weight": 20.92
           },
           {
-            "hex": "#99bf24",
-            "weight": 18.59
+            "hex": "#9bc225",
+            "weight": 18.26
           },
           {
             "hex": "#8ed5f7",
             "weight": 15.35
           },
           {
-            "hex": "#364a11",
-            "weight": 10.27
+            "hex": "#3a4f12",
+            "weight": 10.63
           }
         ]
       },
@@ -1219913,19 +1220612,19 @@
           },
           {
             "hex": "#9fbf15",
-            "weight": 2.31
+            "weight": 2.36
           },
           {
-            "hex": "#79a113",
-            "weight": 2.11
+            "hex": "#789f13",
+            "weight": 2.1
           },
           {
-            "hex": "#517914",
-            "weight": 1.6
+            "hex": "#4f7714",
+            "weight": 1.66
           },
           {
-            "hex": "#2a5719",
-            "weight": 1.39
+            "hex": "#295719",
+            "weight": 1.29
           }
         ],
         "palette_brute": [
@@ -1219935,19 +1220634,19 @@
           },
           {
             "hex": "#9fbf15",
-            "weight": 2.31
+            "weight": 2.36
           },
           {
-            "hex": "#79a113",
-            "weight": 2.11
+            "hex": "#789f13",
+            "weight": 2.1
           },
           {
-            "hex": "#517914",
-            "weight": 1.6
+            "hex": "#4f7714",
+            "weight": 1.66
           },
           {
-            "hex": "#2a5719",
-            "weight": 1.39
+            "hex": "#295719",
+            "weight": 1.29
           }
         ]
       },
@@ -1219960,7 +1220659,7 @@
         "palette": [
           {
             "hex": "#1b4227",
-            "weight": 45.55
+            "weight": 45.76
           },
           {
             "hex": "#193a22",
@@ -1219968,21 +1220667,21 @@
           },
           {
             "hex": "#1f4a29",
-            "weight": 23.3
+            "weight": 23.09
           },
           {
-            "hex": "#89bf2f",
-            "weight": 4.17
+            "hex": "#89be2e",
+            "weight": 4.18
           },
           {
-            "hex": "#528228",
-            "weight": 2.91
+            "hex": "#538228",
+            "weight": 2.9
           }
         ],
         "palette_brute": [
           {
             "hex": "#1b4227",
-            "weight": 45.55
+            "weight": 45.76
           },
           {
             "hex": "#193a22",
@@ -1219990,15 +1220689,15 @@
           },
           {
             "hex": "#1f4a29",
-            "weight": 23.3
+            "weight": 23.09
           },
           {
-            "hex": "#89bf2f",
-            "weight": 4.17
+            "hex": "#89be2e",
+            "weight": 4.18
           },
           {
-            "hex": "#528228",
-            "weight": 2.91
+            "hex": "#538228",
+            "weight": 2.9
           }
         ]
       },
@@ -1220011,45 +1220710,45 @@
         "palette": [
           {
             "hex": "#10100f",
-            "weight": 36.63
+            "weight": 36.88
           },
           {
-            "hex": "#3e2d13",
-            "weight": 21.95
+            "hex": "#3d2c13",
+            "weight": 22.21
           },
           {
-            "hex": "#2b2722",
-            "weight": 20.62
+            "hex": "#2c2823",
+            "weight": 19.61
           },
           {
-            "hex": "#643e0d",
-            "weight": 17.37
+            "hex": "#623e0d",
+            "weight": 17.94
           },
           {
-            "hex": "#7e9e14",
-            "weight": 3.43
+            "hex": "#82a114",
+            "weight": 3.37
           }
         ],
         "palette_brute": [
           {
             "hex": "#10100f",
-            "weight": 36.63
+            "weight": 36.88
           },
           {
-            "hex": "#3e2d13",
-            "weight": 21.95
+            "hex": "#3d2c13",
+            "weight": 22.21
           },
           {
-            "hex": "#2b2722",
-            "weight": 20.62
+            "hex": "#2c2823",
+            "weight": 19.61
           },
           {
-            "hex": "#643e0d",
-            "weight": 17.37
+            "hex": "#623e0d",
+            "weight": 17.94
           },
           {
-            "hex": "#7e9e14",
-            "weight": 3.43
+            "hex": "#82a114",
+            "weight": 3.37
           }
         ]
       },
@@ -1220062,45 +1220761,45 @@
         "palette": [
           {
             "hex": "#f0f8fc",
-            "weight": 37.14
+            "weight": 37.16
           },
           {
             "hex": "#4eb8f5",
-            "weight": 31.56
+            "weight": 31.55
           },
           {
-            "hex": "#99c023",
-            "weight": 18.41
+            "hex": "#9ac123",
+            "weight": 18.37
           },
           {
-            "hex": "#354910",
-            "weight": 10.18
+            "hex": "#364a11",
+            "weight": 10.23
           },
           {
-            "hex": "#a5bd9d",
-            "weight": 2.71
+            "hex": "#a6be9f",
+            "weight": 2.69
           }
         ],
         "palette_brute": [
           {
             "hex": "#f0f8fc",
-            "weight": 37.14
+            "weight": 37.16
           },
           {
             "hex": "#4eb8f5",
-            "weight": 31.56
+            "weight": 31.55
           },
           {
-            "hex": "#99c023",
-            "weight": 18.41
+            "hex": "#9ac123",
+            "weight": 18.37
           },
           {
-            "hex": "#354910",
-            "weight": 10.18
+            "hex": "#364a11",
+            "weight": 10.23
           },
           {
-            "hex": "#a5bd9d",
-            "weight": 2.71
+            "hex": "#a6be9f",
+            "weight": 2.69
           }
         ]
       }
@@ -1225330,8 +1226029,8 @@
     "duree_minutes": 0,
     "realisateur": "David Ayer",
     "langue_origine": "en",
-    "note_moyenne": 7.94,
-    "popularite": 143.66,
+    "note_moyenne": 7.92,
+    "popularite": 81.9,
     "resume_fr": "Un ancien membre des forces spéciales de la marine de guerre des États-Unis, les SEAL, se perd avec son berger allemand de combat au milieu de l'Alaska. Marqué par un trouble de stress post-traumatique, il va devoir survivre avec l'aide de son chien et d’un guide local qui le prévient des dangers mortels de cette zone désertique.",
     "resume_en": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
     "resume_ja": "",
@@ -1225481,7 +1226180,7 @@
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour",
-    "vote_count": 1370
+    "vote_count": 1439
   },
   {
     "id": 1300926,
@@ -1225498,19 +1226197,20 @@
       "Aventure",
       "Animation",
       "Comédie",
-      "Familial"
+      "Familial",
+      "Science-Fiction"
     ],
     "duree_minutes": 96,
     "realisateur": "John Rice",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 12.53,
+    "popularite": 18.56,
     "resume_fr": "En cette période de fêtes de fin d’année, un Angry Bird va devoir relever son plus grand défi : survivre à la paternité… tout en sauvant le monde !.",
     "resume_en": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
     "resume_ja": "飛べない鳥たちが平和に暮らす島、バードアイランド。太いまゆ毛がトレードマークの怒りんぼうのレッドは、愛するシルヴァーと結婚し、３児のパパに！しかし、好奇心旺盛な高校生の息子・グライダーや反抗期真っただ中のティーンエイジャーの娘・ジューンとの関係には頭を悩ませる日々。そんな中、妻シルヴァーの仕事復帰が決まり、まだ赤んぼうの末っ子・オリーのお世話を一人で引き受けることに。慣れない子育てに大奮闘するレッド。そんな中、バードアイランド史上最大の危機が訪れる―。",
     "bande_annonce_url_fr": "https://www.youtube.com/watch?v=12_6xGe-nUg",
-    "bande_annonce_url_en": "https://www.youtube.com/watch?v=lmym_B61CiE",
-    "bande_annonce_url_ja": "https://www.youtube.com/watch?v=g4S28qWDz5s",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=hLU-3YdUOP0",
+    "bande_annonce_url_ja": "https://www.youtube.com/watch?v=yYmC7tjNNFo",
     "affiches_globales": [
       {
         "categorie": "textless",
@@ -1225520,46 +1226220,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/v5vdZGGlkrPuphxfKhRXVSOhGJa.jpg",
         "palette": [
           {
-            "hex": "#a3a4a0",
-            "weight": 37.0
+            "hex": "#a1a39f",
+            "weight": 37.09
           },
           {
-            "hex": "#f3cc43",
-            "weight": 18.85
+            "hex": "#f3cc44",
+            "weight": 18.94
           },
           {
-            "hex": "#9a352b",
-            "weight": 17.8
+            "hex": "#9b352c",
+            "weight": 17.97
           },
           {
-            "hex": "#2a2d26",
-            "weight": 15.06
+            "hex": "#292b25",
+            "weight": 14.87
           },
           {
-            "hex": "#d43b2a",
-            "weight": 11.29
+            "hex": "#d43a2a",
+            "weight": 11.14
           }
         ],
         "palette_brute": [
           {
-            "hex": "#a3a4a0",
-            "weight": 37.0
+            "hex": "#a1a39f",
+            "weight": 37.09
           },
           {
-            "hex": "#f3cc43",
-            "weight": 18.85
+            "hex": "#f3cc44",
+            "weight": 18.94
           },
           {
-            "hex": "#9a352b",
-            "weight": 17.8
+            "hex": "#9b352c",
+            "weight": 17.97
           },
           {
-            "hex": "#2a2d26",
-            "weight": 15.06
+            "hex": "#292b25",
+            "weight": 14.87
           },
           {
-            "hex": "#d43b2a",
-            "weight": 11.29
+            "hex": "#d43a2a",
+            "weight": 11.14
           }
         ]
       },
@@ -1225571,45 +1226271,45 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/yv1Fq0t2gjTkGjrEsZ2p1BEeeTk.jpg",
         "palette": [
           {
-            "hex": "#7283da",
-            "weight": 28.95
+            "hex": "#8894dc",
+            "weight": 30.06
           },
           {
-            "hex": "#8994dc",
-            "weight": 28.33
+            "hex": "#7182da",
+            "weight": 27.07
           },
           {
-            "hex": "#c4a7cf",
-            "weight": 21.21
+            "hex": "#c5a7cf",
+            "weight": 21.33
           },
           {
             "hex": "#ab7ca0",
-            "weight": 18.17
+            "weight": 18.22
           },
           {
-            "hex": "#7c1b2a",
+            "hex": "#791829",
             "weight": 3.33
           }
         ],
         "palette_brute": [
           {
-            "hex": "#7283da",
-            "weight": 28.95
+            "hex": "#8894dc",
+            "weight": 30.06
           },
           {
-            "hex": "#8994dc",
-            "weight": 28.33
+            "hex": "#7182da",
+            "weight": 27.07
           },
           {
-            "hex": "#c4a7cf",
-            "weight": 21.21
+            "hex": "#c5a7cf",
+            "weight": 21.33
           },
           {
             "hex": "#ab7ca0",
-            "weight": 18.17
+            "weight": 18.22
           },
           {
-            "hex": "#7c1b2a",
+            "hex": "#791829",
             "weight": 3.33
           }
         ]
@@ -1225622,46 +1226322,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
         "palette": [
           {
-            "hex": "#2e211c",
-            "weight": 29.41
+            "hex": "#2d211c",
+            "weight": 29.28
           },
           {
-            "hex": "#b23623",
-            "weight": 22.58
+            "hex": "#b23624",
+            "weight": 22.75
           },
           {
-            "hex": "#bcc3c5",
-            "weight": 18.69
+            "hex": "#bdc4c6",
+            "weight": 18.42
           },
           {
-            "hex": "#9f8b64",
-            "weight": 15.67
+            "hex": "#9c8a64",
+            "weight": 15.59
           },
           {
-            "hex": "#f1ac3e",
-            "weight": 13.65
+            "hex": "#f0ac3e",
+            "weight": 13.96
           }
         ],
         "palette_brute": [
           {
-            "hex": "#2e211c",
-            "weight": 29.41
+            "hex": "#2d211c",
+            "weight": 29.28
           },
           {
-            "hex": "#b23623",
-            "weight": 22.58
+            "hex": "#b23624",
+            "weight": 22.75
           },
           {
-            "hex": "#bcc3c5",
-            "weight": 18.69
+            "hex": "#bdc4c6",
+            "weight": 18.42
           },
           {
-            "hex": "#9f8b64",
-            "weight": 15.67
+            "hex": "#9c8a64",
+            "weight": 15.59
           },
           {
-            "hex": "#f1ac3e",
-            "weight": 13.65
+            "hex": "#f0ac3e",
+            "weight": 13.96
           }
         ]
       },
@@ -1225673,46 +1226373,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/oxaW6X3xohnzdFSBKCrCjRDckMe.jpg",
         "palette": [
           {
-            "hex": "#a4a5a1",
-            "weight": 35.53
+            "hex": "#a3a4a0",
+            "weight": 35.49
           },
           {
-            "hex": "#f3cd43",
-            "weight": 18.67
+            "hex": "#f3cc43",
+            "weight": 18.73
           },
           {
-            "hex": "#282925",
-            "weight": 17.37
+            "hex": "#282a25",
+            "weight": 17.29
           },
           {
-            "hex": "#942b29",
-            "weight": 14.85
+            "hex": "#952c29",
+            "weight": 15.21
           },
           {
-            "hex": "#db4e30",
-            "weight": 13.59
+            "hex": "#dc4d30",
+            "weight": 13.29
           }
         ],
         "palette_brute": [
           {
-            "hex": "#a4a5a1",
-            "weight": 35.53
+            "hex": "#a3a4a0",
+            "weight": 35.49
           },
           {
-            "hex": "#f3cd43",
-            "weight": 18.67
+            "hex": "#f3cc43",
+            "weight": 18.73
           },
           {
-            "hex": "#282925",
-            "weight": 17.37
+            "hex": "#282a25",
+            "weight": 17.29
           },
           {
-            "hex": "#942b29",
-            "weight": 14.85
+            "hex": "#952c29",
+            "weight": 15.21
           },
           {
-            "hex": "#db4e30",
-            "weight": 13.59
+            "hex": "#dc4d30",
+            "weight": 13.29
           }
         ]
       },
@@ -1225724,46 +1226424,46 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/io3XRzKkrEvEzEokKgGoLznTN3P.jpg",
         "palette": [
           {
-            "hex": "#91849b",
-            "weight": 26.49
+            "hex": "#8f839b",
+            "weight": 26.51
           },
           {
             "hex": "#46273d",
-            "weight": 25.72
+            "weight": 25.68
           },
           {
-            "hex": "#e6d9d2",
-            "weight": 21.28
+            "hex": "#e7d8d1",
+            "weight": 21.37
           },
           {
-            "hex": "#c6704e",
-            "weight": 15.98
+            "hex": "#c56f4d",
+            "weight": 16.02
           },
           {
-            "hex": "#633785",
-            "weight": 10.53
+            "hex": "#633887",
+            "weight": 10.43
           }
         ],
         "palette_brute": [
           {
-            "hex": "#91849b",
-            "weight": 26.49
+            "hex": "#8f839b",
+            "weight": 26.51
           },
           {
             "hex": "#46273d",
-            "weight": 25.72
+            "weight": 25.68
           },
           {
-            "hex": "#e6d9d2",
-            "weight": 21.28
+            "hex": "#e7d8d1",
+            "weight": 21.37
           },
           {
-            "hex": "#c6704e",
-            "weight": 15.98
+            "hex": "#c56f4d",
+            "weight": 16.02
           },
           {
-            "hex": "#633785",
-            "weight": 10.53
+            "hex": "#633887",
+            "weight": 10.43
           }
         ]
       },
@@ -1225776,45 +1226476,45 @@
         "palette": [
           {
             "hex": "#9ea4a3",
-            "weight": 32.26
+            "weight": 32.09
           },
           {
-            "hex": "#b63529",
-            "weight": 25.18
+            "hex": "#b43528",
+            "weight": 25.29
           },
           {
-            "hex": "#f8cc2c",
-            "weight": 16.71
+            "hex": "#f9cd2d",
+            "weight": 16.75
           },
           {
-            "hex": "#292a25",
-            "weight": 15.63
+            "hex": "#282a25",
+            "weight": 15.6
           },
           {
-            "hex": "#d8ac68",
-            "weight": 10.22
+            "hex": "#d7ac69",
+            "weight": 10.27
           }
         ],
         "palette_brute": [
           {
             "hex": "#9ea4a3",
-            "weight": 32.26
+            "weight": 32.09
           },
           {
-            "hex": "#b63529",
-            "weight": 25.18
+            "hex": "#b43528",
+            "weight": 25.29
           },
           {
-            "hex": "#f8cc2c",
-            "weight": 16.71
+            "hex": "#f9cd2d",
+            "weight": 16.75
           },
           {
-            "hex": "#292a25",
-            "weight": 15.63
+            "hex": "#282a25",
+            "weight": 15.6
           },
           {
-            "hex": "#d8ac68",
-            "weight": 10.22
+            "hex": "#d7ac69",
+            "weight": 10.27
           }
         ]
       },
@@ -1225826,45 +1226526,45 @@
         "affiche_original": "https://image.tmdb.org/t/p/original/xiDH4CAZoyQTEjiCXdb5XYtLAGx.jpg",
         "palette": [
           {
-            "hex": "#2b1d18",
-            "weight": 26.57
+            "hex": "#2b1e18",
+            "weight": 26.73
           },
           {
-            "hex": "#b23522",
-            "weight": 22.29
+            "hex": "#b23624",
+            "weight": 22.39
           },
           {
-            "hex": "#c1cac3",
-            "weight": 19.39
+            "hex": "#c3cac4",
+            "weight": 19.06
           },
           {
-            "hex": "#dfa448",
-            "weight": 18.84
+            "hex": "#dea348",
+            "weight": 18.91
           },
           {
-            "hex": "#7e7269",
+            "hex": "#7e746b",
             "weight": 12.91
           }
         ],
         "palette_brute": [
           {
-            "hex": "#2b1d18",
-            "weight": 26.57
+            "hex": "#2b1e18",
+            "weight": 26.73
           },
           {
-            "hex": "#b23522",
-            "weight": 22.29
+            "hex": "#b23624",
+            "weight": 22.39
           },
           {
-            "hex": "#c1cac3",
-            "weight": 19.39
+            "hex": "#c3cac4",
+            "weight": 19.06
           },
           {
-            "hex": "#dfa448",
-            "weight": 18.84
+            "hex": "#dea348",
+            "weight": 18.91
           },
           {
-            "hex": "#7e7269",
+            "hex": "#7e746b",
             "weight": 12.91
           }
         ]
@@ -1225882,19 +1226582,19 @@
           },
           {
             "hex": "#b7392a",
-            "weight": 25.85
+            "weight": 25.83
           },
           {
             "hex": "#f1ca41",
-            "weight": 18.69
+            "weight": 18.65
           },
           {
-            "hex": "#281f1c",
-            "weight": 15.61
+            "hex": "#29211d",
+            "weight": 15.72
           },
           {
-            "hex": "#4e8278",
-            "weight": 12.61
+            "hex": "#4e8379",
+            "weight": 12.55
           }
         ],
         "palette_brute": [
@@ -1225904,19 +1226604,19 @@
           },
           {
             "hex": "#b7392a",
-            "weight": 25.85
+            "weight": 25.83
           },
           {
             "hex": "#f1ca41",
-            "weight": 18.69
+            "weight": 18.65
           },
           {
-            "hex": "#281f1c",
-            "weight": 15.61
+            "hex": "#29211d",
+            "weight": 15.72
           },
           {
-            "hex": "#4e8278",
-            "weight": 12.61
+            "hex": "#4e8379",
+            "weight": 12.55
           }
         ]
       }
@@ -1235176,13 +1235876,13 @@
       "Familial",
       "Science-Fiction"
     ],
-    "duree_minutes": 0,
+    "duree_minutes": 120,
     "realisateur": "Jeff Fowler",
     "langue_origine": "en",
     "note_moyenne": 0.0,
-    "popularite": 8.79,
+    "popularite": 14.82,
     "resume_fr": "Quatrième volet des aventures de Sonic.",
-    "resume_en": "The fourth installment in the Sonic the Hedgehog film franchise. Plot TBA.",
+    "resume_en": "From a parallel universe where Eggman has won and rules the entire world in Tel Aviv, 2099, alongside his best friend Zavok, in a post-apocalyptic future, Amy travels back to the present, where Sonic, Tails, and Knuckles are, to help them on a mission to travel through time, destroy the Deadly Six, and collect the Time Stones before the dangerous post-apocalyptic future timeline becomes reality.",
     "resume_ja": "",
     "bande_annonce_url_fr": "https://www.youtube.com/watch?v=wnaFqvrCogw",
     "bande_annonce_url_en": "https://www.youtube.com/watch?v=YShjCIA9aXk",
@@ -1235197,45 +1235897,45 @@
         "palette": [
           {
             "hex": "#1e1416",
-            "weight": 31.41
+            "weight": 31.39
           },
           {
-            "hex": "#9c884e",
-            "weight": 22.07
+            "hex": "#9b874e",
+            "weight": 21.95
           },
           {
-            "hex": "#a39492",
-            "weight": 19.72
+            "hex": "#a59693",
+            "weight": 19.85
           },
           {
-            "hex": "#751f55",
+            "hex": "#741f55",
             "weight": 16.89
           },
           {
-            "hex": "#543ca9",
-            "weight": 9.91
+            "hex": "#543ba8",
+            "weight": 9.93
           }
         ],
         "palette_brute": [
           {
             "hex": "#1e1416",
-            "weight": 31.41
+            "weight": 31.39
           },
           {
-            "hex": "#9c884e",
-            "weight": 22.07
+            "hex": "#9b874e",
+            "weight": 21.95
           },
           {
-            "hex": "#a39492",
-            "weight": 19.72
+            "hex": "#a59693",
+            "weight": 19.85
           },
           {
-            "hex": "#751f55",
+            "hex": "#741f55",
             "weight": 16.89
           },
           {
-            "hex": "#543ca9",
-            "weight": 9.91
+            "hex": "#543ba8",
+            "weight": 9.93
           }
         ]
       },
@@ -1235248,45 +1235948,96 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 88.15
+            "weight": 88.16
           },
           {
-            "hex": "#1124b2",
-            "weight": 3.5
+            "hex": "#1021ae",
+            "weight": 3.44
           },
           {
-            "hex": "#101367",
-            "weight": 3.19
+            "hex": "#101268",
+            "weight": 3.13
           },
           {
-            "hex": "#8d2c5b",
-            "weight": 2.59
+            "hex": "#2e68d7",
+            "weight": 2.69
           },
           {
-            "hex": "#306ad7",
-            "weight": 2.57
+            "hex": "#8f2e5c",
+            "weight": 2.58
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 88.15
+            "weight": 88.16
           },
           {
-            "hex": "#1124b2",
-            "weight": 3.5
+            "hex": "#1021ae",
+            "weight": 3.44
           },
           {
-            "hex": "#101367",
-            "weight": 3.19
+            "hex": "#101268",
+            "weight": 3.13
           },
           {
-            "hex": "#8d2c5b",
-            "weight": 2.59
+            "hex": "#2e68d7",
+            "weight": 2.69
           },
           {
-            "hex": "#306ad7",
-            "weight": 2.57
+            "hex": "#8f2e5c",
+            "weight": 2.58
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/l20g9YeorH1NTpcSdkrbx18Exk4.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/l20g9YeorH1NTpcSdkrbx18Exk4.jpg",
+        "palette": [
+          {
+            "hex": "#e0232a",
+            "weight": 35.67
+          },
+          {
+            "hex": "#2d4699",
+            "weight": 22.1
+          },
+          {
+            "hex": "#452c3b",
+            "weight": 16.01
+          },
+          {
+            "hex": "#f4932e",
+            "weight": 13.87
+          },
+          {
+            "hex": "#b19b9a",
+            "weight": 12.35
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#e0232a",
+            "weight": 35.67
+          },
+          {
+            "hex": "#2d4699",
+            "weight": 22.1
+          },
+          {
+            "hex": "#452c3b",
+            "weight": 16.01
+          },
+          {
+            "hex": "#f4932e",
+            "weight": 13.87
+          },
+          {
+            "hex": "#b19b9a",
+            "weight": 12.35
           }
         ]
       },
@@ -1235299,45 +1236050,45 @@
         "palette": [
           {
             "hex": "#000000",
-            "weight": 87.13
+            "weight": 87.16
           },
           {
-            "hex": "#050f90",
-            "weight": 3.9
+            "hex": "#040e90",
+            "weight": 3.67
           },
           {
-            "hex": "#2c57ce",
-            "weight": 3.18
+            "hex": "#2954cc",
+            "weight": 3.27
           },
           {
-            "hex": "#8d285d",
+            "hex": "#8e285e",
             "weight": 3.05
           },
           {
-            "hex": "#091159",
-            "weight": 2.74
+            "hex": "#08115b",
+            "weight": 2.85
           }
         ],
         "palette_brute": [
           {
             "hex": "#000000",
-            "weight": 87.13
+            "weight": 87.16
           },
           {
-            "hex": "#050f90",
-            "weight": 3.9
+            "hex": "#040e90",
+            "weight": 3.67
           },
           {
-            "hex": "#2c57ce",
-            "weight": 3.18
+            "hex": "#2954cc",
+            "weight": 3.27
           },
           {
-            "hex": "#8d285d",
+            "hex": "#8e285e",
             "weight": 3.05
           },
           {
-            "hex": "#091159",
-            "weight": 2.74
+            "hex": "#08115b",
+            "weight": 2.85
           }
         ]
       }
@@ -1235346,7 +1236097,7 @@
     "v2_complete": true,
     "revenue": 0,
     "budget": 0,
-    "affiches_valides": 3,
+    "affiches_valides": 4,
     "statut_traitement": "valide"
   },
   {
@@ -1249766,155 +1250517,6 @@
     "saisons": [],
     "v2_complete": true,
     "revenue": 104976,
-    "budget": 0,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 1660526,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": true,
-    "est_anime": false,
-    "titre": "Please",
-    "titre_en": "Please",
-    "titre_ja": "Please",
-    "titre_original": "Please",
-    "date_sortie": "2026-06-22",
-    "genres": [
-      "Animation",
-      "Comédie",
-      "Drame"
-    ],
-    "duree_minutes": 9,
-    "realisateur": "Anna Mantzaris",
-    "langue_origine": "en",
-    "note_moyenne": 0.0,
-    "popularite": 6.9253,
-    "resume_fr": "",
-    "resume_en": "A dark comedy about humankind’s desire to love and to be loved. Centred around neediness, intimacy and romance.  Told through a series of loosely connected, tender and absurd scenes, the film follows people who are searching for closeness and acceptance. In a world that preaches self-control, the film explores the sides we try to hide, such as feeling needy and pathetic.  The stories overlap and reappear, gradually forming a portrait of collective longing.",
-    "resume_ja": "",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": "https://www.youtube.com/watch?v=hlxSBtzmcQ8",
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/Shw3N68WNNO7ySEjGiLTtLwjRJ.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/Shw3N68WNNO7ySEjGiLTtLwjRJ.jpg",
-        "palette": [
-          {
-            "hex": "#6b462e",
-            "weight": 47.13
-          },
-          {
-            "hex": "#462c1e",
-            "weight": 28.2
-          },
-          {
-            "hex": "#f199ba",
-            "weight": 16.07
-          },
-          {
-            "hex": "#b78765",
-            "weight": 4.39
-          },
-          {
-            "hex": "#ac6e75",
-            "weight": 4.22
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/mMRcdKMQaHyiqF6vY0DewhfEGRD.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/mMRcdKMQaHyiqF6vY0DewhfEGRD.jpg",
-        "palette": [
-          {
-            "hex": "#6e4b3a",
-            "weight": 27.27
-          },
-          {
-            "hex": "#946d56",
-            "weight": 20.42
-          },
-          {
-            "hex": "#ed97b8",
-            "weight": 20.27
-          },
-          {
-            "hex": "#5a3727",
-            "weight": 18.96
-          },
-          {
-            "hex": "#3e2c2d",
-            "weight": 13.07
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 0,
-    "budget": 0,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 1383840,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": false,
-    "est_anime": false,
-    "titre": "蕾のルチア",
-    "titre_en": "Lucia Bud",
-    "titre_ja": "蕾のルチア",
-    "titre_original": "蕾のルチア",
-    "date_sortie": "1992-12-19",
-    "genres": [],
-    "duree_minutes": 0,
-    "realisateur": "小沼勝",
-    "langue_origine": "ja",
-    "note_moyenne": 0.0,
-    "popularite": 6.9045,
-    "resume_fr": "",
-    "resume_en": "A humble taxi driver (Sato Bsaku) is surprised when Lucia (Takagi Mio), a bar girl he was attracted to 10 years ago, happens to get in his taxi as a passenger. The man was once a bomb terrorist, and when she discovered his identity, he imprisoned her in his room. She was eventually caught up in a bombing incident and her whereabouts are unknown...",
-    "resume_ja": "",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": null,
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "textless",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/daapvpRdrw9Jl8oY6eepqlHpOPL.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/daapvpRdrw9Jl8oY6eepqlHpOPL.jpg",
-        "palette": [
-          {
-            "hex": "#120706",
-            "weight": 47.15
-          },
-          {
-            "hex": "#261311",
-            "weight": 19.69
-          },
-          {
-            "hex": "#75382e",
-            "weight": 15.35
-          },
-          {
-            "hex": "#431911",
-            "weight": 10.2
-          },
-          {
-            "hex": "#b06851",
-            "weight": 7.61
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 0,
     "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour"
