@@ -597,8 +597,7 @@
 
     try {
       const urls = ['./films_part1.json', './films_part2.json', './films_part3.json'];
-      const responses = await Promise.all(urls.map(url => fetch(url)));
-      const dataParts = await Promise.all(responses.map(res => res.json()));
+      const dataParts = await fetchJsonSequential(urls);
       const data = dataParts.flat();
 
       data.forEach(f => {
@@ -3852,3 +3851,25 @@
   }
 
 })();
+
+async function fetchJsonSequential(urls, tries = 3) {
+  // Un fichier après l'autre, 3 essais chacun (certaines connexions coupent
+  // plusieurs gros téléchargements simultanés : ERR_CONNECTION_RESET).
+  const out = [];
+  for (const url of urls) {
+    let lastErr = null, data = null;
+    for (let attempt = 1; attempt <= tries && data === null; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} sur ${res.url}`);
+        data = await res.json();
+      } catch (err) {
+        lastErr = err;
+        if (attempt < tries) await new Promise(r => setTimeout(r, 400 * attempt));
+      }
+    }
+    if (data === null) throw lastErr;
+    out.push(data);
+  }
+  return out;
+}

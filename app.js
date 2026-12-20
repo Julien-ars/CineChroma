@@ -1359,14 +1359,30 @@ async function loadData() {
   updateSplash(10, t('splash_init'));
   try {
     updateSplash(30, t('splash_db'));
-    const responses = await Promise.all(CONFIG.DATA_URLS.map(url => fetch(url)));
-    
-    for (const res of responses) {
-      if (!res.ok) throw new Error(`HTTP ${res.status} sur ${res.url}`);
+    // Les 3 fichiers sont téléchargés l'un après l'autre, avec 3 essais chacun :
+    // sur certaines connexions (box, antivirus, pare-feu), plusieurs gros
+    // téléchargements simultanés sont coupés (ERR_CONNECTION_RESET) — mesuré :
+    // 7 échecs sur 8 en parallèle, 0 sur 5 en séquentiel.
+    const fetchJsonWithRetry = async (url, tries = 3) => {
+      let lastErr;
+      for (let attempt = 1; attempt <= tries; attempt++) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status} sur ${res.url}`);
+          return await res.json();
+        } catch (err) {
+          lastErr = err;
+          console.warn(`[CineChroma] ${url} : essai ${attempt}/${tries} échoué`, err);
+          if (attempt < tries) await new Promise(r => setTimeout(r, 400 * attempt));
+        }
+      }
+      throw lastErr;
+    };
+    const rawDataArray = [];
+    for (let i = 0; i < CONFIG.DATA_URLS.length; i++) {
+      rawDataArray.push(await fetchJsonWithRetry(CONFIG.DATA_URLS[i]));
+      updateSplash(30 + Math.round(50 * (i + 1) / CONFIG.DATA_URLS.length), t('splash_download'));
     }
-    
-    updateSplash(50, t('splash_download'));
-    const rawDataArray = await Promise.all(responses.map(res => res.json()));
     
     updateSplash(80, t('splash_index'));
     let films = [];
