@@ -26,6 +26,10 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Les JSON restent la source : `scripts/export_supabase.py` les envoie (workflow « Export vers Supabase », chaque jour et après la synchro). Secret GitHub : `SUPABASE_SECRET_KEY`, jamais dans le code.
 - La clé publique a 3 s par requête. Ne pas lancer plusieurs calculs en même temps au démarrage.
 
+## Page Stats
+- `stats.html` + `stats.js` + `stats.css` lisent `stats.json` (≈ 35 Ko), calculé par `scripts/build_stats.py` à partir des JSON et de l'historique git (ajouts récents). Recalculé par la synchro du lundi ; en local : `python scripts/build_stats.py` (≈ 40 s).
+- Chaque œuvre compte pour 1 (partagée entre ses affiches). Neutres : chroma LAB < 12 ; teintes en tranches de 20°.
+
 ## Moteur (app.js)
 - `colorDistance` = ΔE CIE76 en LAB. `getSingleColorScoreForPoster` → `getFilmMultiColorScore` (ET = produit des scores, OU = somme).
 - Une couleur ne compte que si les couleurs de la palette proches d'elle couvrent au moins `CONFIG.MIN_COLOR_COVERAGE` = 10 % de l'affiche (depuis le 4/12).

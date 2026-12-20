@@ -15,6 +15,7 @@ const I18N = {
     nav_contact:         'Contact',
     nav_about:           'En savoir plus',
     nav_game:            'Le Jeu',
+    nav_stats:           'Stats',
     logout:              'Déconnexion',
     tab_likes:           'Mes Favoris',
     tab_collections:     'Mes Collections',
@@ -341,6 +342,7 @@ const I18N = {
     nav_contact:         'Contact',
     nav_about:           'Learn more',
     nav_game:            'The Game',
+    nav_stats:           'Stats',
     logout:              'Log out',
     tab_likes:           'My Favorites',
     tab_collections:     'My Collections',
@@ -670,6 +672,7 @@ const I18N = {
       nav_contact:         'お問い合わせ',
       nav_about:           '詳細情報',
       nav_game:            'クイズ',
+      nav_stats:           '統計',
       tab_likes:           'お気に入り',
       tab_collections:     'コレクション',
       
