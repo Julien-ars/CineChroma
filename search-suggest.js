@@ -1,6 +1,7 @@
 /**
  * CineChroma — propositions sous la barre de recherche
- * - titres les plus populaires qui correspondent au texte (serveur, ou fichiers en repli) ;
+ * - aide à la frappe : titres et réalisateurs qui complètent le texte ; un choix remplit la barre
+ *   et met à jour la galerie (pas de fiche ouverte : le site sert à explorer les affiches) ;
  * - nom de couleur tapé (« rouge », « blue »…) : proposition de chercher par cette couleur ;
  * - exemples qui changent dans la barre vide.
  * Utilise les fonctions globales d'app.js (state, dom, supabaseRpc, openModal…).
@@ -37,8 +38,8 @@
   };
 
   const TXT = {
-    fr: { couleur: 'Chercher par couleur', serie: 'Série', anime: 'Animé', film: 'Film' },
-    en: { couleur: 'Search by colour',     serie: 'Series', anime: 'Anime', film: 'Film' },
+    fr: { couleur: 'Couleur', serie: 'Série', anime: 'Animé', film: 'Film', realisateur: 'Réalisateur' },
+    en: { couleur: 'Colour',  serie: 'Series', anime: 'Anime', film: 'Film', realisateur: 'Director' },
   };
   const txt = k => (TXT[state.lang] || TXT.fr)[k];
 
@@ -121,6 +122,20 @@
       .map(c => ({ kind: 'color', c }));
   }
 
+  // Réalisateurs des œuvres trouvées dont le nom correspond au texte tapé
+  function directorMatches(films, q) {
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const seen = new Map();
+    for (const f of films) {
+      const noms = `${f.realisateur || ''},${f.createur || ''}`.split(',').map(x => x.trim()).filter(Boolean);
+      for (const nom of noms) {
+        const words = normalizeStr(nom).split(/\s+/);
+        if (!seen.has(nom) && tokens.every(tk => words.some(w => w.startsWith(tk)))) seen.set(nom, { kind: 'text', text: nom, tag: txt('realisateur') });
+      }
+    }
+    return [...seen.values()];
+  }
+
   async function suggest(raw) {
     const q = normalizeStr(raw.trim()).slice(0, 100);
     const n = ++seq;
@@ -132,22 +147,35 @@
       if (state.remote) {
         ctrl = new AbortController();
         const data = await supabaseRpc('recherche',
-          { p_texte: q, p_tri: 'popularity', p_limite: MAX }, { signal: ctrl.signal, tries: 1 });
-        films = data.oeuvres.map(o => ({ kind: 'film', film: remoteFilm(o) }));
+          { p_texte: q, p_tri: 'popularity', p_limite: 12 }, { signal: ctrl.signal, tries: 1 });
+        films = data.oeuvres;
       } else {
         const tokens = q.split(/\s+/).filter(Boolean);
-        const found = state.allFilms.filter(f => {
+        films = sortFilms(state.allFilms.filter(f => {
           const words = normalizeStr(`${f.titre || ''} ${f.titre_original || ''} ${f.realisateur || ''}`).split(/\s+/);
           return tokens.every(tk => fuzzyMatch(tk, words));
-        });
-        films = sortFilms(found, 'popularity').slice(0, MAX).map(film => ({ kind: 'film', film }));
+        }), 'popularity').slice(0, 12);
       }
     } catch (err) {
       if (err.name === 'AbortError') return;
-      films = []; // sans propositions de titres, la grille filtre quand même
+      films = []; // sans propositions, la galerie filtre quand même
     }
     if (n !== seq || document.activeElement !== dom.searchInput) return;
-    items = [...colors, ...films].slice(0, MAX + 1);
+    // Titres : seulement ceux qui contiennent vraiment le texte tapé (pas les œuvres
+    // trouvées par leur réalisateur), sans doublon
+    const titres = [], vus = new Set();
+    for (const f of films) {
+      const t = title(f);
+      const k = normalizeStr(t);
+      const mots = k.split(/[^a-z0-9]+/);
+      if (!t || vus.has(k) || !q.split(/\s+/).every(tk => mots.some(m => m.startsWith(tk)))) continue;
+      vus.add(k);
+      titres.push({ kind: 'text', text: t, tag: f.est_anime ? txt('anime') : (f.est_serie ? txt('serie') : txt('film')) });
+    }
+    // d'abord les titres qui contiennent le texte tapé tel quel, en début de mot (ordre de popularité gardé)
+    const exact = t => (' ' + normalizeStr(t.text)).includes(' ' + q);
+    titres.sort((a, b) => exact(b) - exact(a));
+    items = [...colors, ...directorMatches(films, q).slice(0, 2), ...titres].slice(0, MAX);
     render();
   }
 
@@ -155,27 +183,28 @@
     return (state.lang === 'ja' && f.titre_ja) || (state.lang === 'en' && f.titre_en) || f.titre || f.titre_original || '';
   }
 
+  // Le début déjà tapé reste en clair, la suite (ce qu'on propose) est en gras
+  function completion(text) {
+    const typed = normalizeStr(dom.searchInput.value.trim());
+    const norm = normalizeStr(text);
+    const m = new RegExp('(^|[^a-z0-9])' + typed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).exec(norm);
+    const at = m ? m.index + m[1].length : norm.indexOf(typed);
+    if (!typed || at < 0 || norm.length !== text.length) return `<b>${esc(text)}</b>`;
+    return `<b>${esc(text.slice(0, at))}</b>${esc(text.slice(at, at + typed.length))}<b>${esc(text.slice(at + typed.length))}</b>`;
+  }
+
+  const LOUPE = '<svg class="suggest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+
   function render() {
     active = -1;
     if (!items.length) { close(); return; }
     box.innerHTML = items.map((it, i) => {
-      if (it.kind === 'color') {
-        const nom = state.lang === 'en' ? it.c.en : it.c.fr;
-        return `<div class="suggest-item suggest-color" role="option" id="suggest-${i}" data-i="${i}">
-          <span class="suggest-swatch" style="background:${it.c.hex}"></span>
-          <span class="suggest-text"><span class="suggest-title">${esc(nom)}</span>
-          <span class="suggest-meta">${esc(txt('couleur'))}</span></span></div>`;
-      }
-      const f = it.film;
-      const p = f._poster || (f.affiches || []).find(a => a && a.affiche_w500) || (f.affiches_globales || [])[0];
-      const src = p && p.affiche_w500 ? p.affiche_w500.replace('/w500/', '/w92/') : '';
-      const type = f.est_anime ? txt('anime') : (f.est_serie ? txt('serie') : txt('film'));
-      const auteur = (f.est_serie ? (f.createur || f.realisateur) : f.realisateur) || '';
-      const meta = [type, (f.date_sortie || '').slice(0, 4), auteur].filter(Boolean).join(' · ');
+      const color = it.kind === 'color';
+      const text = color ? (state.lang === 'en' ? it.c.en : it.c.fr) : it.text;
+      const icon = color ? `<span class="suggest-swatch" style="background:${it.c.hex}"></span>` : LOUPE;
       return `<div class="suggest-item" role="option" id="suggest-${i}" data-i="${i}">
-        <span class="suggest-thumb">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : ''}</span>
-        <span class="suggest-text"><span class="suggest-title">${esc(title(f))}</span>
-        <span class="suggest-meta">${esc(meta)}</span></span></div>`;
+        ${icon}<span class="suggest-title">${completion(text)}</span>
+        <span class="suggest-tag">${esc(color ? txt('couleur') : it.tag)}</span></div>`;
     }).join('');
     box.hidden = false;
     dom.searchInput.setAttribute('aria-expanded', 'true');
@@ -217,7 +246,13 @@
     clearTimeout(timer);
     seq++;
     dom.searchInput.blur();
-    if (it.kind === 'film') { openModal(it.film, 0); return; }
+    if (it.kind === 'text') {
+      // Aide à la recherche : le texte complété va dans la barre et la galerie se met à jour
+      dom.searchInput.value = it.text;
+      updateTrigger();
+      submit();
+      return;
+    }
     // Couleur : comme le bouton « Rechercher » du sélecteur, et le texte tapé est effacé
     dom.searchInput.value = '';
     state.searchQuery = '';

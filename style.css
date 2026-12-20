@@ -12664,29 +12664,22 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 #search-suggest[hidden] { display: none; }
 .suggest-item {
   display: flex; align-items: center; gap: 12px;
-  padding: 7px 14px; cursor: pointer; min-height: 52px;
+  padding: 0 16px; cursor: pointer; min-height: 40px;
 }
 .suggest-item:hover, .suggest-item.is-active { background: var(--bg-elevated); }
-.suggest-thumb {
-  width: 30px; height: 45px; flex-shrink: 0; background: var(--bg-surface); overflow: hidden;
-}
-.suggest-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.suggest-swatch { width: 30px; height: 30px; flex-shrink: 0; border: 1px solid var(--border-mid); }
-.suggest-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.suggest-icon { width: 14px; height: 14px; flex-shrink: 0; color: var(--text-3); }
+.suggest-swatch { width: 14px; height: 14px; flex-shrink: 0; border: 1px solid var(--border-mid); }
 .suggest-title {
-  color: var(--text-1); font-size: 0.88rem; font-weight: 500;
+  flex: 1; min-width: 0; color: var(--text-2); font-size: 0.88rem; font-weight: 400;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.suggest-meta {
-  color: var(--text-3); font-size: 0.74rem;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.suggest-color + .suggest-item:not(.suggest-color) { border-top: 1px solid var(--border); }
+.suggest-title b { color: var(--text-1); font-weight: 600; }
+.suggest-tag { flex-shrink: 0; color: var(--text-3); font-size: 0.72rem; }
 #search-input::placeholder { transition: opacity 0.25s ease; }
 #search-input.placeholder-out::placeholder { opacity: 0; }
 @media (max-width: 640px) {
   #search-suggest { top: calc(100% + 4px); max-height: 60vh; }
-  .suggest-item { padding: 8px 12px; min-height: 56px; }
+  .suggest-item { padding: 0 14px; min-height: 46px; }
 }
 
 /* ── Bouton « Couleur » qui devient « Rechercher » pendant la frappe ── */
