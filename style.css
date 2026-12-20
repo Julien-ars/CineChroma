@@ -12688,3 +12688,32 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
   #search-suggest { top: calc(100% + 4px); max-height: 60vh; }
   .suggest-item { padding: 8px 12px; min-height: 56px; }
 }
+
+/* ── Bouton « Couleur » qui devient « Rechercher » pendant la frappe ── */
+#color-picker-trigger { position: relative; }
+#color-picker-trigger .color-wheel-icon,
+#color-picker-trigger .search-go-icon {
+  width: 15px; height: 15px; flex-shrink: 0;
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* les deux icônes et les deux mots occupent la même place : la largeur ne saute pas */
+#color-picker-trigger .search-go-icon {
+  position: absolute; opacity: 0; transform: translateX(-6px);
+}
+#color-picker-trigger .color-btn-text { display: inline-grid; }
+#color-picker-trigger .color-btn-text > span {
+  grid-area: 1 / 1; text-align: center;
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#color-picker-trigger .btn-label-search { opacity: 0; transform: translateY(7px); }
+#color-picker-trigger.is-search .btn-label-color { opacity: 0; transform: translateY(-7px); }
+#color-picker-trigger.is-search .btn-label-search { opacity: 1; transform: none; }
+#color-picker-trigger.is-search .color-wheel-icon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+#color-picker-trigger.is-search .search-go-icon { opacity: 1; transform: none; }
+@media (max-width: 600px) {
+  #color-picker-trigger .color-btn-text { display: none; }
+  #color-picker-trigger .search-go-icon { position: absolute; left: 50%; top: 50%; margin: -7.5px 0 0 -7.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #color-picker-trigger * { transition: none !important; }
+}

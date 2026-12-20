@@ -98,6 +98,7 @@ const I18N = {
     search:              'Rechercher',
     validate:            'Valider',
     pick_color:          'Couleur',
+    search_go:           'Rechercher',
     add_color_btn:       '+ Couleur',
     clear_selection:     'Effacer la sélection',
     add_color_btn_short: 'Ajouter',
@@ -311,6 +312,7 @@ const I18N = {
     search:              'Search',
     validate:            'Confirm',
     pick_color:          'Color',
+    search_go:           'Search',
     add_color_btn:       '+ Color',
     clear_selection:     'Clear selection',
     add_color_btn_short: 'Add',
@@ -524,6 +526,7 @@ const I18N = {
       search:              '検索',
       validate:            '確認',
       pick_color:          '色',
+      search_go:           '検索',
       add_color_btn:       '+ 色',
       clear_selection:     '選択をクリア',
       add_color_btn_short: '追加',
@@ -1670,6 +1673,7 @@ function syncUIFromState() {
   if (document.activeElement !== dom.searchInput && dom.searchInput.value.trim() !== state.searchQuery) {
     dom.searchInput.value = state.searchQuery;
   }
+  window.updateSearchTrigger?.();
   
   // Point 3: Strictly hide search clear button when empty
   dom.searchClear.hidden = (state.searchQuery.trim().length === 0);

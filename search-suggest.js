@@ -71,7 +71,48 @@
       if (el) choose(+el.dataset.i);
     });
 
+    // Le bouton « Couleur » devient « Rechercher » dès qu'il y a du texte
+    const btn = dom.colorPickerTrigger;
+    input.addEventListener('input', updateTrigger);
+    btn.addEventListener('click', e => {
+      if (!btn.classList.contains('is-search')) return;
+      e.stopImmediatePropagation(); // n'ouvre pas le sélecteur de couleur
+      submit();
+    }, true);
+    window.updateSearchTrigger = updateTrigger;
+    updateTrigger();
+
     rotatePlaceholder();
+  }
+
+  function updateTrigger() {
+    const btn = dom.colorPickerTrigger;
+    if (!btn) return;
+    const on = dom.searchInput.value.trim().length > 0;
+    if (btn.classList.contains('is-search') === on) return;
+    btn.classList.toggle('is-search', on);
+    const label = t(on ? 'search_go' : 'pick_color_btn_title');
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+  }
+
+  // Lancer tout de suite la recherche tapée et montrer les résultats
+  function submit() {
+    close();
+    clearTimeout(timer);
+    seq++;
+    const q = dom.searchInput.value.trim();
+    dom.searchInput.blur();
+    if (q !== state.searchQuery) {
+      state.searchQuery = q;
+      state.currentPage = 1;
+      applyFiltersAndRender();
+      updateURL();
+    }
+    const top = dom.filmGrid.getBoundingClientRect().top;
+    if ((dom.landingHero && !dom.landingHero.hidden) || top > innerHeight * 0.6) {
+      dom.filmGrid.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   function colorMatches(q) {
@@ -155,14 +196,17 @@
   }
 
   function onKey(e) {
-    if (box.hidden) return;
+    if (box.hidden) {
+      if (e.key === 'Enter') { e.preventDefault(); submit(); }
+      return;
+    }
     if (e.key === 'ArrowDown') { e.preventDefault(); highlight(active + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
     else if (e.key === 'Escape') { close(); }
     else if (e.key === 'Enter') {
       e.preventDefault();
       if (active >= 0) choose(active);
-      else { close(); dom.searchInput.blur(); } // la grille montre déjà tous les résultats
+      else submit();
     }
   }
 

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shrikhand&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3.9.0" />
+  <link rel="stylesheet" href="style.css?v=3.10.0" />
 
   <!-- Three.js & OrbitControls -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -108,7 +108,13 @@
               <circle cx="12" cy="7.5" r="1.2" fill="currentColor"/>
               <circle cx="16.5" cy="9.5" r="1.2" fill="currentColor"/>
             </svg>
-            <span class="color-btn-text" data-i18n="pick_color">Couleur</span>
+            <svg class="search-go-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+            <span class="color-btn-text">
+              <span class="btn-label-color" data-i18n="pick_color">Couleur</span>
+              <span class="btn-label-search" data-i18n="search_go" aria-hidden="true">Rechercher</span>
+            </span>
           </button>
         </div>
       </div>
@@ -997,7 +1003,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="./three-cloud.js?v=2.0.7"></script>
   <script src="./poster-guard.js?v=1.0.0"></script>
-  <script src="./app.js?v=3.2.0"></script>
-  <script src="./search-suggest.js?v=1.0.0"></script>
+  <script src="./app.js?v=3.3.0"></script>
+  <script src="./search-suggest.js?v=1.1.0"></script>
 </body>
 </html>
