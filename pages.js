@@ -1036,12 +1036,14 @@ function translateGenre(g, lang) {
 
 // Splits titles into interactive colored letters
 function initTitleLetters() {
-  const titles = $$('.about-hero-title, .contact-hero-title');
+  // .title-letters : titres créés après coup (page Stats), qui rappellent initTitleLetters()
+  const titles = $$('.about-hero-title, .contact-hero-title, .title-letters:not([data-letters])');
   const colors = ['#FF3B30', '#FF9500', '#FFCC00', '#34C759', '#007AFF', '#5856D6', '#AF52DE', '#FF2D55', '#00D2FF', '#FF0055'];
 
   titles.forEach(titleEl => {
     const text = titleEl.textContent.trim();
     if (!text) return;
+    titleEl.dataset.letters = '1';
 
     const words = text.split(/\s+/);
     titleEl.innerHTML = words.map(word => {

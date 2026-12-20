@@ -212,7 +212,7 @@
     html.push(`
       <section class="st-hero">
         <p class="st-kicker">${T.kicker}</p>
-        <h1>${T.title}</h1>
+        <h1 class="title-letters">${T.title}</h1>
         <p class="st-lead">${T.lead(c)}</p>
         <div class="st-figures">
           <div><b>${nf.format(c.oeuvres)}</b><span>${T.oeuvres}</span></div>
@@ -295,6 +295,7 @@
     html.push(`<footer class="st-method"><p>${T.methode(new Date(s.maj + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</p></footer>`);
 
     root.innerHTML = html.join('');
+    window.initTitleLetters?.();   // lettres colorées au survol, comme les autres pages
     const basculer = r => {
       const ouvert = r.classList.toggle('is-open');
       r.setAttribute('aria-expanded', String(ouvert));
