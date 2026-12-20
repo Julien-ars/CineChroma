@@ -44,6 +44,7 @@
   const txt = k => (TXT[state.lang] || TXT.fr)[k];
 
   let box, items = [], active = -1, seq = 0, ctrl = null, timer = null;
+  let editing = false; // true entre la frappe et la recherche lancée (ou la sortie de la barre)
 
   function init() {
     const input = dom.searchInput;
@@ -64,7 +65,11 @@
     });
     input.addEventListener('focus', () => { if (input.value.trim().length >= 2) suggest(input.value); });
     input.addEventListener('keydown', onKey);
-    input.addEventListener('blur', () => setTimeout(close, 120));
+    input.addEventListener('blur', () => setTimeout(() => {
+      close();
+      // sortie de la barre : la galerie suit déjà le texte, le bouton redevient « Couleur »
+      if (document.activeElement !== input) { editing = false; updateTrigger(); }
+    }, 120));
     // garder le focus dans le champ pendant le clic sur une proposition
     box.addEventListener('mousedown', e => e.preventDefault());
     box.addEventListener('click', e => {
@@ -72,9 +77,13 @@
       if (el) choose(+el.dataset.i);
     });
 
-    // Le bouton « Couleur » devient « Rechercher » dès qu'il y a du texte
+    // Le bouton « Couleur » devient « Rechercher » pendant la frappe seulement,
+    // puis redevient « Couleur » une fois la recherche faite : on peut alors ajouter
+    // une couleur à la recherche texte
     const btn = dom.colorPickerTrigger;
-    input.addEventListener('input', updateTrigger);
+    input.addEventListener('input', () => { editing = true; updateTrigger(); });
+    // le clic sur « Rechercher » ne doit pas faire sortir de la barre avant d'être reçu
+    btn.addEventListener('mousedown', e => { if (btn.classList.contains('is-search')) e.preventDefault(); });
     btn.addEventListener('click', e => {
       if (!btn.classList.contains('is-search')) return;
       e.stopImmediatePropagation(); // n'ouvre pas le sélecteur de couleur
@@ -89,7 +98,7 @@
   function updateTrigger() {
     const btn = dom.colorPickerTrigger;
     if (!btn) return;
-    const on = dom.searchInput.value.trim().length > 0;
+    const on = editing && dom.searchInput.value.trim().length > 0;
     if (btn.classList.contains('is-search') === on) return;
     btn.classList.toggle('is-search', on);
     const label = t(on ? 'search_go' : 'pick_color_btn_title');
@@ -99,6 +108,8 @@
 
   // Lancer tout de suite la recherche tapée et montrer les résultats
   function submit() {
+    editing = false;
+    updateTrigger();
     close();
     clearTimeout(timer);
     seq++;
