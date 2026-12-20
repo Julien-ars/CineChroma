@@ -903,8 +903,6 @@ const dom = {
   langSwitchDrawer:     $('#lang-switch-drawer'),
   drawerLangLabel:      $('#drawer-lang-label'),
   navLinkGallery:       $('#nav-link-gallery'),
-  navLinkFavorites:     $('#nav-link-favorites'),
-  navLinkCollections:   $('#nav-link-collections'),
   navLinkProfile:       $('#nav-link-profile'),
   navLinkLogout:        $('#nav-link-logout'),
   navLinkContact:       $('#nav-link-contact'),
@@ -4779,20 +4777,6 @@ function bindEvents() {
       e.preventDefault();
       closeNavMenu();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-  if (dom.navLinkFavorites) {
-    dom.navLinkFavorites.addEventListener('click', (e) => {
-      e.preventDefault();
-      closeNavMenu();
-      window.location.href = './profile.html?tab=likes';
-    });
-  }
-  if (dom.navLinkCollections) {
-    dom.navLinkCollections.addEventListener('click', (e) => {
-      e.preventDefault();
-      closeNavMenu();
-      window.location.href = './profile.html?tab=collections';
     });
   }
   if (dom.navLinkProfile) {
