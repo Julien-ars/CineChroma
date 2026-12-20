@@ -148,8 +148,6 @@ const dom = {
   modalRevenue: $('#modal-revenue'),
   modalPopularity: $('#modal-popularity'),
   modalPalette: $('#modal-palette'),
-  modal3dToggleBtn: $('#modal-3d-toggle-btn'),
-  modal3dCloud: $('#modal-3d-cloud'),
   modalSummary: $('#modal-summary'),
   
   // Lightbox
@@ -268,21 +266,6 @@ function bindCommonUI() {
     requestAnimationFrame(() => dom.lightbox.classList.add('active'));
   });
   
-  // Modal 3D Toggle
-  dom.modal3dToggleBtn.addEventListener('click', () => {
-    const expanded = dom.modal3dCloud.classList.toggle('expanded');
-    dom.modal3dToggleBtn.classList.toggle('active', expanded);
-    if (expanded && state.modalFilm) {
-      const colors = (state.modalFilm.affiches || [])[state.modalPosterIndex]?.palette || [];
-      const hexList = colors.map(c => c.hex);
-      if (window.init3DCloud) {
-        window.init3DCloud('modal-3d-cloud', hexList);
-      }
-    } else {
-      if (window.cleanup3DCloud) window.cleanup3DCloud();
-    }
-  });
-
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -1077,12 +1060,6 @@ function openModal(film, startingPosterIndex = 0) {
 }
 
 function closeModal() {
-  if (window.cleanup3DCloud) {
-    window.cleanup3DCloud();
-  }
-  dom.modal3dCloud.classList.remove('expanded');
-  dom.modal3dToggleBtn.classList.remove('active');
-  
   dom.filmModal.classList.remove('modal-visible');
   document.body.style.overflow = '';
   

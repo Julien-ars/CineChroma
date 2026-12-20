@@ -257,8 +257,6 @@ const I18N = {
     refresh_tmdb_data:   'Actualiser les données TMDb (budget, recettes...)',
     recent_release_badge:'Film Récent',
     data_updated_success:'Données TMDb actualisées avec succès !',
-    mode_3d:             'Mode 3D',
-    mode_3d_close:       'Fermer 3D',
     new_to_cinechroma:   'Nouveau sur CineChroma ?',
     add_to_collections_title: 'Ajouter aux collections',
     add_to_collections_desc: 'Sélectionnez les collections thématiques pour cette affiche :',
@@ -472,8 +470,6 @@ const I18N = {
     refresh_tmdb_data:   'Refresh TMDb data (budget, revenue...)',
     recent_release_badge:'Recent Release',
     data_updated_success:'TMDb data updated successfully!',
-    mode_3d:             '3D Mode',
-    mode_3d_close:       'Close 3D',
     new_to_cinechroma:   'New to CineChroma?',
     add_to_collections_title: 'Add to Collections',
     add_to_collections_desc: 'Select thematic collections for this poster:',
@@ -687,9 +683,7 @@ const I18N = {
       refresh_tmdb_data:   'TMDbデータを更新（予算、興行収入...）',
       recent_release_badge:'新作映画',
       data_updated_success:'TMDbデータが正常に更新されました！',
-      mode_3d:             '3Dモード',
       similar_title:       '近いパレット',
-      mode_3d_close:       '3Dを閉じる',
       new_to_cinechroma:   'CineChromaは初めてですか？',
       add_to_collections_title: 'コレクションに追加',
       add_to_collections_desc: 'このポスターのテーマ別コレクションを選択:',
@@ -993,8 +987,6 @@ const dom = {
   
   modalTrailerBtn:      $('#modal-trailer-btn'),
   modalPalette:         $('#modal-palette'),
-  modal3dToggle:        $('#modal-3d-toggle-btn'),
-  modal3dCloud:         $('#modal-3d-cloud'),
   modalCertification:   $('#modal-certification'),
   modalGenres:          $('#modal-genres'),
   modalTitle:           $('#modal-title'),
@@ -3531,13 +3523,7 @@ function openModal(film, startingPosterIndex = 0) {
 }
 
 function closeModal() {
-  // Cleanup 3D Cloud
-  if (window.cleanup3DCloud) {
-    window.cleanup3DCloud();
-  }
-  if (dom.modal3dCloud) dom.modal3dCloud.classList.remove('expanded');
-  if (dom.modal3dToggle) dom.modal3dToggle.classList.remove('active');
-  
+
   if (dom.filmModal) {
     dom.filmModal.classList.remove('modal-visible');
     document.body.style.overflow = '';
@@ -4404,24 +4390,6 @@ function renderModalPalette(palette) {
     dot.addEventListener('keydown', e => { if (e.key === 'Enter') toggleColor(); });
     dom.modalPalette.appendChild(dot);
   }
-  
-  // Save current palette for 3D toggle
-  const newPaletteHex = palette.map(p => {
-    const raw = typeof p === 'string' ? p : (p?.hex || '');
-    return raw.startsWith('#') ? raw : `#${raw}`;
-  }).filter(h => h.length > 1);
-
-  const oldHexStr = JSON.stringify(state.currentPaletteHex || []);
-  const newHexStr = JSON.stringify(newPaletteHex);
-  
-  state.currentPaletteHex = newPaletteHex;
-  
-  // If 3D is active and palette changed (e.g. user clicked another poster), update the 3D scene
-  if (newHexStr !== oldHexStr && dom.modal3dCloud && dom.modal3dCloud.classList.contains('expanded')) {
-    if (window.init3DCloud) {
-      window.init3DCloud('modal-3d-cloud', state.currentPaletteHex);
-    }
-  }
 }
 
 /* ============================================================
@@ -4958,29 +4926,6 @@ function bindEvents() {
   // Film Detail Modal
   dom.modalClose.addEventListener('click', closeModal);
   dom.modalBackdrop.addEventListener('click', closeModal);
-
-  // 3D Toggle
-  if (dom.modal3dToggle && dom.modal3dCloud) {
-    dom.modal3dToggle.addEventListener('click', () => {
-      const isExpanded = dom.modal3dCloud.classList.contains('expanded');
-      if (!isExpanded) {
-        dom.modal3dCloud.classList.add('expanded');
-        dom.modal3dToggle.classList.add('active');
-        if (window.init3DCloud && state.currentPaletteHex) {
-          // Wait for CSS transition (0.4s) before initializing canvas size
-          setTimeout(() => {
-            window.init3DCloud('modal-3d-cloud', state.currentPaletteHex);
-          }, 400);
-        }
-      } else {
-        dom.modal3dCloud.classList.remove('expanded');
-        dom.modal3dToggle.classList.remove('active');
-        if (window.cleanup3DCloud) {
-          window.cleanup3DCloud();
-        }
-      }
-    });
-  }
 
   // Poster Lightbox
   if (dom.modalPosterImg && dom.lightbox) {
