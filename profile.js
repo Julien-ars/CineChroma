@@ -714,7 +714,7 @@ function buildPosterCard(film, posterIndex = 0, isLikesGrid = true, colId = null
   
   card.innerHTML = `
     ${src
-      ? `<img class="card-poster" src="${esc(src)}" alt="${esc(film.titre||'Affiche')}" loading="lazy" decoding="async" />`
+      ? `<img class="card-poster" data-palette="${esc((poster.palette || []).map(p => p.hex).join(','))}" src="${esc(src)}" alt="${esc(film.titre||'Affiche')}" loading="lazy" decoding="async" />`
       : `<div class="card-poster-placeholder">◻</div>`
     }
     ${actionButton}

@@ -12646,3 +12646,9 @@ body.page-exit {
   .film-card .card-poster { transition: none; }
   .film-card.is-loading::before { animation: none; }
 }
+
+/* Affiche introuvable après plusieurs essais (poster-guard.js) : sa palette
+   en bandes, avec le titre. Entre deux essais, l'icône cassée est masquée. */
+img.is-retrying { opacity: 0 !important; }
+img.is-missing { background-color: var(--bg-surface); cursor: default; }
+.film-card.is-missing .card-overlay { opacity: 1; transform: none; background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 45%); }

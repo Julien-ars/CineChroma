@@ -2631,6 +2631,9 @@ function getResponsiveColumnCount() {
 /* ============================================================
    CARD BUILDER
 ============================================================ */
+// Couleurs de l'affiche, pour le visuel de remplacement (poster-guard.js)
+const paletteAttr = poster => (poster?.palette || []).map(p => p.hex).join(',');
+
 function buildCard(film, ratioClass) {
   const card = document.createElement('article');
   card.className = `film-card ${ratioClass}`;
@@ -2696,14 +2699,14 @@ function buildCard(film, ratioClass) {
   `;
 
   // En attendant l'image : la couleur dominante de l'affiche, puis un fondu
-  const img = card.querySelector('.card-poster');
+  const img = card.querySelector('img.card-poster');
+  if (img) img.dataset.palette = paletteAttr(film._poster || affiches[clickedPosterIndex]);
   if (img && !img.complete) {
     const dominant = (film._poster || affiches[clickedPosterIndex])?.palette?.[0]?.hex;
     if (dominant) card.style.backgroundColor = dominant;
     card.classList.add('is-loading');
-    const done = () => card.classList.remove('is-loading');
-    img.addEventListener('load', done, { once: true });
-    img.addEventListener('error', done, { once: true });
+    // en cas d'échec, poster-guard.js réessaie puis charge un visuel de remplacement
+    img.addEventListener('load', () => card.classList.remove('is-loading'), { once: true });
   }
 
   const affiches2 = film.affiches || [];
@@ -3652,6 +3655,7 @@ function populateModal(film, startingPosterIndex = 0) {
       if (sUrl && dom.modalPosterImg) {
         dom.modalPosterImg.classList.remove('poster-anim-in');
         void dom.modalPosterImg.offsetWidth;
+        dom.modalPosterImg.dataset.palette = '';
         dom.modalPosterImg.src = sUrl;
         dom.modalPosterImg.alt = `${film.titre || 'Série'} - ${seasonObj?.nom || ('Saison ' + selectedSeasonNum)}`;
         dom.modalPosterImg.classList.add('poster-anim-in');
@@ -3723,6 +3727,7 @@ function populateModal(film, startingPosterIndex = 0) {
         if (thumbUrl) {
           dotsContainers.forEach(container => {
             const img = document.createElement('img');
+            img.dataset.palette = paletteAttr(p);
             img.src = thumbUrl;
             img.className = `poster-thumb${i === activeIndexInCat ? ' active' : ''}`;
             img.alt = `Poster ${i+1}`;
@@ -4012,6 +4017,7 @@ function updateModalPoster(film, idx) {
   if (src) {
     dom.modalPosterImg.classList.remove('poster-anim-in');
     void dom.modalPosterImg.offsetWidth;
+    dom.modalPosterImg.dataset.palette = paletteAttr(a);
     dom.modalPosterImg.src = src;
     dom.modalPosterImg.alt = `${film.titre||'Affiche'} - ${idx+1}`;
     dom.modalPosterImg.classList.add('poster-anim-in');
@@ -4953,7 +4959,7 @@ function bindEvents() {
   // Poster Lightbox
   if (dom.modalPosterImg && dom.lightbox) {
     dom.modalPosterImg.addEventListener('click', () => {
-      if (!dom.modalPosterImg.src) return;
+      if (!dom.modalPosterImg.src || dom.modalPosterImg.classList.contains('is-missing')) return;
       dom.lightboxImg.src = dom.modalPosterImg.src;
       
       const glowColor = dom.modalAmbientGlow.style.getPropertyValue('--modal-glow-color');
