@@ -476,3 +476,12 @@ revoke execute on function public.pseudo_disponible(text)    from public;
 grant  execute on function public.email_du_pseudo(text)      to service_role;
 grant  execute on function public.supprimer_mon_compte()     to authenticated;
 grant  execute on function public.pseudo_disponible(text)    to anon, authenticated;
+
+-- Inscription : refuser tout de suite un email déjà utilisé (au lieu de la réponse
+-- volontairement muette de Supabase Auth). Révèle si une adresse a un compte : choix assumé.
+create or replace function public.email_disponible(p_email text)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select not exists (select 1 from auth.users where lower(email) = lower(trim(p_email)));
+$$;
+revoke execute on function public.email_disponible(text) from public;
+grant  execute on function public.email_disponible(text) to anon, authenticated;

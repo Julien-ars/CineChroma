@@ -224,6 +224,8 @@
       body: { email, password: motDePasse, data: { pseudo, nom, age: age ? String(age) : '', avatar } },
     });
     if (r?.access_token) { await apresConnexion(r); return { connecte: true }; }
+    // Email déjà inscrit : Supabase répond « faux succès » sans identité, et n'envoie rien.
+    if (Array.isArray(r?.identities) && r.identities.length === 0) throw new ErreurCompte('email_exists', 'Email exists', 422);
     return { connecte: false };
   }
 
@@ -259,6 +261,24 @@
   async function pseudoDisponible(pseudo) {
     return appel('/rest/v1/rpc/pseudo_disponible', { method: 'POST', body: { p_pseudo: pseudo } });
   }
+
+  async function emailDisponible(email) {
+    return appel('/rest/v1/rpc/email_disponible', { method: 'POST', body: { p_email: email } });
+  }
+
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // Règles du mot de passe (les mêmes sont à régler dans Supabase > Auth > Providers > Email).
+  function reglesMotDePasse(mdp) {
+    const s = String(mdp || '');
+    return {
+      longueur: s.length >= 8,
+      minuscule: /[a-z]/.test(s),
+      majuscule: /[A-Z]/.test(s),
+      chiffre: /\d/.test(s),
+      symbole: /[^A-Za-z0-9]/.test(s),
+    };
+  }
+  const motDePasseValide = mdp => Object.values(reglesMotDePasse(mdp)).every(Boolean);
 
   /* ---------- Retour d'un lien reçu par email (#access_token=…&type=…) ---------- */
   async function traiterRetour() {
@@ -314,7 +334,7 @@
       email_not_confirmed: 'Adresse email pas encore confirmée : cliquez sur le lien reçu par email.',
       user_already_exists: 'Un compte existe déjà avec cet email.',
       email_exists: 'Un compte existe déjà avec cet email.',
-      weak_password: 'Mot de passe trop faible (8 caractères minimum).',
+      weak_password: 'Mot de passe trop faible : 8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un symbole.',
       over_email_send_rate_limit: 'Trop d\u2019emails envoyés. Réessayez dans un moment.',
       over_request_rate_limit: 'Trop de tentatives. Réessayez dans un moment.',
       email_address_invalid: 'Adresse email invalide.',
@@ -334,7 +354,7 @@
       email_not_confirmed: 'Email not confirmed yet: click the link we sent you.',
       user_already_exists: 'An account already exists with this email.',
       email_exists: 'An account already exists with this email.',
-      weak_password: 'Password too weak (at least 8 characters).',
+      weak_password: 'Password too weak: at least 8 characters, with a lowercase, an uppercase, a digit and a symbol.',
       over_email_send_rate_limit: 'Too many emails sent. Try again later.',
       over_request_rate_limit: 'Too many attempts. Try again later.',
       email_address_invalid: 'Invalid email address.',
@@ -375,7 +395,8 @@
 
   window.CCAuth = {
     pret, estConnecte, connecter, inscrire, deconnecter, renvoyerConfirmation, motDePasseOublie,
-    changerMotDePasse, changerEmail, supprimerCompte, pseudoDisponible, chargerProfil, majProfil,
+    changerMotDePasse, changerEmail, supprimerCompte, pseudoDisponible, emailDisponible, EMAIL,
+    reglesMotDePasse, motDePasseValide, chargerProfil, majProfil,
     chargerDonnees, ajouterFavori, retirerFavori, creerCollection, majCollection, supprimerCollection,
     ajouterACollection, retirerDeCollection, migrerCles, message, CLE_AFFICHE,
   };

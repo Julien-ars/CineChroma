@@ -253,6 +253,43 @@
     .wizard-error.show {
       opacity: 1;
     }
+    .wizard-error a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Validité en direct : icône dans le champ */
+    .wizard-input-wrap { position: relative; }
+    .wizard-input-wrap .wizard-input { padding-right: 54px; }
+    .field-status {
+      position: absolute; right: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+      display: grid; place-items: center; border-radius: 50%;
+      opacity: 0; transform: scale(0.6); transition: opacity .2s ease, transform .2s ease;
+      pointer-events: none;
+    }
+    .field-status[data-etat] { opacity: 1; transform: scale(1); }
+    .field-status[data-etat="ok"] { background: #12b76a; color: #fff; }
+    .field-status[data-etat="ko"] { background: #f04438; color: #fff; }
+    .field-status svg { width: 13px; height: 13px; }
+    .field-status .field-spinner {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid var(--border-strong); border-top-color: var(--text-1);
+      animation: field-spin .7s linear infinite;
+    }
+    @keyframes field-spin { to { transform: rotate(360deg); } }
+    .wizard-input-wrap + .wizard-input-wrap { margin-top: 10px; }
+
+    /* Règles du mot de passe */
+    .pw-rules {
+      list-style: none; margin: 14px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px;
+      font-size: 0.8rem; color: var(--text-3);
+    }
+    .pw-rules li { display: flex; align-items: center; gap: 8px; transition: color .2s ease; }
+    .pw-rules li::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none;
+      background: var(--border-strong); transition: background .2s ease;
+    }
+    .pw-rules li.ok { color: var(--text-1); }
+    .pw-rules li.ok::before { background: #12b76a; }
+    @media (max-width: 480px) { .pw-rules { grid-template-columns: 1fr; } }
 
     .wizard-buttons {
       display: flex;
@@ -452,8 +489,11 @@
             <h3 class="wizard-title" style="margin-top: 24px;" data-i18n="register_step1_title">Quelle est votre adresse e-mail&nbsp;?</h3>
             <p class="wizard-desc" data-i18n="register_step1_desc">Nous utiliserons cette adresse pour sécuriser votre compte et synchroniser vos collections.</p>
             <div class="wizard-field">
-              <input type="email" id="input-email" class="wizard-input" data-i18n-placeholder="register_step1_placeholder" autocomplete="email" required />
-              <div class="wizard-error" id="error-email" data-i18n="register_step1_error">Veuillez entrer une adresse e-mail valide.</div>
+              <div class="wizard-input-wrap">
+                <input type="email" id="input-email" class="wizard-input" data-i18n-placeholder="register_step1_placeholder" autocomplete="email" required />
+                <span class="field-status" id="status-email" aria-hidden="true"></span>
+              </div>
+              <div class="wizard-error" id="error-email" role="alert" data-i18n="register_step1_error">Veuillez entrer une adresse e-mail valide.</div>
             </div>
             <div class="wizard-buttons">
               <div></div> <!-- Empty spacer -->
@@ -464,11 +504,24 @@
           <!-- Step 2: Password -->
           <div class="wizard-step" id="step-2">
             <h2 class="wizard-title" data-i18n="register_step2_title">Choisissez un mot de passe</h2>
-            <p class="wizard-desc" data-i18n="register_step2_desc">Créez un mot de passe sécurisé comportant au moins 8 caractères.</p>
+            <p class="wizard-desc" data-i18n="register_step2_desc">Choisissez un mot de passe solide : il doit remplir les cinq règles ci-dessous.</p>
             <div class="wizard-field">
-              <input type="password" id="input-password" class="wizard-input" placeholder="••••••••" autocomplete="new-password" minlength="8" required />
-              <input type="password" id="input-password2" class="wizard-input" data-i18n-placeholder="register_pw_confirm_placeholder" placeholder="Confirmez le mot de passe" autocomplete="new-password" required style="margin-top: 10px;" />
-              <div class="wizard-error" id="error-password" data-i18n="register_step2_error">Le mot de passe doit contenir au moins 8 caractères, saisis deux fois à l’identique.</div>
+              <div class="wizard-input-wrap">
+                <input type="password" id="input-password" class="wizard-input" placeholder="••••••••" autocomplete="new-password" minlength="8" required />
+                <span class="field-status" id="status-password" aria-hidden="true"></span>
+              </div>
+              <div class="wizard-input-wrap">
+                <input type="password" id="input-password2" class="wizard-input" data-i18n-placeholder="register_pw_confirm_placeholder" placeholder="Confirmez le mot de passe" autocomplete="new-password" required />
+                <span class="field-status" id="status-password2" aria-hidden="true"></span>
+              </div>
+              <ul class="pw-rules" id="pw-rules" aria-live="polite">
+                <li data-regle="longueur" data-i18n="pw_rule_longueur">8 caractères minimum</li>
+                <li data-regle="minuscule" data-i18n="pw_rule_minuscule">Une minuscule</li>
+                <li data-regle="majuscule" data-i18n="pw_rule_majuscule">Une majuscule</li>
+                <li data-regle="chiffre" data-i18n="pw_rule_chiffre">Un chiffre</li>
+                <li data-regle="symbole" data-i18n="pw_rule_symbole">Un symbole (! ? # @ …)</li>
+              </ul>
+              <div class="wizard-error" id="error-password" role="alert" data-i18n="register_step2_error">Le mot de passe ne remplit pas toutes les règles, ou les deux saisies diffèrent.</div>
             </div>
             <div class="wizard-buttons">
               <button type="button" class="wizard-btn-prev" onclick="prevStep(2)" data-i18n="back">Retour</button>
@@ -764,25 +817,98 @@
       }
     };
 
-    function nextStep(step) {
+    /* ---------- Validité en direct (email, mot de passe) ---------- */
+    const ICONES = {
+      ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      ko: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+      attente: '<span class="field-spinner"></span>',
+    };
+    function etat(id, e) {
+      const el = document.getElementById(id);
+      if (!e) { el.removeAttribute('data-etat'); el.innerHTML = ''; return; }
+      el.dataset.etat = e;
+      el.innerHTML = ICONES[e];
+    }
+    function erreur(id, texte) {
+      const el = document.getElementById(id);
+      if (texte) { el.innerHTML = texte; el.classList.add('show'); } else el.classList.remove('show');
+    }
+
+    // Email : format, puis compte existant ? (une requête, après une courte pause de frappe)
+    const verifEmail = { valeur: null, dispo: null, promesse: null };
+    let minuteurEmail = null;
+    function verifierEmail(email) {
+      if (verifEmail.valeur === email && verifEmail.promesse) return verifEmail.promesse;
+      verifEmail.valeur = email;
+      verifEmail.dispo = null;
+      verifEmail.promesse = CCAuth.emailDisponible(email)
+        .then(d => { if (verifEmail.valeur === email) verifEmail.dispo = d; return d; })
+        .catch(() => { verifEmail.promesse = null; return null; });   // panne : on laissera Supabase trancher
+      return verifEmail.promesse;
+    }
+    function afficherEmail(dispo) {
+      if (dispo === false) {
+        etat('status-email', 'ko');
+        erreur('error-email', `${t('register_email_taken')} <a href="./profile.html">${t('login')}</a>`);
+      } else {
+        etat('status-email', 'ok');
+        erreur('error-email', null);
+      }
+    }
+    const champEmail = document.getElementById('input-email');
+    champEmail.addEventListener('input', () => {
+      clearTimeout(minuteurEmail);
+      const email = champEmail.value.trim();
+      erreur('error-email', null);
+      if (!email) { etat('status-email', null); return; }
+      if (!CCAuth.EMAIL.test(email)) { etat('status-email', email.includes('@') ? 'ko' : null); return; }
+      etat('status-email', 'attente');
+      minuteurEmail = setTimeout(async () => {
+        const d = await verifierEmail(email);
+        if (champEmail.value.trim() === email) afficherEmail(d);
+      }, 450);
+    });
+    champEmail.addEventListener('blur', () => {
+      const email = champEmail.value.trim();
+      if (email && !CCAuth.EMAIL.test(email)) etat('status-email', 'ko');
+    });
+
+    // Mot de passe : les cinq règles s'allument une à une ; la confirmation doit être identique.
+    const champMdp = document.getElementById('input-password');
+    const champMdp2 = document.getElementById('input-password2');
+    function majMotDePasse() {
+      const mdp = champMdp.value, mdp2 = champMdp2.value;
+      const regles = CCAuth.reglesMotDePasse(mdp);
+      document.querySelectorAll('#pw-rules li').forEach(li => li.classList.toggle('ok', regles[li.dataset.regle]));
+      const valide = CCAuth.motDePasseValide(mdp);
+      etat('status-password', mdp ? (valide ? 'ok' : 'ko') : null);
+      etat('status-password2', mdp2 ? (valide && mdp === mdp2 ? 'ok' : 'ko') : null);
+      if (valide && mdp === mdp2) erreur('error-password', null);
+    }
+    champMdp.addEventListener('input', majMotDePasse);
+    champMdp2.addEventListener('input', majMotDePasse);
+
+    async function nextStep(step) {
       if (step === 1) {
-        const val = document.getElementById('input-email').value.trim();
-        const err = document.getElementById('error-email');
-        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!regex.test(val)) {
-          err.classList.add('show');
+        const val = champEmail.value.trim();
+        if (!CCAuth.EMAIL.test(val)) {
+          etat('status-email', 'ko');
+          erreur('error-email', t('register_step1_error'));
           return;
         }
-        err.classList.remove('show');
+        etat('status-email', 'attente');
+        const dispo = await verifierEmail(val);
+        afficherEmail(dispo);
+        if (dispo === false) return;
       } else if (step === 2) {
-        const val = document.getElementById('input-password').value;
-        const err = document.getElementById('error-password');
-        const val2 = document.getElementById('input-password2').value;
-        if (val.length < 8 || val !== val2) {
-          err.classList.add('show');
+        const val = champMdp.value;
+        const val2 = champMdp2.value;
+        majMotDePasse();
+        if (!CCAuth.motDePasseValide(val) || val !== val2) {
+          erreur('error-password', t('register_step2_error'));
           return;
         }
-        err.classList.remove('show');
+        erreur('error-password', null);
       } else if (step === 3) {
         const val = document.getElementById('input-name').value.trim();
         const err = document.getElementById('error-name');
