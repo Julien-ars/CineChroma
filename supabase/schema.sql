@@ -114,10 +114,11 @@ create or replace function public.recherche(
   p_decalage  int     default 0
 ) returns jsonb language plpgsql stable set search_path = '' as $$
 declare
-  labs    float8[] := '{}';
-  hexa    text;
+  lab     float8[];
   n       int := coalesce(cardinality(p_couleurs), 0);
   mots_q  text[] := regexp_split_to_array(trim(coalesce(p_texte, '')), '\s+');
+  src     text;             -- affiches avec leur score, construit couleur par couleur
+  score   text := '0::float8';
   retour  jsonb;
 begin
   if n > 5 then
@@ -126,30 +127,62 @@ begin
   if length(p_texte) > 100 then
     raise exception 'Texte trop long' using errcode = '22023';
   end if;
-  if not (p_tolerance > 0 and p_tolerance <= 100) then
+  if p_tolerance is null or not (p_tolerance > 0 and p_tolerance <= 100) then
     raise exception 'Tolérance invalide' using errcode = '22023';
   end if;
-  foreach hexa in array coalesce(p_couleurs, '{}') loop
-    labs := labs || public.hex_vers_lab(hexa);
+
+  src := 'select f.*, o.score_pop, o.cle_n, o.cle_t
+          from films o join public.affiches f on f.oeuvre_id = o.id and f.type_media = o.type_media';
+
+  -- Une couche par couleur. En mode ET, une affiche écartée par une couleur n'est plus
+  -- examinée pour les suivantes. « offset 0 » évite de recalculer les distances.
+  -- g = 1 - ΔE / tolérance (0 au-delà) ; g * sqrt(g) = g^1,5, comme dans app.js.
+  for i in 1..n loop
+    lab := public.hex_vers_lab(p_couleurs[i]);
+    src := format($f$
+      select x.*, case when
+          (case when g%1$s_1 > 0 then p1 else 0 end) + (case when g%1$s_2 > 0 then p2 else 0 end)
+        + (case when g%1$s_3 > 0 then p3 else 0 end) + (case when g%1$s_4 > 0 then p4 else 0 end)
+        + (case when g%1$s_5 > 0 then p5 else 0 end) < 10 then 0   -- couverture minimale de 10 %%
+        else (case when g%1$s_1 > 0 then g%1$s_1 * sqrt(g%1$s_1) * p1 else 0 end)
+           + (case when g%1$s_2 > 0 then g%1$s_2 * sqrt(g%1$s_2) * p2 else 0 end)
+           + (case when g%1$s_3 > 0 then g%1$s_3 * sqrt(g%1$s_3) * p3 else 0 end)
+           + (case when g%1$s_4 > 0 then g%1$s_4 * sqrt(g%1$s_4) * p4 else 0 end)
+           + (case when g%1$s_5 > 0 then g%1$s_5 * sqrt(g%1$s_5) * p5 else 0 end) end as s%1$s
+      from (select y.*,
+          1 - public.delta_e(l1, a1, b1, %3$L::float8, %4$L::float8, %5$L::float8) / %6$L::float8 as g%1$s_1,
+          1 - public.delta_e(l2, a2, b2, %3$L::float8, %4$L::float8, %5$L::float8) / %6$L::float8 as g%1$s_2,
+          1 - public.delta_e(l3, a3, b3, %3$L::float8, %4$L::float8, %5$L::float8) / %6$L::float8 as g%1$s_3,
+          1 - public.delta_e(l4, a4, b4, %3$L::float8, %4$L::float8, %5$L::float8) / %6$L::float8 as g%1$s_4,
+          1 - public.delta_e(l5, a5, b5, %3$L::float8, %4$L::float8, %5$L::float8) / %6$L::float8 as g%1$s_5
+        from (%2$s) y offset 0) x offset 0
+    $f$, i, src, lab[1], lab[2], lab[3], p_tolerance);
+    if p_mode is distinct from 'or' then
+      src := format('select * from (%s) z where s%s > 0', src, i);
+    end if;
+    score := case when i = 1 then 's1'
+                  when p_mode = 'or' then score || ' + s' || i
+                  else score || ' * s' || i end;
   end loop;
 
+  execute format($q$
   with films as materialized (
     -- cle_n / cle_t : clés de tri, transportées jusqu'au bout pour ne jamais rejointoyer les œuvres
     select o.id, o.type_media, o.score_pop,
-      case p_tri when 'rating' then o.note
-                 when 'date' then extract(epoch from coalesce(o.date_sortie, date '1970-01-01'))::float8 end as cle_n,
-      case when p_tri = 'title' then lower(o.titre) end as cle_t
+      case $1 when 'rating' then o.note
+              when 'date' then extract(epoch from coalesce(o.date_sortie, date '1970-01-01'))::float8 end as cle_n,
+      case when $1 = 'title' then lower(o.titre) end as cle_t
     from public.oeuvres o
-    where (p_media = 'all'
-           or (p_media = 'movie' and not o.est_serie and not o.est_anime)
-           or (p_media = 'tv'    and o.est_serie and not o.est_anime)
-           or (p_media = 'anime' and o.est_anime))
-      and (coalesce(cardinality(p_genres), 0) = 0  or o.genres && p_genres)
-      and (coalesce(cardinality(p_langues), 0) = 0 or o.langue = any (p_langues))
-      and (not p_classiques or o.est_classique)
+    where ($2 = 'all'
+           or ($2 = 'movie' and not o.est_serie and not o.est_anime)
+           or ($2 = 'tv'    and o.est_serie and not o.est_anime)
+           or ($2 = 'anime' and o.est_anime))
+      and (coalesce(cardinality($3), 0) = 0 or o.genres && $3)
+      and (coalesce(cardinality($4), 0) = 0 or o.langue = any ($4))
+      and (not $5 or o.est_classique)
       -- chaque mot cherché doit figurer dans un mot du titre, fautes de frappe comprises
-      and (coalesce(trim(p_texte), '') = '' or not exists (
-        select 1 from unnest(mots_q) q
+      and ($6 = '{""}' or not exists (
+        select 1 from unnest($6) q
         where strpos(o.mots, q) = 0
           and not (length(q) >= 4 and exists (
             select 1 from unnest(string_to_array(o.mots, ' ')) m
@@ -157,65 +190,17 @@ begin
               and abs(length(m) - length(q)) <= case when length(q) > 5 then 2 else 1 end
               and extensions.levenshtein(q, m) <= case when length(q) > 5 then 2 else 1 end))))
   ),
-  couleurs as (
-    select labs[3 * i - 2] as l, labs[3 * i - 1] as a, labs[3 * i] as b
-    from generate_series(1, n) i
-  ),
-  par_couleur as (
-    select x.oeuvre_id, x.type_media, x.position, x.categorie, x.score_pop, x.cle_n, x.cle_t,
-      case when
-             (case when d1 <= p_tolerance then p1 else 0 end) + (case when d2 <= p_tolerance then p2 else 0 end)
-           + (case when d3 <= p_tolerance then p3 else 0 end) + (case when d4 <= p_tolerance then p4 else 0 end)
-           + (case when d5 <= p_tolerance then p5 else 0 end) < 10 then 0
-      else (case when d1 <= p_tolerance then power(1 - d1 / p_tolerance, 1.5) * p1 else 0 end)
-         + (case when d2 <= p_tolerance then power(1 - d2 / p_tolerance, 1.5) * p2 else 0 end)
-         + (case when d3 <= p_tolerance then power(1 - d3 / p_tolerance, 1.5) * p3 else 0 end)
-         + (case when d4 <= p_tolerance then power(1 - d4 / p_tolerance, 1.5) * p4 else 0 end)
-         + (case when d5 <= p_tolerance then power(1 - d5 / p_tolerance, 1.5) * p5 else 0 end)
-      end as s
-    from (
-      select f.oeuvre_id, f.type_media, f.position, f.categorie, o.score_pop, o.cle_n, o.cle_t, f.p1, f.p2, f.p3, f.p4, f.p5,
-        public.delta_e(f.l1, f.a1, f.b1, c.l, c.a, c.b) as d1,
-        public.delta_e(f.l2, f.a2, f.b2, c.l, c.a, c.b) as d2,
-        public.delta_e(f.l3, f.a3, f.b3, c.l, c.a, c.b) as d3,
-        public.delta_e(f.l4, f.a4, f.b4, c.l, c.a, c.b) as d4,
-        public.delta_e(f.l5, f.a5, f.b5, c.l, c.a, c.b) as d5
-      -- seulement les affiches des œuvres filtrées
-      from films o
-      join public.affiches f on f.oeuvre_id = o.id and f.type_media = o.type_media
-      cross join couleurs c
-      offset 0   -- calcule chaque distance une seule fois
-    ) x
-  ),
-  par_affiche as (
-    select oeuvre_id, type_media, position, score_pop, cle_n, cle_t,
-      (categorie = any (p_styles)) as prefere,
-      case when p_mode = 'or' then sum(s) else exp(sum(ln(s))) end as score
-    from par_couleur
-    where s > 0   -- écarte tout de suite les affiches sans la couleur
-    group by oeuvre_id, type_media, position, categorie, score_pop, cle_n, cle_t
-    having p_mode = 'or' or count(*) = n
-  ),
   retenus as materialized (
-    -- sans couleur : toutes les œuvres filtrées
-    select id, type_media, score_pop, cle_n, cle_t, 0::float8 as score, null::smallint as position
-    from films where n = 0
-    union all
-    -- avec couleurs : celles dont une affiche convient, et l'affiche à montrer
-    -- (style préféré s'il contient la couleur, sinon la meilleure)
-    select oeuvre_id, type_media, score_pop, cle_n, cle_t, max(score),
-      (array_agg(position order by prefere desc, score desc, position))[1]
-    from par_affiche where n > 0
-    group by oeuvre_id, type_media, score_pop, cle_n, cle_t
+    %s
   ),
   page as (
     select r.*, row_number() over (order by
-        case when p_tri = 'relevance' then r.score end desc nulls last,
+        case when $1 = 'relevance' then r.score end desc nulls last,
         r.cle_n desc nulls last, r.cle_t asc nulls last,
         r.score_pop desc, r.id, r.type_media) as rang
     from retenus r
     order by rang
-    limit least(greatest(p_limite, 1), 100) offset greatest(p_decalage, 0)
+    limit $8 offset $9
   )
   select jsonb_build_object(
     'total', (select count(*) from retenus),
@@ -231,12 +216,24 @@ begin
             from public.affiches a
             where a.oeuvre_id = p.id and a.type_media = p.type_media
               and (p.position is null or a.position = p.position)
-            order by (a.categorie = any (p_styles)) desc, a.position
+            order by (a.categorie = any ($7)) desc, a.position
             limit 1)
         ) order by p.rang)
       from page p
-      join public.oeuvres o on o.id = p.id and o.type_media = p.type_media), '[]'::jsonb)
-  ) into retour;
+      join public.oeuvres o on o.id = p.id and o.type_media = p.type_media), '[]'::jsonb))
+  $q$,
+    case when n = 0 then
+      'select id, type_media, score_pop, cle_n, cle_t, 0::float8 as score, null::smallint as position from films'
+    else format($r$
+      -- une ligne par œuvre, avec l'affiche à montrer : style préféré s'il contient la couleur, sinon la meilleure
+      select oeuvre_id as id, type_media, score_pop, cle_n, cle_t, max(score) as score,
+        (array_agg(position order by (categorie = any ($7)) desc, score desc, position))[1] as position
+      from (select oeuvre_id, type_media, position, categorie, score_pop, cle_n, cle_t, %s as score from (%s) t) u
+      where score > 0
+      group by oeuvre_id, type_media, score_pop, cle_n, cle_t$r$, score, src) end)
+  into retour
+  using p_tri, p_media, p_genres, p_langues, coalesce(p_classiques, false), mots_q, coalesce(p_styles, '{}'),
+        least(greatest(p_limite, 1), 100), greatest(p_decalage, 0);
   return retour;
 end $$;
 

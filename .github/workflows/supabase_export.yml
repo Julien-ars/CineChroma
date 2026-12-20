@@ -1,0 +1,35 @@
+name: Export vers Supabase
+
+# Envoie à Supabase les œuvres nouvelles ou changées des films_part*.json.
+# Le passage quotidien évite aussi la mise en pause du projet gratuit (1 semaine sans activité).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_run:
+    workflows: ["CineChroma Weekly TMDb Sync"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-export
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "requests>=2.31.0"
+      - name: Envoyer les données
+        env:
+          SUPABASE_URL: https://fibqurmgmgrnxmzutihc.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/export_supabase.py
