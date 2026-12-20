@@ -81,6 +81,8 @@ class Spectre:
         self.somme = [[0.0, 0.0, 0.0] for _ in self.poids]
         self.total = self.l = self.c = self.vif = 0.0
         self.labs = [0.0, 0.0, 0.0]
+        # nuances de chaque tranche : sous-paliers de saturation (teintes) ou de luminosité (neutres)
+        self.paliers = [defaultdict(lambda: [0.0, 0.0, 0.0, 0.0]) for _ in self.poids]
 
     def ajouter(self, palette, poids_oeuvre=1.0):
         tot = sum(float(p.get("weight") or 0) for p in palette) or 1
@@ -91,14 +93,33 @@ class Spectre:
             l, a, b = lab(p["hex"])
             k = tranche(l, a, b)
             self.poids[k] += w
+            c = math.hypot(a, b)
+            pal = self.paliers[k][int(c // 4) if k < NB_TEINTES else int(l // 2)]
+            pal[0] += w
+            pal[1] += l * w
+            pal[2] += a * w
+            pal[3] += b * w
             for i, v in enumerate((l, a, b)):
                 self.somme[k][i] += v * w
                 self.labs[i] += v * w
-            c = math.hypot(a, b)
             self.total += w
             self.l += l * w
             self.c += c * w
             self.vif += w if c >= 40 else 0
+
+    def nuances(self, k):
+        """Couleurs réelles de la tranche aux 10e, 50e et 90e centiles (du plus terne au plus vif,
+        ou du plus sombre au plus clair pour les neutres)"""
+        paliers = sorted(self.paliers[k].items())
+        total = sum(p[0] for _, p in paliers)
+        out, cumul, i = [], 0.0, 0
+        for q in (0.1, 0.5, 0.9):
+            while i < len(paliers) - 1 and cumul + paliers[i][1][0] < q * total:
+                cumul += paliers[i][1][0]
+                i += 1
+            w, l, a, b = paliers[i][1]
+            out.append(lab_vers_hex(l / w, a / w, b / w))
+        return out
 
     def resume(self):
         t = self.total or 1
@@ -107,7 +128,8 @@ class Spectre:
             if w / t < 0.002:
                 continue
             s = self.somme[k]
-            bandes.append({"k": k, "part": round(w / t * 100, 2), "hex": lab_vers_hex(s[0] / w, s[1] / w, s[2] / w)})
+            bandes.append({"k": k, "part": round(w / t * 100, 2), "hex": lab_vers_hex(s[0] / w, s[1] / w, s[2] / w),
+                           "nuances": self.nuances(k)})
         return {
             "bandes": bandes,
             "luminosite": round(self.l / t, 1),

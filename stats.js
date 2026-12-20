@@ -40,7 +40,7 @@
       ajouts_n: n => `${n} œuvre${n > 1 ? 's' : ''} ajoutée${n > 1 ? 's' : ''}`,
       ajoute_le: d => `ajouté le ${d}`,
       voir: 'Voir dans la galerie',
-      methode: (m) => `Calcul du ${m}. Couleurs : 5 par affiche (k-means dans l'espace LAB), regroupées en 18 tranches de teinte de 20° et 5 nuances de neutres (saturation inférieure à 12). Luminosité de 0 (noir) à 100 (blanc). Couleur « vive » : saturation d'au moins 40.`,
+      methode: (m) => `Calcul du ${m}. Couleurs : 5 par affiche (k-means dans l'espace LAB), regroupées en 18 tranches de teinte de 20° et 5 nuances de neutres (saturation inférieure à 12). Chaque bande va de sa couleur la plus terne (en bas) à la plus vive (en haut), aux 10e, 50e et 90e centiles de ses couleurs réelles. Luminosité de 0 (noir) à 100 (blanc). Couleur « vive » : saturation d'au moins 40.`,
       erreur: 'Les statistiques n\'ont pas pu être chargées. Réessayez dans un instant.',
       types: { film: 'Film', serie: 'Série', anime: 'Animé' },
       neutres: ['Noirs', 'Gris foncés', 'Gris', 'Gris clairs', 'Blancs'],
@@ -75,7 +75,7 @@
       ajouts_n: n => `${n} title${n > 1 ? 's' : ''} added`,
       ajoute_le: d => `added ${d}`,
       voir: 'See in the gallery',
-      methode: (m) => `Computed on ${m}. Colours: 5 per poster (k-means in LAB space), grouped into 18 hue slices of 20° and 5 neutral shades (saturation below 12). Lightness from 0 (black) to 100 (white). A "vivid" colour has a saturation of at least 40.`,
+      methode: (m) => `Computed on ${m}. Colours: 5 per poster (k-means in LAB space), grouped into 18 hue slices of 20° and 5 neutral shades (saturation below 12). Each band runs from its dullest colour (bottom) to its most vivid (top), at the 10th, 50th and 90th percentiles of its real colours. Lightness from 0 (black) to 100 (white). A "vivid" colour has a saturation of at least 40.`,
       erreur: 'The statistics could not be loaded. Please try again in a moment.',
       types: { film: 'Film', serie: 'Series', anime: 'Anime' },
       neutres: ['Blacks', 'Dark greys', 'Greys', 'Light greys', 'Whites'],
@@ -100,10 +100,12 @@
   const court = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' });
   const date = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' });
 
-  // Une bande de couleurs : chaque tranche a la largeur de sa part
+  // Une bande de couleurs : chaque tranche a la largeur de sa part. Dégradé vertical de ses
+  // couleurs réelles, de la plus vive (en haut) à la plus terne (en bas) ; sinon sa couleur moyenne.
+  const fond = b => b.nuances ? `linear-gradient(to top,${b.nuances[0]},${b.nuances[1]} 50%,${b.nuances[2]})` : b.hex;
   function bande(bandes, cls = '') {
     return `<div class="st-band ${cls}">${bandes.map(b =>
-      `<span style="flex-grow:${b.part};background:${b.hex}" data-tip="${esc(nomTranche(b.k))} · ${n1(b.part)} %"></span>`).join('')}</div>`;
+      `<span style="flex-grow:${b.part};background:${fond(b)}" data-tip="${esc(nomTranche(b.k))} · ${n1(b.part)} %"></span>`).join('')}</div>`;
   }
 
   function section(id, titre, desc, corps) {
