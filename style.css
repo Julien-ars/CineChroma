@@ -12507,7 +12507,8 @@ body.page-exit {
 .sort-popover-item.active::before { content: '✓'; }
 
 @media (max-width: 640px) {
-  #sort-trigger .sub-nav-sort-label { font-size: 0.82rem; }
+  /* libellé long raccourci par « … » pour garder le nombre d'œuvres sur la même ligne */
+  #sort-trigger .sub-nav-sort-label { font-size: 0.82rem; max-width: 38vw !important; }
   .sort-popover {
     position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important;
     width: 100% !important; min-width: 0 !important; z-index: 650 !important;
