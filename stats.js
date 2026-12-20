@@ -59,6 +59,7 @@
       ajoute_le: d => `ajouté le ${d}`,
       voir: 'Voir dans la galerie',
       methode: (m) => `Calcul du ${m}. Couleurs : 5 par affiche (k-means dans l'espace LAB), regroupées en 18 tranches de teinte de 20° et 5 nuances de neutres (saturation inférieure à 12). Chaque bande va de sa couleur la plus terne (en bas) à la plus vive (en haut), aux 10e, 50e et 90e centiles de ses couleurs réelles. Luminosité de 0 (noir) à 100 (blanc). Couleur « vive » : saturation d'au moins 40.`,
+      limites: 'À lire avec prudence : ces chiffres décrivent la base de CineChroma, pas le cinéma tout entier. Elle ne contient que des œuvres présentes sur TMDb, choisies surtout parmi les plus votées et les plus populaires, avec les affiches qui y sont disponibles. Environ 6 œuvres sur 10 sont en anglais et 9 sur 10 sont des films, et les couleurs sont extraites automatiquement. Une tendance observée ici est une tendance de la base, pas forcément de la réalité.',
       erreur: 'Les statistiques n\'ont pas pu être chargées. Réessayez dans un instant.',
       types: { film: 'Film', serie: 'Série', anime: 'Animé' },
       neutres: ['Noirs', 'Gris foncés', 'Gris', 'Gris clairs', 'Blancs'],
@@ -112,6 +113,7 @@
       ajoute_le: d => `added ${d}`,
       voir: 'See in the gallery',
       methode: (m) => `Computed on ${m}. Colours: 5 per poster (k-means in LAB space), grouped into 18 hue slices of 20° and 5 neutral shades (saturation below 12). Each band runs from its dullest colour (bottom) to its most vivid (top), at the 10th, 50th and 90th percentiles of its real colours. Lightness from 0 (black) to 100 (white). A "vivid" colour has a saturation of at least 40.`,
+      limites: 'Read with care: these figures describe the CineChroma collection, not cinema as a whole. It only holds titles listed on TMDb, chosen mostly among the most voted and most popular, with whatever posters are available there. About 6 titles in 10 are in English and 9 in 10 are films, and colours are extracted automatically. A trend seen here is a trend of the collection, not necessarily of reality.',
       erreur: 'The statistics could not be loaded. Please try again in a moment.',
       types: { film: 'Film', serie: 'Series', anime: 'Anime' },
       neutres: ['Blacks', 'Dark greys', 'Greys', 'Light greys', 'Whites'],
@@ -292,7 +294,7 @@
         </a>`).join('')}
       </div>`));
 
-    html.push(`<footer class="st-method"><p>${T.methode(new Date(s.maj + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</p></footer>`);
+    html.push(`<footer class="st-method"><p>${T.methode(new Date(s.maj + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</p><p class="st-limits">${T.limites}</p></footer>`);
 
     root.innerHTML = html.join('');
     window.initTitleLetters?.();   // lettres colorées au survol, comme les autres pages

@@ -107,6 +107,7 @@ img.is-missing { visibility: hidden; }
 /* Méthode */
 .st-method { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--border); }
 .st-method p { font-size: .75rem; line-height: 1.6; color: var(--text-3); max-width: 760px; margin: 0; }
+.st-method .st-limits { margin-top: 12px; color: var(--text-2); font-style: italic; }
 .st-error { margin: 20vh auto; text-align: center; color: var(--text-2); }
 
 /* Infobulle */
