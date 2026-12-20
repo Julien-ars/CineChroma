@@ -13095,3 +13095,6 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 #nav-link-add-movie, #nav-link-add-movie svg,
 [data-theme="light"] #nav-link-add-movie, [data-theme="light"] #nav-link-add-movie svg { color: inherit !important; stroke: currentColor !important; }
 #nav-link-add-movie:hover, [data-theme="light"] #nav-link-add-movie:hover { background: var(--bg-surface) !important; color: var(--text-1) !important; }
+
+/* Fiche : J'aime / Enregistrer indisponibles sur une affiche de saison */
+#film-modal .modal-action-btn-circle:disabled { opacity: .3; cursor: not-allowed; }

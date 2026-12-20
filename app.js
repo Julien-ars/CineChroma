@@ -271,6 +271,9 @@ const I18N = {
     add_movie_extracting:'Téléchargement des affiches et extraction des palettes...',
     add_btn_text:        'Ajouter',
     add_already_present: 'Déjà sur CineChroma',
+    season_poster_no_save: 'Les affiches de saison ne peuvent pas être enregistrées',
+    add_fav:             'Ajouter aux favoris',
+    add_to_col:          'Ajouter à une collection',
     add_already_toast:   'Cette œuvre est déjà sur CineChroma.',
     tmdb_search_searching:'Recherche sur TMDb...',
     tmdb_search_no_results:'Aucun film trouvé sur TMDb pour cette recherche.',
@@ -487,6 +490,9 @@ const I18N = {
     add_movie_extracting:'Downloading posters and extracting palettes...',
     add_btn_text:        'Add',
     add_already_present: 'Already on CineChroma',
+    season_poster_no_save: 'Season posters cannot be saved',
+    add_fav:             'Add to favourites',
+    add_to_col:          'Add to a collection',
     add_already_toast:   'This title is already on CineChroma.',
     tmdb_search_searching:'Searching TMDb...',
     tmdb_search_no_results:'No movies found on TMDb for this search.',
@@ -704,6 +710,9 @@ const I18N = {
       add_movie_extracting:'ポスターをダウンロードしてパレットを抽出中...',
       add_btn_text:        '追加',
       add_already_present: 'CineChroma に登録済み',
+      season_poster_no_save: 'シーズンのポスターは保存できません',
+      add_fav:             'お気に入りに追加',
+      add_to_col:          'コレクションに追加',
       add_already_toast:   'この作品はすでに CineChroma にあります。',
       tmdb_search_searching:'TMDbを検索中...',
       tmdb_search_no_results:'この検索でTMDbに映画が見つかりませんでした。',
@@ -2701,9 +2710,10 @@ function buildCard(film, ratioClass) {
   const affiches = film.affiches || [];
   const clickedPosterIndex = Math.max(0, affiches.findIndex(a => (a.affiche_w500 || a.affiche_original) === src));
   const posterKey = getPosterKey(filmId, clickedPosterIndex);
-  const filmPrefix = filmId + ':';
-  const isFav   = [...state.favorites].some(k => k.startsWith(filmPrefix));
-  const isColActive = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+  card.dataset.posterKey = posterKey;
+  // état de CETTE affiche, pas de l'œuvre : chaque affiche se like et se range à part
+  const isFav   = state.favorites.has(posterKey);
+  const isColActive = afficheEnCollection(posterKey);
 
   let matchScore = null;
   if (state.activeColors.length) {
@@ -2863,19 +2873,8 @@ function toggleFavorite(posterKey, btnEl) {
     }
   }
 
-  // Determine if ANY poster of this film is still liked
   const { filmId } = parsePosterKey(posterKey);
-  const filmPrefix = filmId + ':';
-  const anyFav = [...state.favorites].some(k => k.startsWith(filmPrefix));
-
-  // Update all cards for this film
-  $$(`.film-card[data-id="${filmId}"]`).forEach(card => {
-    const btn = card.querySelector('.card-fav-btn');
-    if (btn) {
-      btn.classList.toggle('active', anyFav);
-      btn.querySelector('svg').setAttribute('fill', anyFav ? 'currentColor' : 'none');
-    }
-  });
+  $$(`.film-card[data-id="${filmId}"]`).forEach(majBoutonsCarte);
 
   // Update details modal button: reflect the CURRENT poster's specific key
   if (state.modalFilm && getFilmId(state.modalFilm) === filmId) {
@@ -2905,16 +2904,7 @@ function rechargerDonneesCompte() {
   state.collections = safeGetJSON('cinechroma_collections', []);
   migrateLegacyCollections();
   renderHeaderUserAvatar();
-  $$('.film-card[data-id]').forEach(card => {
-    const prefix = card.dataset.id + ':';
-    const fav = [...state.favorites].some(k => k.startsWith(prefix));
-    const btn = card.querySelector('.card-fav-btn');
-    if (btn) {
-      btn.classList.toggle('active', fav);
-      btn.querySelector('svg')?.setAttribute('fill', fav ? 'currentColor' : 'none');
-    }
-    syncCardCollectionStates(card.dataset.id);
-  });
+  $$('.film-card[data-id]').forEach(majBoutonsCarte);
   buildDrawerGenreChips();
   if (state.activeGenres.has('__favorites__')) applyFiltersAndRender();
 }
@@ -3243,22 +3233,13 @@ function renderCollectionChooserList() {
 }
 
 function syncCardCollectionStates(filmId) {
-  const filmPrefix = filmId + ':';
-  const isColActive = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
-  $$(`.film-card[data-id="${filmId}"]`).forEach(card => {
-    const btn = card.querySelector('.card-col-btn');
-    if (btn) {
-      btn.classList.toggle('active', isColActive);
-      btn.querySelector('svg').setAttribute('fill', isColActive ? 'currentColor' : 'none');
-    }
-  });
+  $$(`.film-card[data-id="${filmId}"]`).forEach(majBoutonsCarte);
 }
 
 function updateDetailsModalCollectionBtn(filmId) {
   if (state.modalFilm && getFilmId(state.modalFilm) === filmId) {
     if (dom.modalColBtn) {
-      const filmPrefix = filmId + ':';
-      const isCol = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+      const isCol = afficheEnCollection(getPosterKey(filmId, state.modalPosterIndex));
       dom.modalColBtn.classList.toggle('active-col', isCol);
       dom.modalColBtn.querySelector('svg').setAttribute('fill', isCol ? 'currentColor' : 'none');
     }
@@ -3761,6 +3742,14 @@ function populateModal(film, startingPosterIndex = 0) {
         dom.modalPosterImg.classList.add('poster-anim-in');
       }
       afficherInfosSaison(seasonObj);
+      // Les affiches de saison ne sont pas dans la base : rien à liker ni ranger.
+      [dom.modalLikeBtn, dom.modalColBtn].forEach(b => {
+        if (!b) return;
+        b.disabled = true;
+        b.title = t('season_poster_no_save');
+        b.classList.remove('active-like', 'active-col');
+        b.querySelector('svg')?.setAttribute('fill', 'none');
+      });
 
       // Les affiches de saison n'ont pas de palette dans la base : elle est
       // calculée dans le navigateur à partir de l'image (une fois par affiche).
@@ -3779,6 +3768,8 @@ function populateModal(film, startingPosterIndex = 0) {
     }
     jetonSaison++;
     afficherInfosSaison(null);
+    if (dom.modalLikeBtn) { dom.modalLikeBtn.disabled = false; dom.modalLikeBtn.title = t('add_fav'); }
+    if (dom.modalColBtn) { dom.modalColBtn.disabled = false; dom.modalColBtn.title = t('add_to_col'); }
 
     // Mode Affiches Générales
     const catPosters = grouped[activeCat] || [];
@@ -3792,7 +3783,6 @@ function populateModal(film, startingPosterIndex = 0) {
       // Update like/col button states
       const currentFilmId = getFilmId(film);
       const currentPosterKey = getPosterKey(currentFilmId, state.modalPosterIndex);
-      const filmPrefix = currentFilmId + ':';
       if (dom.modalLikeBtn) {
         const currentFav = state.favorites.has(currentPosterKey);
         dom.modalLikeBtn.classList.toggle('active-like', currentFav);
@@ -3801,7 +3791,7 @@ function populateModal(film, startingPosterIndex = 0) {
         dom.modalLikeBtn.onclick = (e) => { e.preventDefault(); toggleFavorite(currentPosterKey, null); };
       }
       if (dom.modalColBtn && state.user) {
-        const currentCol = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+        const currentCol = afficheEnCollection(currentPosterKey);
         dom.modalColBtn.classList.toggle('active-col', currentCol);
         const svg = dom.modalColBtn.querySelector('svg');
         if (svg) svg.setAttribute('fill', currentCol ? 'currentColor' : 'none');
@@ -3892,9 +3882,8 @@ function populateModal(film, startingPosterIndex = 0) {
   // Details Modal actions row (Like & Collection)
   const filmId = getFilmId(film);
   const currentPosterKey = getPosterKey(filmId, startingPosterIndex);
-  const filmPrefix = filmId + ':';
   const isFav = state.favorites.has(currentPosterKey);
-  const isCol = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+  const isCol = afficheEnCollection(currentPosterKey);
   
   if (dom.modalLikeBtn) {
     dom.modalLikeBtn.classList.toggle('active-like', isFav);
@@ -4562,6 +4551,29 @@ function getFilmId(film) {
 function ancienIdsFilm(film) {
   return [film.titre, film.titre_en, film.titre_ja, film.titre_original].filter(Boolean)
     .map(x => `${x.toLowerCase().replace(/[^a-z0-9]/g,'_')}_${film.date_sortie||'?'}`);
+}
+
+// Une affiche (pas l'œuvre) est-elle dans au moins une collection ?
+function afficheEnCollection(posterKey) {
+  return state.collections.some(c => c.posterKeys && c.posterKeys.includes(posterKey));
+}
+
+// Cœur et signet d'une carte : l'état de l'affiche montrée sur la carte.
+function majBoutonsCarte(card) {
+  const key = card.dataset.posterKey;
+  if (!key) return;
+  const fav = state.favorites.has(key);
+  const col = afficheEnCollection(key);
+  const favBtn = card.querySelector('.card-fav-btn');
+  if (favBtn) {
+    favBtn.classList.toggle('active', fav);
+    favBtn.querySelector('svg')?.setAttribute('fill', fav ? 'currentColor' : 'none');
+  }
+  const colBtn = card.querySelector('.card-col-btn');
+  if (colBtn) {
+    colBtn.classList.toggle('active', col);
+    colBtn.querySelector('svg')?.setAttribute('fill', col ? 'currentColor' : 'none');
+  }
 }
 
 // Poster-level key: "filmId:posterIndex"

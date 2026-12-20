@@ -1441,8 +1441,7 @@ function togglePosterInCollection(posterKey, colId) {
   // Sync col button in modal if open
   if (state.modalFilm) {
     const filmId = getFilmId(state.modalFilm);
-    const filmPrefix = filmId + ':';
-    const isCol = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+    const isCol = afficheEnCollection(getPosterKey(filmId, state.modalPosterIndex));
     dom.modalColBtn.classList.toggle('active-col', isCol);
     dom.modalColBtn.querySelector('svg').setAttribute('fill', isCol ? 'currentColor' : 'none');
   }
@@ -1533,11 +1532,11 @@ function populateModal(film, startingPosterIndex = 0) {
         // Refresh like/col buttons for new poster
         const currentFilmId = getFilmId(film);
         const currentKey = getPosterKey(currentFilmId, i);
-        const filmPrefix = currentFilmId + ':';
+
         dom.modalLikeBtn.classList.toggle('active-like', state.favorites.has(currentKey));
         dom.modalLikeBtn.querySelector('svg').setAttribute('fill', state.favorites.has(currentKey) ? 'currentColor' : 'none');
         dom.modalLikeBtn.onclick = (e) => { e.preventDefault(); toggleFavorite(currentKey); };
-        const currentCol = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+        const currentCol = afficheEnCollection(currentKey);
         dom.modalColBtn.classList.toggle('active-col', currentCol);
         dom.modalColBtn.querySelector('svg').setAttribute('fill', currentCol ? 'currentColor' : 'none');
         dom.modalColBtn.onclick = (e) => { e.preventDefault(); openCollectionChooser(film, i); };
@@ -1559,9 +1558,9 @@ function populateModal(film, startingPosterIndex = 0) {
 
   const filmId = getFilmId(film);
   const currentPosterKey = getPosterKey(filmId, startingPosterIndex);
-  const filmPrefix = filmId + ':';
+
   const isFav = state.favorites.has(currentPosterKey);
-  const isCol = state.collections.some(c => c.posterKeys && c.posterKeys.some(k => k.startsWith(filmPrefix)));
+  const isCol = afficheEnCollection(currentPosterKey);
   
   dom.modalLikeBtn.classList.toggle('active-like', isFav);
   dom.modalLikeBtn.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
@@ -1858,6 +1857,11 @@ function ancienIdsFilm(film) {
 }
 
 // Poster-level key helpers
+// Une affiche (pas l'œuvre) est-elle dans au moins une collection ?
+function afficheEnCollection(posterKey) {
+  return state.collections.some(c => c.posterKeys && c.posterKeys.includes(posterKey));
+}
+
 function getPosterKey(filmId, posterIndex) {
   return `${filmId}:${posterIndex}`;
 }
