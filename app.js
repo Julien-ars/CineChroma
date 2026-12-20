@@ -4675,6 +4675,10 @@ function debounce(fn, ms) {
    EVENTS
 ============================================================ */
 function bindEvents() {
+  // La croix suit la frappe tout de suite ; seule la recherche attend la pause.
+  dom.searchInput.addEventListener('input', e => {
+    dom.searchClear.hidden = (e.target.value.trim().length === 0);
+  });
   dom.searchInput.addEventListener('input', debounce(e => {
     state.searchQuery = e.target.value.trim();
     dom.searchClear.hidden = (state.searchQuery.length === 0);

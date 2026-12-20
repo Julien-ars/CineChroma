@@ -216,7 +216,19 @@ body {
   color: var(--text-2); transition: var(--transition); flex-shrink: 0;
 }
 .search-action-btn:hover { background: var(--bg-elevated); color: var(--text-1); }
-.search-clear[hidden] { display: none !important; }
+.search-clear {
+  /* Apparition / disparition en douceur : le bouton garde sa place animée
+     (largeur, opacité, rotation) au lieu de surgir d'un coup. */
+  overflow: hidden;
+  transition: width .22s cubic-bezier(.2,.7,.2,1), opacity .18s ease,
+              transform .22s cubic-bezier(.2,.7,.2,1), background .15s ease, color .15s ease, visibility .22s;
+}
+.search-clear[hidden] {
+  display: flex !important;
+  width: 0; opacity: 0; transform: scale(.5) rotate(-90deg);
+  pointer-events: none; visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) { .search-clear { transition: none; } }
 
 /* Prominent Color Trigger Button (White Pill with Palette Wheel Icon & 'Couleur') */
 .color-trigger-btn-large {
