@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=3.13.0" />
   <!-- Three.js & OrbitControls for Chromatic Cloud -->
 </head>
 <body>
@@ -99,64 +99,56 @@
       </div>
     </div>
 
-    <!-- 2. Logged In State (Dashboard) -->
-    <div id="logged-in-container" class="logged-in-container" hidden>
-      <div class="profile-layout-grid">
-        
-        <!-- Sidebar (User Card) -->
-        <aside class="profile-sidebar-card">
-          <div class="profile-sidebar-header">
-            <div class="profile-avatar-wrapper">
-              <img id="profile-sidebar-avatar" src="" alt="Avatar" class="profile-sidebar-avatar" />
-              <button id="profile-edit-avatar-btn" class="profile-edit-avatar-btn" title="Modifier l'avatar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
-                  <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                </svg>
-              </button>
-            </div>
-            <h2 id="profile-display-username" class="profile-display-username">Username</h2>
-            <p id="profile-display-email" class="profile-display-email">email@example.com</p>
-            <div class="profile-sidebar-badge-row">
-              <span id="badge-fav-count" class="profile-stat-badge">0 favoris</span>
-              <span id="badge-col-count" class="profile-stat-badge">0 collections</span>
-            </div>
+    <!-- 2. Connecté : en-tête du profil, chiffres, palette, onglets -->
+    <div id="logged-in-container" class="logged-in-container pf" hidden>
+      <header class="pf-head">
+        <div class="pf-identity">
+          <button id="profile-edit-avatar-btn" class="pf-avatar" data-i18n-title="profile_btn_edit" title="Modifier mon profil">
+            <img id="profile-sidebar-avatar" src="" alt="" />
+          </button>
+          <div class="pf-names">
+            <h1 id="profile-display-name" class="pf-name"></h1>
+            <p class="pf-meta">
+              <span id="profile-display-username" class="pf-handle"></span>
+              <span class="pf-dot" aria-hidden="true">·</span>
+              <span id="info-val-joined"></span>
+            </p>
           </div>
-          <div class="profile-sidebar-info">
-            <div class="info-item">
-              <span class="info-label" data-i18n="profile_info_name">Nom complet :</span>
-              <span id="info-val-name" class="info-val">N/A</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label" data-i18n="profile_info_age">Âge :</span>
-              <span id="info-val-age" class="info-val">N/A</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label" data-i18n="profile_info_joined">Rejoint le :</span>
-              <span id="info-val-joined" class="info-val">N/A</span>
-            </div>
-          </div>
-          <div class="profile-sidebar-actions">
-            <button id="btn-edit-profile" class="btn-sidebar-edit" data-i18n="profile_btn_edit">Modifier mon profil</button>
-            <button id="btn-logout" class="btn-sidebar-logout">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
-              </svg>
-              <span data-i18n="logout">Se déconnecter</span>
-            </button>
-          </div>
-        </aside>
+        </div>
+        <div class="pf-actions">
+          <button id="btn-edit-profile" class="pf-btn" data-i18n="profile_settings">Paramètres du compte</button>
+          <button id="btn-logout" class="pf-btn pf-btn--ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            <span data-i18n="logout">Se déconnecter</span>
+          </button>
+        </div>
+      </header>
 
-        <!-- Main Workspace (Likes and Collections) -->
-        <section class="profile-main-content">
-          <!-- Navigation Tabs -->
-          <div class="profile-tabs-bar">
+      <dl class="pf-stats">
+        <div><dt data-i18n="profile_stat_favs">Favoris</dt><dd id="badge-fav-count">0</dd></div>
+        <div><dt data-i18n="profile_stat_cols">Collections</dt><dd id="badge-col-count">0</dd></div>
+        <div><dt data-i18n="profile_stat_sorted">Affiches classées</dt><dd id="stat-sorted-count">0</dd></div>
+      </dl>
+
+      <section id="pf-palette" class="pf-palette" hidden>
+        <div class="pf-palette-head">
+          <h2 data-i18n="profile_palette_title">La palette de vos favoris</h2>
+          <span id="pf-palette-hint" class="pf-palette-hint" data-i18n="profile_palette_hint">Survolez une couleur pour la chercher dans la galerie</span>
+        </div>
+        <div id="pf-palette-strip" class="pf-palette-strip"></div>
+      </section>
+
+      <section class="profile-main-content">
+          <nav class="profile-tabs-bar" aria-label="Sections du profil">
             <button id="tab-likes" class="profile-tab-btn active">
-              <span data-i18n="tab_likes">Mes Favoris</span>
+              <span data-i18n="profile_stat_favs">Favoris</span><span id="tab-likes-count" class="pf-tab-count"></span>
             </button>
             <button id="tab-collections" class="profile-tab-btn">
-              <span data-i18n="tab_collections">Mes Collections</span>
+              <span data-i18n="profile_stat_cols">Collections</span><span id="tab-cols-count" class="pf-tab-count"></span>
             </button>
-          </div>
+          </nav>
 
           <!-- Views Containers -->
           <div class="profile-tab-views-container">
@@ -165,7 +157,7 @@
             <div id="view-likes" class="profile-tab-content-view">
               <div id="likes-grid" class="profile-posters-masonry"></div>
               <div id="likes-empty" class="view-empty-state" hidden>
-                <div class="empty-icon">❤️</div>
+                <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 <h3 data-i18n="profile_empty_likes_title">Aucun favori pour le moment</h3>
                 <p data-i18n="profile_empty_likes_desc">Explorez le catalogue et ajoutez des affiches à vos favoris en cliquant sur l'icône de cœur.</p>
                 <a href="./index.html" class="btn-empty-action" data-i18n="profile_btn_explore_gallery">Explorer la galerie</a>
@@ -175,12 +167,12 @@
             <!-- B. Collections List -->
             <div id="view-collections" class="profile-tab-content-view" hidden>
               <div class="collections-action-row">
-                <h3 class="view-subtitle" data-i18n="profile_collections_subtitle">Mes sélections personnalisées</h3>
+                <h3 class="view-subtitle" data-i18n="profile_collections_subtitle">Vos collections</h3>
                 <button id="btn-create-collection" class="btn-create-collection" data-i18n="profile_btn_create_collection">+ Nouvelle collection</button>
               </div>
               <div id="collections-grid" class="profile-collections-cards-grid"></div>
               <div id="collections-empty" class="view-empty-state" hidden>
-                <div class="empty-icon">📁</div>
+                <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
                 <h3 data-i18n="profile_empty_cols_title">Aucune collection créée</h3>
                 <p data-i18n="profile_empty_cols_desc">Regroupez vos affiches préférées dans des collections thématiques personnalisées.</p>
                 <button class="btn-empty-action btn-trigger-create-collection" data-i18n="profile_btn_create_collection">+ Créer une collection</button>
@@ -220,7 +212,7 @@
               <div id="collection-posters-grid" class="profile-posters-masonry"></div>
               
               <div id="collection-posters-empty" class="view-empty-state" hidden>
-                <div class="empty-icon">🖼️</div>
+                <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
                 <h3 data-i18n="profile_empty_col_detail_title">Cette collection est vide</h3>
                 <p data-i18n="profile_empty_col_detail_desc">Naviguez sur la galerie principale et utilisez l'icône de marque-page d'une affiche pour l'ajouter à cette collection.</p>
                 <a href="./index.html" class="btn-empty-action" data-i18n="profile_btn_browse_posters">Parcourir les affiches</a>
@@ -228,8 +220,7 @@
             </div>
 
           </div>
-        </section>
-      </div>
+      </section>
     </div>
   </main>
 
@@ -455,14 +446,15 @@
       <button class="cosmos-modal-close" id="edit-profile-close" aria-label="Fermer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <h3 class="edit-profile-title">Modifier mon profil</h3>
+      <h3 class="edit-profile-title" data-i18n="profile_settings">Paramètres du compte</h3>
+      <h4 class="profile-security-title" data-i18n="profile_section_profile">Profil</h4>
       
       <!-- Avatar Selection Section -->
       <div class="avatar-select-section">
         <span class="avatar-select-label" data-i18n="auth_choose_avatar">Choisissez votre avatar</span>
         <div id="edit-profile-avatar-grid" class="avatar-presets-grid"></div>
         <div class="custom-avatar-url-group">
-          <label for="edit-profile-custom-avatar">Ou URL d'avatar personnalisée :</label>
+          <label for="edit-profile-custom-avatar" data-i18n="profile_avatar_url">Ou l'adresse d'une image :</label>
           <input type="url" id="edit-profile-custom-avatar" placeholder="https://example.com/avatar.jpg" class="form-input" />
         </div>
       </div>
@@ -490,10 +482,17 @@
 
       <!-- Sécurité : mot de passe et suppression du compte -->
       <form id="change-password-form" class="edit-profile-form profile-security">
-        <h4 class="profile-security-title" data-i18n="profile_security">Sécurité du compte</h4>
+        <h4 class="profile-security-title" data-i18n="profile_section_password">Mot de passe</h4>
         <div class="form-group">
           <label for="new-password" data-i18n="auth_new_password">Nouveau mot de passe</label>
           <input type="password" id="new-password" required minlength="8" autocomplete="new-password" class="form-input" />
+          <ul class="pw-rules pw-rules--compact" id="pw-rules-profile" aria-live="polite">
+            <li data-regle="longueur" data-i18n="pw_rule_longueur">8 caractères minimum</li>
+            <li data-regle="minuscule" data-i18n="pw_rule_minuscule">Une minuscule</li>
+            <li data-regle="majuscule" data-i18n="pw_rule_majuscule">Une majuscule</li>
+            <li data-regle="chiffre" data-i18n="pw_rule_chiffre">Un chiffre</li>
+            <li data-regle="symbole" data-i18n="pw_rule_symbole">Un symbole (! ? # @ …)</li>
+          </ul>
         </div>
         <div class="form-group">
           <label for="new-password2" data-i18n="auth_confirm_password">Confirmer le mot de passe</label>
@@ -501,8 +500,12 @@
         </div>
         <p id="change-password-error" class="auth-error" role="alert" hidden></p>
         <button type="submit" class="auth-submit-btn" data-i18n="auth_change_password_btn">Changer le mot de passe</button>
-        <button type="button" id="btn-delete-account" class="btn-delete-account" data-i18n="profile_delete_account">Supprimer mon compte</button>
       </form>
+      <div class="edit-profile-form profile-security profile-danger">
+        <h4 class="profile-security-title" data-i18n="profile_section_danger">Supprimer le compte</h4>
+        <p class="profile-danger-desc" data-i18n="profile_danger_desc">Efface définitivement votre compte, vos favoris et vos collections.</p>
+        <button type="button" id="btn-delete-account" class="btn-delete-account" data-i18n="profile_delete_account">Supprimer mon compte</button>
+      </div>
     </div>
   </div>
 
@@ -514,6 +517,31 @@
     </div>
   </div>
 
+  <!-- BIENVENUE : première visite après la création du compte -->
+  <div id="welcome" class="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-backdrop"></div>
+    <div class="welcome-card">
+      <div class="welcome-bands" aria-hidden="true">
+        <span style="--c:#E50914"></span><span style="--c:#FF9500"></span><span style="--c:#FFB800"></span>
+        <span style="--c:#10B981"></span><span style="--c:#00D2FF"></span><span style="--c:#8B5CF6"></span><span style="--c:#FF007A"></span>
+      </div>
+      <div class="welcome-body">
+        <p class="welcome-kicker" data-i18n="welcome_kicker">Compte activé</p>
+        <h2 id="welcome-title" class="welcome-title"></h2>
+        <p class="welcome-desc" data-i18n="welcome_desc">Votre espace est prêt : vos favoris et vos collections vous suivent désormais sur tous vos appareils.</p>
+        <ol class="welcome-steps">
+          <li><strong data-i18n="welcome_s1_t">Choisissez une couleur</strong><span data-i18n="welcome_s1_d">La galerie montre les affiches qui la portent.</span></li>
+          <li><strong data-i18n="welcome_s2_t">Gardez vos coups de cœur</strong><span data-i18n="welcome_s2_d">Le cœur range une affiche dans vos favoris.</span></li>
+          <li><strong data-i18n="welcome_s3_t">Classez-les</strong><span data-i18n="welcome_s3_d">Créez des collections à votre goût.</span></li>
+        </ol>
+        <div class="welcome-actions">
+          <a href="./index.html" id="welcome-explore" class="pf-btn pf-btn--primary" data-i18n="welcome_cta">Commencer à explorer</a>
+          <button type="button" id="welcome-close" class="pf-btn pf-btn--ghost" data-i18n="welcome_profile">Voir mon profil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
@@ -521,6 +549,6 @@
   <script src="./auth.js?v=1.0.0"></script>
   <script src="./pages.js?v=2.6"></script>
   <script src="./poster-guard.js?v=1.0.0"></script>
-  <script src="./profile.js?v=1.3.0"></script>
+  <script src="./profile.js?v=1.4.0"></script>
 </body>
 </html>

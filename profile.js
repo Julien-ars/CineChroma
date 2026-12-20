@@ -82,11 +82,12 @@ const dom = {
   // Sidebar info
   profileSidebarAvatar: $('#profile-sidebar-avatar'),
   profileDisplayUsername: $('#profile-display-username'),
-  profileDisplayEmail: $('#profile-display-email'),
+  profileDisplayName: $('#profile-display-name'),
   badgeFavCount: $('#badge-fav-count'),
   badgeColCount: $('#badge-col-count'),
-  infoValName: $('#info-val-name'),
-  infoValAge: $('#info-val-age'),
+  statSortedCount: $('#stat-sorted-count'),
+  tabLikesCount: $('#tab-likes-count'),
+  tabColsCount: $('#tab-cols-count'),
   infoValJoined: $('#info-val-joined'),
   
   // Actions
@@ -204,6 +205,7 @@ async function init() {
     showLogin();
     if (new URLSearchParams(location.search).get('oubli')) basculerOubli(true);
   }
+  if (state.user) afficherBienvenue(retour?.type === 'signup');
   if (retour?.type === 'signup') showToast(t('auth_email_confirmed'));
   else if (retour?.type === 'email_change') showToast(t('auth_email_changed'));
   else if (retour?.type === 'recovery') {
@@ -227,6 +229,10 @@ function bindCommonUI() {
     catch (err) { showToast(CCAuth.message(err)); }
   });
   $('#change-password-form').addEventListener('submit', handleChangePassword);
+  $('#new-password').addEventListener('input', e => {
+    const regles = CCAuth.reglesMotDePasse(e.target.value);
+    $$('#pw-rules-profile li').forEach(li => li.classList.toggle('ok', regles[li.dataset.regle]));
+  });
   $('#btn-delete-account').addEventListener('click', handleDeleteAccount);
   
   // Sidebar
@@ -394,46 +400,25 @@ function showDashboard() {
 // Sync Sidebar text and icons
 function syncSidebarInfo() {
   if (!state.user) return;
-  
-  dom.profileSidebarAvatar.src = state.user.avatar || PRESET_AVATARS[0];
-  dom.profileDisplayUsername.textContent = state.user.username;
-  dom.profileDisplayEmail.textContent = state.user.email;
-  
-  let favText = '';
-  if (state.lang === 'ja') {
-    favText = `${state.favorites.size} 件のお気に入り`;
-  } else if (state.lang === 'en') {
-    favText = `${state.favorites.size} favorite${state.favorites.size > 1 ? 's' : ''}`;
-  } else {
-    favText = `${state.favorites.size} favori${state.favorites.size > 1 ? 's' : ''}`;
-  }
-  dom.badgeFavCount.textContent = favText;
+  const u = state.user;
+  const loc = { fr: 'fr-FR', en: 'en-US', ja: 'ja-JP' }[state.lang] || 'fr-FR';
+  const nb = n => n.toLocaleString(loc);
 
-  let colText = '';
-  if (state.lang === 'ja') {
-    colText = `${state.collections.length} 個のコレクション`;
-  } else if (state.lang === 'en') {
-    colText = `${state.collections.length} collection${state.collections.length > 1 ? 's' : ''}`;
-  } else {
-    colText = `${state.collections.length} collection${state.collections.length > 1 ? 's' : ''}`;
-  }
-  dom.badgeColCount.textContent = colText;
-  
-  dom.infoValName.textContent = state.user.name || 'N/A';
-  
-  let ageText = 'N/A';
-  if (state.user.age) {
-    if (state.lang === 'ja') {
-      ageText = `${state.user.age} 歳`;
-    } else if (state.lang === 'en') {
-      ageText = `${state.user.age} years old`;
-    } else {
-      ageText = `${state.user.age} ans`;
-    }
-  }
-  dom.infoValAge.textContent = ageText;
-  
-  dom.infoValJoined.textContent = state.user.joinedDate || 'N/A';
+  dom.profileSidebarAvatar.src = u.avatar || PRESET_AVATARS[0];
+  dom.profileSidebarAvatar.alt = u.username;
+  dom.profileDisplayName.textContent = u.name || u.username;
+  dom.profileDisplayUsername.textContent = '@' + u.username;
+  dom.infoValJoined.textContent = u.joinedDate ? t('profile_member_since').replace('{date}', u.joinedDate) : '';
+
+  const nFav = state.favorites.size;
+  const nCol = state.collections.length;
+  const nClassees = new Set(state.collections.flatMap(c => c.posterKeys || [])).size;
+  dom.badgeFavCount.textContent = nb(nFav);
+  dom.badgeColCount.textContent = nb(nCol);
+  dom.statSortedCount.textContent = nb(nClassees);
+  dom.tabLikesCount.textContent = nFav ? nb(nFav) : '';
+  dom.tabColsCount.textContent = nCol ? nb(nCol) : '';
+  renderPalette();
   
   // Sync pages.js header triggers if present
   const headerAvatarImg = $('#header-avatar-img');
@@ -445,6 +430,83 @@ function syncSidebarInfo() {
   if (headerPlaceholder) {
     headerPlaceholder.style.display = 'none';
   }
+}
+
+// Palette des favoris : couleurs des affiches aimées, pondérées, rangées par teinte.
+// Un clic cherche la couleur dans la galerie (paramètre « colors » de index.html).
+function hexVersTsl(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  const d = max - min;
+  if (!d) return { h: 0, s: 0, l };
+  const s = d / (1 - Math.abs(2 * l - 1));
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: (h * 60 + 360) % 360, s, l };
+}
+
+function renderPalette() {
+  const section = $('#pf-palette'), bande = $('#pf-palette-strip');
+  if (!section || !bande) return;
+  const parFilm = new Map(state.allFilms.map(f => [getFilmId(f), f]));
+  const poids = new Map();
+  for (const key of state.favorites) {
+    const { filmId, posterIndex } = parsePosterKey(key);
+    const film = parFilm.get(filmId);
+    const affiches = film?.affiches || [];
+    const affiche = affiches[posterIndex] || affiches[0];
+    for (const c of affiche?.palette || []) {
+      if (!/^#[0-9a-f]{6}$/i.test(c.hex || '')) continue;
+      const hex = c.hex.toUpperCase();
+      poids.set(hex, (poids.get(hex) || 0) + (Number(c.weight) || 0));
+    }
+  }
+  if (!poids.size) { section.hidden = true; return; }
+  const neutre = c => c.s < 0.18 || c.l < 0.1 || c.l > 0.92;
+  const toutes = [...poids].map(([hex, w]) => ({ hex, w, ...hexVersTsl(hex) })).sort((a, b) => b.w - a.w);
+  // Couleurs franches rangées par teinte, puis au plus quatre neutres (moins larges), du clair au foncé :
+  // presque toutes les affiches ont du noir, il écraserait la bande.
+  const franches = toutes.filter(c => !neutre(c)).slice(0, 24).sort((a, b) => a.h - b.h);
+  const neutres = toutes.filter(neutre).slice(0, 4).map(c => ({ ...c, w: c.w * 0.5 })).sort((a, b) => b.l - a.l);
+  const couleurs = [...franches, ...neutres];
+  bande.innerHTML = couleurs.map(c =>
+    `<a class="pf-swatch" href="./index.html?colors=${c.hex.slice(1)}" style="flex-grow:${c.w.toFixed(2)};--c:${c.hex}" title="${c.hex}" aria-label="${c.hex}"></a>`
+  ).join('');
+  section.hidden = false;
+}
+
+// Écran de bienvenue : une seule fois par compte, juste après la création.
+function afficherBienvenue(force = false) {
+  const u = state.user;
+  const el = $('#welcome');
+  if (!u || !el) return;
+  const cle = `cinechroma_bienvenue_${u.id || u.username}`;
+  if (localStorage.getItem(cle)) return;
+  const recent = u.createdAt && Date.now() - new Date(u.createdAt).getTime() < 3 * 864e5;
+  if (!force && !recent) return;
+
+  const titre = $('#welcome-title');
+  titre.textContent = t('welcome_title').replace('{nom}', String(u.name || u.username).split(/\s+/)[0]);
+  titre.classList.add('title-letters');
+  window.initTitleLetters?.();
+  el.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-open')));
+  document.body.style.overflow = 'hidden';
+
+  const vu = () => localStorage.setItem(cle, '1');
+  const fermer = () => {
+    vu();
+    el.classList.remove('is-open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', echap);
+    setTimeout(() => { el.hidden = true; }, 300);
+  };
+  const echap = e => { if (e.key === 'Escape') fermer(); };
+  $('#welcome-close').onclick = fermer;
+  el.querySelector('.welcome-backdrop').onclick = fermer;
+  $('#welcome-explore').onclick = vu;
+  document.addEventListener('keydown', echap);
+  $('#welcome-explore').focus();
 }
 
 // Connexion (Supabase Auth, voir auth.js) : email ou pseudo + mot de passe
@@ -528,7 +590,7 @@ async function handleChangePassword(e) {
   const p1 = $('#new-password').value, p2 = $('#new-password2').value;
   erreur.hidden = true;
   const echec = texte => { erreur.textContent = texte; erreur.hidden = false; };
-  if (p1.length < 8) return echec(t('auth_password_short'));
+  if (!CCAuth.motDePasseValide(p1)) return echec(t('auth_password_short'));
   if (p1 !== p2) return echec(t('auth_password_mismatch'));
   const btn = e.target.querySelector('.auth-submit-btn');
   btn.disabled = true;
