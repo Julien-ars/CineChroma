@@ -36,6 +36,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - L'affiche montrée (`getMatchingPosterUrl`) est la meilleure du style préféré (sans texte) qui contient la couleur ; sinon la meilleure toutes catégories.
 - `applyFiltersAndRender` filtre les œuvres. Le filtre de style d'affiche ne joue que sur l'affiche affichée (`getMatchingPosterUrl`).
 - URL : `readURL` / `updateURL` (vers la ligne 4110). Paramètres `colors` (sans `#`), `tol`, `mode` (écrit seulement si `or`), `sort`. Défauts : ET, tolérance 30, tri par popularité ; tri par pertinence dès qu'une couleur est choisie (accueil, sélecteur, lien sans `sort`).
+- Tris : `popularity`, `relevance`, `rating`, `recent` (déjà sorties), `upcoming` (sorties futures, la plus proche d'abord). Filtre de date en double (SQL `recherche` et `filterFilms`). Anciens liens : `sort=date` → `recent`, `sort=title` → popularité.
 - Un lien avec recherche (`colors`, `q`, `genres`, `langs`) masque le hero d'accueil (`initLandingHero`).
 - Références (tolérance 30, base de 16 249 œuvres, règle des 10 %) : `#0F7C8C` + `#E07B1A` → 1 395 œuvres / 2 254 affiches ; `#E50914` → 3 923 / 8 436. Avant la règle des 10 % (base du 15/11, chiffres du PDF MVP) : 2 626 / 4 514 et 6 488 / 16 104.
 

@@ -109,7 +109,7 @@ create or replace function public.recherche(
   p_langues   text[]  default '{}',
   p_classiques boolean default false,
   p_styles    text[]  default '{textless}',  -- style d'affiche préféré
-  p_tri       text    default 'popularity',  -- popularity | relevance | rating | date | title
+  p_tri       text    default 'popularity',  -- popularity | relevance | rating | recent | upcoming (date, title : anciens liens)
   p_limite    int     default 60,
   p_decalage  int     default 0
 ) returns jsonb language plpgsql stable set search_path = '' as $$
@@ -170,7 +170,9 @@ begin
     -- cle_n / cle_t : clés de tri, transportées jusqu'au bout pour ne jamais rejointoyer les œuvres
     select o.id, o.type_media, o.score_pop,
       case $1 when 'rating' then o.note
-              when 'date' then extract(epoch from coalesce(o.date_sortie, date '1970-01-01'))::float8 end as cle_n,
+              when 'date' then extract(epoch from coalesce(o.date_sortie, date '1970-01-01'))::float8
+              when 'recent' then extract(epoch from o.date_sortie)::float8
+              when 'upcoming' then -extract(epoch from o.date_sortie)::float8 end as cle_n,   -- la plus proche d'abord
       case when $1 = 'title' then lower(o.titre) end as cle_t
     from public.oeuvres o
     where ($2 = 'all'
@@ -180,6 +182,9 @@ begin
       and (coalesce(cardinality($3), 0) = 0 or o.genres && $3)
       and (coalesce(cardinality($4), 0) = 0 or o.langue = any ($4))
       and (not $5 or o.est_classique)
+      -- « Récent » : déjà sorties (ou sans date) ; « À venir » : sorties futures (même règle dans app.js)
+      and ($1 <> 'recent' or o.date_sortie is null or o.date_sortie <= current_date)
+      and ($1 <> 'upcoming' or o.date_sortie > current_date)
       -- chaque mot cherché doit figurer dans un mot du titre, fautes de frappe comprises
       and ($6 = '{""}' or not exists (
         select 1 from unnest($6) q

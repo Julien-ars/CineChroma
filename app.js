@@ -128,8 +128,8 @@ const I18N = {
     sort_relevance:      'Pertinence colorimétrique',
     sort_popularity:     'Popularité',
     sort_rating:         'Note moyenne',
-    sort_date:           'Date de sortie',
-    sort_title:          'Ordre alphabétique',
+    sort_recent:         'Récent',
+    sort_upcoming:       'À venir',
     genres:              'Genres cinématographiques (multi-sélection)',
     reset_all:           'Tout réinitialiser',
     apply:               'Appliquer',
@@ -343,8 +343,8 @@ const I18N = {
     sort_relevance:      'Chromatic Relevance',
     sort_popularity:     'Popularity',
     sort_rating:         'Average Rating',
-    sort_date:           'Release Date',
-    sort_title:          'Alphabetical',
+    sort_recent:         'Recent',
+    sort_upcoming:       'Upcoming',
     genres:              'Movie Genres (multi-select)',
     reset_all:           'Reset All',
     apply:               'Apply',
@@ -558,8 +558,8 @@ const I18N = {
       sort_relevance:      '色の関連性',
       sort_popularity:     '人気度',
       sort_rating:         '平均評価',
-      sort_date:           '公開日',
-      sort_title:          'アルファベット順',
+      sort_recent:         '新着',
+      sort_upcoming:       '近日公開',
       genres:              '映画のジャンル (複数選択可)',
       reset_all:           'すべてリセット',
       apply:               '適用',
@@ -1718,11 +1718,7 @@ function syncUIFromState() {
   });
 
   // Sync sub-navbar labels and badges
-  let sortLabelKey = 'sort_popularity';
-  if (state.sort === 'relevance') sortLabelKey = 'sort_relevance';
-  else if (state.sort === 'rating') sortLabelKey = 'sort_rating';
-  else if (state.sort === 'date') sortLabelKey = 'sort_date';
-  else if (state.sort === 'title') sortLabelKey = 'sort_title';
+  const sortLabelKey = TRIS.includes(state.sort) ? `sort_${state.sort}` : 'sort_popularity';
   dom.activeSortLabel.textContent = t(sortLabelKey); // le « : » est ajouté en CSS (masqué sur mobile)
 
   // Show active genres & languages count badge on filters button
@@ -2536,12 +2532,29 @@ function filterFilms(films) {
     });
   }
 
+  // « Récent » : œuvres déjà sorties ; « À venir » : sorties futures (règle aussi dans supabase/schema.sql)
+  if (state.sort === 'recent' || state.sort === 'upcoming') {
+    const auj = aujourdhui();
+    films = films.filter(f => {
+      const d = f.date_sortie || '';
+      return state.sort === 'upcoming' ? d > auj : (!d || d <= auj);
+    });
+  }
+
   if (state.activeColors.length) {
     films = films.filter(f => filmMatchesColors(f, state.activeColors, state.filterMode, state.colorThreshold));
   }
 
   return films;
 }
+
+// Date du jour au format des données (AAAA-MM-JJ), heure locale
+function aujourdhui() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+const TRIS = ['popularity', 'relevance', 'rating', 'recent', 'upcoming'];
 
 function sortFilms(films, key) {
   if (key === 'relevance' && state.activeColors.length) {
@@ -2556,8 +2569,8 @@ function sortFilms(films, key) {
     switch(key) {
       case 'popularity': return getFilmPopularityScore(b) - getFilmPopularityScore(a);
       case 'rating':     return (b.note_moyenne||0) - (a.note_moyenne||0);
-      case 'date':       return new Date(b.date_sortie||0) - new Date(a.date_sortie||0);
-      case 'title':      return (a.titre||'').localeCompare(b.titre||'','fr');
+      case 'recent':     return (b.date_sortie||'').localeCompare(a.date_sortie||'');
+      case 'upcoming':   return (a.date_sortie||'').localeCompare(b.date_sortie||'');
       default:           return getFilmPopularityScore(b) - getFilmPopularityScore(a);
     }
   });
@@ -4607,7 +4620,8 @@ function readURL() {
       .map(c => c.startsWith('#') ? c : `#${c}`)
       .filter(h => /^#[0-9a-fA-F]{6}$/.test(h));
   }
-  if (p.has('sort'))   state.sort = p.get('sort');
+  if (p.has('sort'))   state.sort = p.get('sort') === 'date' ? 'recent' : p.get('sort');   // ancien lien « date »
+  if (!TRIS.includes(state.sort)) state.sort = CONFIG.DEFAULT_SORT;                          // ex. ancien « title »
   else if (state.activeColors.length) state.sort = 'relevance'; // lien de recherche couleur sans tri explicite
   if (p.has('tol'))    state.colorThreshold = parseInt(p.get('tol'),10) || CONFIG.DEFAULT_THRESHOLD;
   if (p.has('mode'))   state.filterMode = p.get('mode') === 'or' ? 'or' : 'and';
@@ -5674,7 +5688,7 @@ async function importTmdbMovie(tmdbId, basicInfo = {}) {
     state.activeColors = [];
     state.activeGenres.clear();
     state.activeLanguages.clear();
-    state.sort = 'date';
+    state.sort = (finalFilmObj.date_sortie || '') > aujourdhui() ? 'upcoming' : 'recent';
 
     closeAddMovieModal();
     applyFiltersAndRender();
