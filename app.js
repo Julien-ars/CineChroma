@@ -94,7 +94,7 @@ function translateGenre(g, lang) {
 ============================================================ */
 const I18N = {
   fr: {
-    search_placeholder:  'Essayez une couleur…',
+    search_placeholder:  'Titre, réalisateur, couleur…',
     search:              'Rechercher',
     validate:            'Valider',
     pick_color:          'Couleur',
@@ -307,7 +307,7 @@ const I18N = {
     profile_unknown_title: 'Titre inconnu',
   },
   en: {
-    search_placeholder:  'Try a color…',
+    search_placeholder:  'Title, director, colour…',
     search:              'Search',
     validate:            'Confirm',
     pick_color:          'Color',
