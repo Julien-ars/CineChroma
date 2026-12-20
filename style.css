@@ -12475,7 +12475,7 @@ body.page-exit {
   #film-modal .modal-title-block { order: 1; margin: 0 40px 6px 0; }
   #film-modal .modal-film-title { font-size: 2.6rem !important; line-height: 1.05 !important; }
   #film-modal .modal-film-subtitle { font-size: 1.05rem !important; margin-top: 6px; }
-  #film-modal .modal-meta-top { order: 2; margin: 8px 0 28px; }
+  #film-modal .modal-meta-top { order: 2; margin: 8px 0 18px; }
   #film-modal .modal-genres .genre-tag { font-size: 0.82rem !important; }
   #film-modal .modal-palette-section { order: 3 !important; margin: 0 0 28px; gap: 10px !important; }
   #film-modal .modal-palette-header-row { align-items: baseline !important; gap: 10px !important; }
@@ -12492,11 +12492,13 @@ body.page-exit {
   }
   #film-modal .modal-meta-grid dd { font-size: 0.92rem !important; color: var(--text-1) !important; margin: 0; }
 
-  /* Pied : note, actions */
+  /* Note + actions, en tête de fiche (après titre et genres) */
   #film-modal .modal-rating-row {
-    order: 6; flex-direction: row !important; align-items: center !important; justify-content: space-between !important;
-    padding: 0 !important; margin: 0 0 14px !important; background: none !important; border: none !important; gap: 12px !important;
+    order: 2; flex-direction: row !important; align-items: center !important; justify-content: space-between !important;
+    padding: 0 0 18px !important; margin: 0 0 26px !important; background: none !important; border: none !important; gap: 12px !important;
+    border-bottom: 1px solid var(--border) !important;
   }
+  #film-modal .modal-right-actions { gap: 2px !important; }
   #film-modal .modal-rating-val { font-size: 1rem !important; }
   #film-modal .modal-action-btn-circle { border: none !important; width: 36px !important; height: 36px !important; color: var(--text-2) !important; }
   #film-modal .modal-action-btn-circle:hover { color: var(--text-1) !important; }
