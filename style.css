@@ -13028,3 +13028,70 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .classer-carte.sort-in-next, .classer-carte.sort-in-prev, .classer-carte.sort-out, .classer-col.is-flash { animation: none; }
 }
+
+
+/* ============================================================
+   « AJOUTER UNE ŒUVRE » — aux couleurs du site (déc. 2026)
+   Remplace l'ancien habillage violet : noir et blanc, titre en
+   romain comme les fiches, bouton plein comme « Couleur ».
+============================================================ */
+.add-movie-card {
+  background: var(--bg-surface) !important; border: 1px solid var(--border-mid) !important;
+  border-radius: 14px !important; box-shadow: var(--shadow-lg) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  padding: 30px 28px 22px !important;
+}
+.add-movie-header { align-items: flex-start !important; text-align: left !important; gap: 6px !important; margin-bottom: 18px !important; }
+.add-movie-title, [data-theme="light"] .add-movie-title {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif !important;
+  font-weight: 500 !important; font-size: 1.7rem !important; letter-spacing: -0.01em !important;
+  color: var(--text-1) !important; background: none !important; -webkit-text-fill-color: currentColor !important;
+}
+.add-movie-subtitle, [data-theme="light"] .add-movie-subtitle { color: var(--text-2) !important; font-size: .86rem !important; max-width: 46ch; }
+.add-movie-search-wrap, [data-theme="light"] .add-movie-search-wrap {
+  background: var(--bg) !important; border: 1px solid var(--border-mid) !important;
+  border-radius: var(--radius-pill) !important; box-shadow: none !important;
+}
+.add-movie-search-wrap:focus-within { border-color: var(--border-strong) !important; box-shadow: none !important; }
+.add-movie-input, [data-theme="light"] .add-movie-input { color: var(--text-1) !important; }
+.add-movie-input::placeholder, [data-theme="light"] .add-movie-input::placeholder { color: var(--text-3) !important; }
+.add-movie-search-btn {
+  background: var(--accent) !important; color: var(--accent-inverse) !important;
+  border: none !important; box-shadow: none !important; border-radius: var(--radius-pill) !important; font-weight: 600 !important;
+}
+.add-movie-search-btn:hover { opacity: .85; transform: none !important; }
+.add-movie-result-item, [data-theme="light"] .add-movie-result-item {
+  background: none !important; border: none !important; border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+.add-movie-result-item:hover, [data-theme="light"] .add-movie-result-item:hover { background: var(--bg-elevated) !important; transform: none !important; }
+.add-movie-result-title, [data-theme="light"] .add-movie-result-title { color: var(--text-1) !important; }
+.add-movie-result-meta, [data-theme="light"] .add-movie-result-meta { color: var(--text-3) !important; }
+.add-movie-result-type-tag, [data-theme="light"] .add-movie-result-type-tag {
+  background: none !important; border: 1px solid var(--border-mid) !important; color: var(--text-2) !important;
+}
+.add-movie-result-action, [data-theme="light"] .add-movie-result-action {
+  background: none !important; border: 1px solid var(--border-mid) !important; color: var(--text-1) !important;
+  box-shadow: none !important; border-radius: var(--radius-pill) !important;
+}
+.add-movie-result-item:hover .add-movie-result-action { background: var(--accent) !important; color: var(--accent-inverse) !important; border-color: var(--accent) !important; }
+.add-movie-result-item.is-present { cursor: default; }
+.add-movie-result-item.is-present:hover { background: none !important; }
+.add-movie-result-item.is-present .add-movie-poster-thumb { opacity: .45; }
+.add-movie-result-present { flex-shrink: 0; font-size: .74rem; color: var(--text-3); white-space: nowrap; }
+.add-movie-spinner { border-color: var(--border-mid) !important; border-top-color: var(--text-1) !important; }
+
+/* Bouton de l'état vide + « Réessayer » : plein, sobre */
+.btn-primary-pill, #empty-add-movie-btn,
+[data-theme="light"] .btn-primary-pill, [data-theme="light"] #empty-add-movie-btn {
+  background: var(--accent) !important; color: var(--accent-inverse) !important;
+  border: none !important; box-shadow: none !important; padding: 10px 22px !important;
+}
+.btn-primary-pill svg, #empty-add-movie-btn svg { stroke: currentColor !important; }
+.btn-primary-pill:hover, #empty-add-movie-btn:hover,
+[data-theme="light"] .btn-primary-pill:hover, [data-theme="light"] #empty-add-movie-btn:hover { transform: none !important; box-shadow: none !important; opacity: .85; }
+
+/* Lien du menu : comme les autres entrées */
+#nav-link-add-movie, #nav-link-add-movie svg,
+[data-theme="light"] #nav-link-add-movie, [data-theme="light"] #nav-link-add-movie svg { color: inherit !important; stroke: currentColor !important; }
+#nav-link-add-movie:hover, [data-theme="light"] #nav-link-add-movie:hover { background: var(--bg-surface) !important; color: var(--text-1) !important; }

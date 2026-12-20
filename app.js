@@ -270,6 +270,8 @@ const I18N = {
     extracting_colors:   'Extraction des couleurs',
     add_movie_extracting:'Téléchargement des affiches et extraction des palettes...',
     add_btn_text:        'Ajouter',
+    add_already_present: 'Déjà sur CineChroma',
+    add_already_toast:   'Cette œuvre est déjà sur CineChroma.',
     tmdb_search_searching:'Recherche sur TMDb...',
     tmdb_search_no_results:'Aucun film trouvé sur TMDb pour cette recherche.',
     classics_filter:     'Grands Classiques',
@@ -484,6 +486,8 @@ const I18N = {
     extracting_colors:   'Extracting colors',
     add_movie_extracting:'Downloading posters and extracting palettes...',
     add_btn_text:        'Add',
+    add_already_present: 'Already on CineChroma',
+    add_already_toast:   'This title is already on CineChroma.',
     tmdb_search_searching:'Searching TMDb...',
     tmdb_search_no_results:'No movies found on TMDb for this search.',
     classics_filter:     'Timeless Classics',
@@ -699,6 +703,8 @@ const I18N = {
       extracting_colors:   '色を抽出中',
       add_movie_extracting:'ポスターをダウンロードしてパレットを抽出中...',
       add_btn_text:        '追加',
+      add_already_present: 'CineChroma に登録済み',
+      add_already_toast:   'この作品はすでに CineChroma にあります。',
       tmdb_search_searching:'TMDbを検索中...',
       tmdb_search_no_results:'この検索でTMDbに映画が見つかりませんでした。',
       classics_filter:     '名作クラシック',
@@ -5420,7 +5426,7 @@ async function searchTmdbMoviesToAdd() {
       }
     }
 
-    renderAddMovieResults(results);
+    renderAddMovieResults(results, await oeuvresDejaPresentes(results));
   } catch (err) {
     console.error('Erreur recherche TMDb :', err);
     dom.addMovieResults.innerHTML = `
@@ -5431,7 +5437,24 @@ async function searchTmdbMoviesToAdd() {
   }
 }
 
-function renderAddMovieResults(results) {
+// Œuvres de la liste TMDb déjà dans la base (clé « movie:123 ») : base en ligne
+// + œuvres chargées dans la page (mode fichiers, ajouts locaux).
+async function oeuvresDejaPresentes(results) {
+  const cle = r => `${r.media_type === 'tv' ? 'tv' : 'movie'}:${r.id}`;
+  const presentes = new Set();
+  const local = new Set((state.allFilms || []).map(filmKey));
+  for (const r of results || []) if (local.has(cle(r))) presentes.add(cle(r));
+  const ids = [...new Set((results || []).map(r => Number(r.id)).filter(Number.isFinite))];
+  if (!ids.length) return presentes;
+  try {
+    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/oeuvres?select=id,type_media&id=in.(${ids.join(',')})`,
+      { headers: { apikey: CONFIG.SUPABASE_KEY } });
+    if (res.ok) for (const f of await res.json()) presentes.add(filmKey(f));
+  } catch (_) { /* hors ligne : on garde la vérification locale */ }
+  return presentes;
+}
+
+function renderAddMovieResults(results, presentes = new Set()) {
   if (!dom.addMovieResults) return;
   dom.addMovieResults.innerHTML = '';
 
@@ -5457,6 +5480,8 @@ function renderAddMovieResults(results) {
       : null;
     const voteAvg = itemData.vote_average || itemData.note_moyenne;
     const formatLabel = itemData.format === 'anime' ? 'Animé' : (itemData.media_type === 'tv' ? 'Série' : 'Film');
+    const dejaLa = presentes.has(`${itemData.media_type === 'tv' ? 'tv' : 'movie'}:${itemData.id}`);
+    if (dejaLa) item.classList.add('is-present');
 
     item.innerHTML = `
       ${posterUrl
@@ -5468,19 +5493,22 @@ function renderAddMovieResults(results) {
         <div class="add-movie-result-meta">
           <span class="add-movie-result-type-tag">${formatLabel}</span>
           <span>${year}</span>
-          ${origTitle && origTitle !== displayTitle ? `<span>• ${origTitle}</span>` : ''}
-          ${voteAvg ? `<span>• ⭐ ${Number(voteAvg).toFixed(1)}</span>` : ''}
+          ${origTitle && origTitle !== displayTitle ? `<span>· ${origTitle}</span>` : ''}
+          ${voteAvg ? `<span>· ${Number(voteAvg).toFixed(1)}/10</span>` : ''}
         </div>
       </div>
-      <button class="add-movie-result-action" title="${t('tmdb_search_action_title')}">
+      ${dejaLa
+        ? `<span class="add-movie-result-present">${t('add_already_present')}</span>`
+        : `<button class="add-movie-result-action" title="${t('tmdb_search_action_title')}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
           <path d="M12 5v14M5 12h14"/>
         </svg>
         <span>${t('add_btn_text')}</span>
-      </button>
+      </button>`}
     `;
 
     item.addEventListener('click', () => {
+      if (dejaLa) { showToast(t('add_already_toast')); return; }
       importTmdbMovie(itemData.id, {
         media_type: itemData.media_type || (itemData.format === 'serie' || itemData.format === 'anime' ? 'tv' : 'movie'),
         format: itemData.format,
@@ -5495,6 +5523,12 @@ function renderAddMovieResults(results) {
 
 async function importTmdbMovie(tmdbId, basicInfo = {}) {
   if (!dom.addMovieLoading) return;
+  // Garde-fou : jamais deux fois la même œuvre (même id TMDb, même type)
+  const typeVise = basicInfo.media_type || (basicInfo.format === 'serie' || basicInfo.format === 'anime' ? 'tv' : 'movie');
+  if ((await oeuvresDejaPresentes([{ id: tmdbId, media_type: typeVise }])).size) {
+    showToast(t('add_already_toast'));
+    return;
+  }
   dom.addMovieLoading.hidden = false;
   if (dom.addMovieResults) dom.addMovieResults.innerHTML = '';
   if (dom.addMovieLoadingMsg) {
@@ -5759,6 +5793,16 @@ async function importTmdbMovie(tmdbId, basicInfo = {}) {
     }
     showToast(`Erreur : ${err.message}`);
   }
+}
+
+// Palette d'une affiche de saison (absente des JSON), calculée une fois puis gardée.
+const _palettesSaisons = new Map();
+function paletteSaison(url) {
+  if (!_palettesSaisons.has(url)) {
+    const petite = url.replace('/t/p/original/', '/t/p/w342/').replace('/t/p/w500/', '/t/p/w342/');
+    _palettesSaisons.set(url, extractPaletteFromPosterUrl(petite).catch(() => null));
+  }
+  return _palettesSaisons.get(url);
 }
 
 async function extractPaletteFromPosterUrl(imgUrl) {
