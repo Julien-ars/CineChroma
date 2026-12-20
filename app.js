@@ -2695,6 +2695,17 @@ function buildCard(film, ratioClass) {
       </div>
   `;
 
+  // En attendant l'image : la couleur dominante de l'affiche, puis un fondu
+  const img = card.querySelector('.card-poster');
+  if (img && !img.complete) {
+    const dominant = (film._poster || affiches[clickedPosterIndex])?.palette?.[0]?.hex;
+    if (dominant) card.style.backgroundColor = dominant;
+    card.classList.add('is-loading');
+    const done = () => card.classList.remove('is-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  }
+
   const affiches2 = film.affiches || [];
   const clickedPosterIndex2 = Math.max(0, affiches2.findIndex(a => (a.affiche_w500 || a.affiche_original) === src));
   card.addEventListener('click', () => openModal(film, clickedPosterIndex2));

@@ -12627,3 +12627,21 @@ body.page-exit {
   #film-modal .modal-similar-grid::-webkit-scrollbar { display: none; }
   #film-modal .modal-similar-item { flex: 0 0 31%; }
 }
+
+
+/* ============================================================
+   ATTENTE DES AFFICHES (déc. 2026)
+   La case prend la couleur dominante de l'affiche (posée en JS) et
+   respire légèrement ; l'image apparaît ensuite en fondu.
+============================================================ */
+.film-card .card-poster { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease; }
+.film-card.is-loading .card-poster { opacity: 0; }
+.film-card.is-loading::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: #808080; opacity: 0; animation: cc-poster-wait 1.8s ease-in-out infinite;
+}
+@keyframes cc-poster-wait { 50% { opacity: 0.16; } }
+@media (prefers-reduced-motion: reduce) {
+  .film-card .card-poster { transition: none; }
+  .film-card.is-loading::before { animation: none; }
+}
