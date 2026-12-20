@@ -1664,7 +1664,9 @@ async function initApp() {
 
 function syncUIFromState() {
   renderHeaderUserAvatar();
-  dom.searchInput.value = state.searchQuery;
+  // Ne réécrire le champ que si le texte a vraiment changé : sinon l'espace tapé
+  // à la fin disparaît et le curseur recule d'une lettre
+  if (dom.searchInput.value.trim() !== state.searchQuery) dom.searchInput.value = state.searchQuery;
   
   // Point 3: Strictly hide search clear button when empty
   dom.searchClear.hidden = (state.searchQuery.trim().length === 0);
