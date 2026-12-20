@@ -243,6 +243,8 @@ const I18N = {
     auth_username_email: 'Email ou Pseudo',
     auth_password:       'Mot de passe',
     register_btn:        'Créer mon compte',
+    register:            'Créer un compte',
+    login:               'Se connecter',
     new_collection:      'Nouvelle Collection',
     copied_hex:          'Code copié dans le presse-papier !',
     register_hero_desc:  'Rejoignez la communauté CineChroma et organisez vos collections d\'affiches.',
@@ -251,8 +253,8 @@ const I18N = {
     register_step1_placeholder: 'alexandre@exemple.com',
     register_step1_error: 'Veuillez entrer une adresse e-mail valide.',
     register_step2_title: 'Choisissez un mot de passe',
-    register_step2_desc: 'Créez un mot de passe sécurisé comportant au moins 6 caractères.',
-    register_step2_error: 'Le mot de passe doit contenir au moins 6 caractères.',
+    register_step2_desc: 'Créez un mot de passe sécurisé comportant au moins 8 caractères.',
+    register_step2_error: 'Le mot de passe doit contenir au moins 8 caractères, saisis deux fois à l\u2019identique.',
     register_step3_title: 'Quel est votre nom ?',
     register_step3_desc: 'Comment devrions-nous vous appeler ? Entrez votre nom complet.',
     register_step3_placeholder: 'Alexandre Dupont',
@@ -270,6 +272,34 @@ const I18N = {
     next:                'Suivant',
     back:                'Retour',
     register_toast_success: 'Compte créé avec succès !',
+    auth_forgot: 'Mot de passe oublié ?',
+    auth_forgot_title: 'Réinitialiser le mot de passe',
+    auth_forgot_desc: 'Entrez l\u2019adresse de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.',
+    auth_forgot_btn: 'Envoyer le lien',
+    auth_forgot_sent: 'Si un compte existe avec cette adresse, un email vient de partir.',
+    auth_back_login: 'Retour à la connexion',
+    auth_resend: 'Renvoyer l\u2019email de confirmation',
+    auth_resent: 'Email de confirmation renvoyé.',
+    auth_email_confirmed: 'Adresse confirmée : bienvenue sur CineChroma !',
+    auth_email_changed: 'Nouvelle adresse email confirmée.',
+    auth_recovery_prompt: 'Choisissez votre nouveau mot de passe ci-dessous.',
+    auth_email_change_sent: 'Un lien de confirmation a été envoyé : l\u2019adresse changera une fois le lien ouvert.',
+    auth_new_password: 'Nouveau mot de passe',
+    auth_confirm_password: 'Confirmer le mot de passe',
+    auth_change_password_btn: 'Changer le mot de passe',
+    auth_password_changed: 'Mot de passe modifié.',
+    auth_password_short: 'Le mot de passe doit contenir au moins 8 caractères.',
+    auth_password_mismatch: 'Les deux mots de passe ne correspondent pas.',
+    profile_security: 'Sécurité du compte',
+    profile_delete_account: 'Supprimer mon compte',
+    profile_delete_confirm: 'Supprimer définitivement votre compte, vos favoris et vos collections ? C\u2019est irréversible.',
+    profile_account_deleted: 'Compte supprimé.',
+    register_pw_confirm_placeholder: 'Confirmez le mot de passe',
+    register_username_invalid: '3 à 20 caractères : lettres, chiffres, « _ », « . » ou « - ».',
+    register_username_taken: 'Ce pseudo est déjà pris.',
+    register_check_title: 'Vérifiez votre boîte mail',
+    register_check_desc: 'Un lien de confirmation vient d\u2019être envoyé à {email}. Ouvrez-le pour activer votre compte (pensez aux indésirables).',
+    register_creating: 'Création…',
     search_by_image:     'Rechercher par image',
     pick_color_btn_title: 'Choisir une couleur',
     change_language:     'Changer la langue',
@@ -570,6 +600,8 @@ const I18N = {
     auth_username_email: 'Email or Username',
     auth_password:       'Password',
     register_btn:        'Create my account',
+    register:            'Create an account',
+    login:               'Log in',
     new_collection:      'New Collection',
     copied_hex:          'Hex code copied to clipboard!',
     register_hero_desc:  'Join the CineChroma community and organize your poster collections.',
@@ -578,8 +610,8 @@ const I18N = {
     register_step1_placeholder: 'alex@example.com',
     register_step1_error: 'Please enter a valid email address.',
     register_step2_title: 'Choose a password',
-    register_step2_desc: 'Create a secure password with at least 6 characters.',
-    register_step2_error: 'The password must contain at least 6 characters.',
+    register_step2_desc: 'Create a secure password with at least 8 characters.',
+    register_step2_error: 'The password must contain at least 8 characters, typed twice the same way.',
     register_step3_title: 'What is your name?',
     register_step3_desc: 'How should we call you? Enter your full name.',
     register_step3_placeholder: 'Alex Smith',
@@ -597,6 +629,34 @@ const I18N = {
     next:                'Next',
     back:                'Back',
     register_toast_success: 'Account successfully created!',
+    auth_forgot: 'Forgot your password?',
+    auth_forgot_title: 'Reset your password',
+    auth_forgot_desc: 'Enter your account email: you will receive a link to choose a new password.',
+    auth_forgot_btn: 'Send the link',
+    auth_forgot_sent: 'If an account exists with this address, an email is on its way.',
+    auth_back_login: 'Back to log in',
+    auth_resend: 'Resend the confirmation email',
+    auth_resent: 'Confirmation email sent again.',
+    auth_email_confirmed: 'Email confirmed: welcome to CineChroma!',
+    auth_email_changed: 'New email address confirmed.',
+    auth_recovery_prompt: 'Choose your new password below.',
+    auth_email_change_sent: 'A confirmation link was sent: your address will change once you open it.',
+    auth_new_password: 'New password',
+    auth_confirm_password: 'Confirm password',
+    auth_change_password_btn: 'Change password',
+    auth_password_changed: 'Password changed.',
+    auth_password_short: 'The password must contain at least 8 characters.',
+    auth_password_mismatch: 'The two passwords do not match.',
+    profile_security: 'Account security',
+    profile_delete_account: 'Delete my account',
+    profile_delete_confirm: 'Permanently delete your account, favorites and collections? This cannot be undone.',
+    profile_account_deleted: 'Account deleted.',
+    register_pw_confirm_placeholder: 'Confirm the password',
+    register_username_invalid: '3 to 20 characters: letters, digits, "_", "." or "-".',
+    register_username_taken: 'This username is already taken.',
+    register_check_title: 'Check your inbox',
+    register_check_desc: 'A confirmation link was sent to {email}. Open it to activate your account (check your spam folder).',
+    register_creating: 'Creating…',
     search_by_image:     'Search by image',
     pick_color_btn_title: 'Choose a color',
     change_language:     'Change language',
@@ -907,8 +967,8 @@ const I18N = {
       register_step1_placeholder: 'name@example.com',
       register_step1_error: '有効なメールアドレスを入力してください。',
       register_step2_title: 'パスワードを設定してください。',
-      register_step2_desc: '6文字以上の安全なパスワードを作成してください。',
-      register_step2_error: 'パスワードは6文字以上にする必要があります。',
+      register_step2_desc: '8文字以上の安全なパスワードを作成してください。',
+      register_step2_error: 'パスワードは8文字以上で、2回同じように入力してください。',
       register_step3_title: 'お名前を教えてください。',
       register_step3_desc: 'どのようにお呼びすればよろしいですか？フルネームを入力してください。',
       register_step3_placeholder: '田中 太郎',
@@ -926,6 +986,34 @@ const I18N = {
       next:                '次へ',
       back:                '戻る',
       register_toast_success: 'アカウントが正常に作成されました！',
+      auth_forgot: 'パスワードをお忘れですか？',
+      auth_forgot_title: 'パスワードの再設定',
+      auth_forgot_desc: 'アカウントのメールアドレスを入力してください。新しいパスワードを設定するリンクをお送りします。',
+      auth_forgot_btn: 'リンクを送信',
+      auth_forgot_sent: 'このアドレスのアカウントがあれば、メールを送信しました。',
+      auth_back_login: 'ログインに戻る',
+      auth_resend: '確認メールを再送信',
+      auth_resent: '確認メールを再送信しました。',
+      auth_email_confirmed: 'メールアドレスを確認しました。CineChromaへようこそ！',
+      auth_email_changed: '新しいメールアドレスを確認しました。',
+      auth_recovery_prompt: '下で新しいパスワードを設定してください。',
+      auth_email_change_sent: '確認リンクを送信しました。リンクを開くとアドレスが変更されます。',
+      auth_new_password: '新しいパスワード',
+      auth_confirm_password: 'パスワードの確認',
+      auth_change_password_btn: 'パスワードを変更',
+      auth_password_changed: 'パスワードを変更しました。',
+      auth_password_short: 'パスワードは8文字以上にしてください。',
+      auth_password_mismatch: 'パスワードが一致しません。',
+      profile_security: 'アカウントのセキュリティ',
+      profile_delete_account: 'アカウントを削除',
+      profile_delete_confirm: 'アカウント、お気に入り、コレクションを完全に削除しますか？元に戻せません。',
+      profile_account_deleted: 'アカウントを削除しました。',
+      register_pw_confirm_placeholder: 'パスワードを再入力',
+      register_username_invalid: '3〜20文字：英数字、「_」「.」「-」。',
+      register_username_taken: 'このユーザー名は使用されています。',
+      register_check_title: 'メールを確認してください',
+      register_check_desc: '{email} に確認リンクを送信しました。リンクを開いてアカウントを有効にしてください（迷惑メールもご確認ください）。',
+      register_creating: '作成中…',
       search_by_image:     '画像で検索',
       pick_color_btn_title: '色を選択',
       change_language:     '言語を変更',
@@ -1113,40 +1201,27 @@ function initUserSession() {
   
   if (!userTrigger) return;
 
-  const rawUser = localStorage.getItem('cinechroma_user');
-  if (rawUser) {
-    try {
-      const userObj = JSON.parse(rawUser);
-      if (userObj && userObj.avatar) {
-        if (avatarImg) {
-          avatarImg.src = userObj.avatar;
-          avatarImg.removeAttribute('hidden');
-        }
-        if (placeholder) {
-          placeholder.style.display = 'none';
-        }
-      }
-      // Update drawer menu profile label and logout link
-      if (profileLink) {
-        const span = profileLink.querySelector('span');
-        if (span) span.textContent = state.lang === 'en' ? 'My Profile' : 'Mon Profil';
-      }
-      if (logoutLink) {
-        logoutLink.removeAttribute('hidden');
-      }
-    } catch (e) {
-      console.error('Failed to parse user session in pages.js:', e);
+  // L'utilisateur vient de la copie locale tenue par auth.js (session Supabase vérifiée).
+  const afficher = () => {
+    let userObj = null;
+    try { userObj = JSON.parse(localStorage.getItem('cinechroma_user')); } catch (_) {}
+    const enLigne = !!userObj;
+    if (avatarImg) {
+      if (enLigne && userObj.avatar) { avatarImg.src = userObj.avatar; avatarImg.removeAttribute('hidden'); }
+      else avatarImg.setAttribute('hidden', '');
     }
-  } else {
-    // Update drawer menu profile label to Log in and hide logout link
+    if (placeholder) placeholder.style.display = enLigne && userObj.avatar ? 'none' : '';
     if (profileLink) {
       const span = profileLink.querySelector('span');
-      if (span) span.textContent = state.lang === 'en' ? 'Log in' : 'Se connecter';
+      if (span) span.textContent = enLigne
+        ? (state.lang === 'en' ? 'My Profile' : state.lang === 'ja' ? 'マイプロフィール' : 'Mon Profil')
+        : (state.lang === 'en' ? 'Log in' : state.lang === 'ja' ? 'ログイン' : 'Se connecter');
     }
-    if (logoutLink) {
-      logoutLink.setAttribute('hidden', '');
-    }
-  }
+    if (logoutLink) logoutLink.toggleAttribute('hidden', !enLigne);
+  };
+  afficher();
+  window.CCAuth?.pret.then(afficher);
+  window.rafraichirEnTete = afficher;
 
   // Redirect click to standalone profile page
   userTrigger.addEventListener('click', () => {
@@ -1156,8 +1231,8 @@ function initUserSession() {
   if (logoutLink) {
     logoutLink.addEventListener('click', (e) => {
       e.preventDefault();
-      localStorage.removeItem('cinechroma_user');
-      window.location.href = './index.html';
+      const fin = () => { window.location.href = './index.html'; };
+      if (window.CCAuth) CCAuth.deconnecter().finally(fin); else fin();
     });
   }
 }

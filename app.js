@@ -195,6 +195,7 @@ const I18N = {
     auth_email:          'Adresse Email',
     auth_username_email: 'Email ou Pseudo',
     auth_password:       'Mot de passe',
+    auth_forgot:         'Mot de passe oublié ?',
     auth_choose_avatar:  'Choisissez votre avatar',
     register_btn:        'Créer mon compte',
     login_success:       'Connexion réussie ! Bienvenue',
@@ -408,6 +409,7 @@ const I18N = {
     auth_email:          'Email address',
     auth_username_email: 'Email or Username',
     auth_password:       'Password',
+    auth_forgot:         'Forgot your password?',
     auth_choose_avatar:  'Choose your avatar',
     register_btn:        'Create my account',
     login_success:       'Log in successful! Welcome',
@@ -620,6 +622,7 @@ const I18N = {
       auth_email:          'メールアドレス',
       auth_username_email: 'メールまたはユーザー名',
       auth_password:       'パスワード',
+      auth_forgot:         'パスワードをお忘れですか？',
       auth_choose_avatar:  'アバターを選択',
       register_btn:        'アカウントを作成',
       login_success:       'ログイン成功！ようこそ',
@@ -1680,6 +1683,7 @@ async function initApp() {
   setupCosmosColorPicker();
   setupImageSearchDragAndDrop();
   renderHeaderUserAvatar();
+  if (!state.remote && CCAuth.migrerCles(state.allFilms, ancienIdsFilm)) rechargerDonneesCompte();
   initLandingHero();
   chargerCompteurs();   // nombres d'œuvres et d'affiches à jour (compteurs.json)
   syncUIFromState();
@@ -2880,8 +2884,42 @@ function toggleFavorite(posterKey, btnEl) {
   }
 
   localStorage.setItem('cinechroma_favorites', JSON.stringify([...state.favorites]));
+  if (state.user && CCAuth.CLE_AFFICHE.test(posterKey)) {
+    (isRemoving ? CCAuth.retirerFavori(posterKey) : CCAuth.ajouterFavori(posterKey)).catch(erreurSynchro);
+  }
   buildDrawerGenreChips();
   if (state.activeGenres.has('__favorites__')) applyFiltersAndRender();
+}
+
+/* ============================================================
+   COMPTE EN LIGNE (auth.js) : copies locales ↔ état de la page
+============================================================ */
+// Relit l'utilisateur, les favoris et les collections tenus à jour par auth.js.
+function rechargerDonneesCompte() {
+  state.user = safeGetJSON('cinechroma_user', null);
+  state.favorites = new Set(safeGetJSON('cinechroma_favorites', []).map(String));
+  state.collections = safeGetJSON('cinechroma_collections', []);
+  migrateLegacyCollections();
+  renderHeaderUserAvatar();
+  $$('.film-card[data-id]').forEach(card => {
+    const prefix = card.dataset.id + ':';
+    const fav = [...state.favorites].some(k => k.startsWith(prefix));
+    const btn = card.querySelector('.card-fav-btn');
+    if (btn) {
+      btn.classList.toggle('active', fav);
+      btn.querySelector('svg')?.setAttribute('fill', fav ? 'currentColor' : 'none');
+    }
+    syncCardCollectionStates(card.dataset.id);
+  });
+  buildDrawerGenreChips();
+  if (state.activeGenres.has('__favorites__')) applyFiltersAndRender();
+}
+
+// Un envoi a échoué : on le dit, puis on reprend l'état réel de la base.
+function erreurSynchro(err) {
+  console.warn('[CineChroma] Synchronisation du compte', err);
+  showToast(CCAuth.message(err));
+  CCAuth.chargerDonnees().then(rechargerDonneesCompte).catch(() => {});
 }
 
 /* ============================================================
@@ -2937,7 +2975,7 @@ function switchAuthTab(tab) {
 }
 
 function renderPresetAvatars() {
-  if (dom.avatarSelectGrid.children.length > 0) return;
+  if (!dom.avatarSelectGrid || dom.avatarSelectGrid.children.length > 0) return;
   dom.avatarSelectGrid.innerHTML = PRESET_AVATARS.map((url, idx) => `
     <img src="${url}" class="avatar-select-item${idx === 0 ? ' selected' : ''}" data-url="${url}" alt="Avatar ${idx+1}" />
   `).join('');
@@ -2951,49 +2989,33 @@ function renderPresetAvatars() {
   });
 }
 
-function handleLogin(e) {
+async function handleLogin(e) {
   e.preventDefault();
   const identifier = dom.loginEmail.value.trim();
-  if (!identifier) return;
+  const password = dom.loginPassword.value;
+  if (!identifier || !password) return;
 
-  const user = {
-    username: identifier.includes('@') ? identifier.split('@')[0] : identifier,
-    email: identifier.includes('@') ? identifier : `${identifier}@cinechroma.app`,
-    avatar: PRESET_AVATARS[0],
-    joinedDate: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
-  };
-
-  state.user = user;
-  localStorage.setItem('cinechroma_user', JSON.stringify(user));
-  renderHeaderUserAvatar();
-  closeAuthModal();
-  showToast(`${t('login_success')}, ${user.username} !`);
+  const btn = dom.authFormLogin.querySelector('.auth-submit-btn');
+  const erreur = $('#auth-error');
+  if (erreur) erreur.hidden = true;
+  btn.disabled = true;
+  try {
+    const user = await CCAuth.connecter(identifier, password);
+    rechargerDonneesCompte();
+    dom.authFormLogin.reset();
+    closeAuthModal();
+    showToast(`${t('login_success')}, ${user.username} !`);
+  } catch (err) {
+    if (erreur) { erreur.textContent = CCAuth.message(err); erreur.hidden = false; }
+    else showToast(CCAuth.message(err));
+  } finally {
+    btn.disabled = false;
+  }
 }
 
-function handleRegister(e) {
-  e.preventDefault();
-  const username = dom.regUsername.value.trim();
-  const email = dom.regEmail.value.trim();
-  if (!username || !email) return;
-
-  const user = {
-    username,
-    email,
-    avatar: state.selectedRegisterAvatar || PRESET_AVATARS[0],
-    joinedDate: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
-  };
-
-  state.user = user;
-  localStorage.setItem('cinechroma_user', JSON.stringify(user));
-  renderHeaderUserAvatar();
-  closeAuthModal();
-  showToast(`${t('register_success')} ${username} !`);
-}
-
-function logoutUser() {
-  state.user = null;
-  localStorage.removeItem('cinechroma_user');
-  renderHeaderUserAvatar();
+async function logoutUser() {
+  await CCAuth.deconnecter();
+  rechargerDonneesCompte();
   closeProfileModal();
   showToast(t('logout'));
 }
@@ -3097,6 +3119,7 @@ function renderProfileCollections() {
       const colId = btn.getAttribute('data-id');
       state.collections = state.collections.filter(c => c.id !== colId);
       localStorage.setItem('cinechroma_collections', JSON.stringify(state.collections));
+      if (state.user) CCAuth.supprimerCollection(colId).catch(erreurSynchro);
       renderProfileCollections();
       dom.profileCollectionsCount.textContent = `${state.collections.length} collections`;
       showToast(t('collection_deleted'));
@@ -3117,18 +3140,17 @@ function closeCreateCollectionModal() {
   dom.colDesc.value = '';
 }
 
-function handleCreateCollection(e) {
+async function handleCreateCollection(e) {
   e.preventDefault();
   const title = dom.colTitle.value.trim();
   const desc = dom.colDesc.value.trim();
   if (!title) return;
 
-  const newCol = {
-    id: 'col_' + Date.now(),
-    title,
-    desc,
-    posterKeys: []
-  };
+  let newCol = { id: 'col_' + Date.now(), title, desc, posterKeys: [] };
+  if (state.user) {
+    try { newCol = await CCAuth.creerCollection(title, desc); }
+    catch (err) { showToast(CCAuth.message(err)); return; }
+  }
 
   state.collections.push(newCol);
   localStorage.setItem('cinechroma_collections', JSON.stringify(state.collections));
@@ -3199,6 +3221,10 @@ function renderCollectionChooserList() {
         showToast(state.lang === 'en' ? `Added to "${col.title}"` : `Ajouté à la collection "${col.title}"`);
       }
       localStorage.setItem('cinechroma_collections', JSON.stringify(state.collections));
+      if (state.user && CCAuth.CLE_AFFICHE.test(posterKey)) {
+        (idx > -1 ? CCAuth.retirerDeCollection(col.id, posterKey) : CCAuth.ajouterACollection(col.id, posterKey))
+          .catch(erreurSynchro);
+      }
       
       renderCollectionChooserList();
       if (dom.profileCollectionsCount) {
@@ -4477,9 +4503,17 @@ function starsHtml(r) {
   }
   return html;
 }
+// Clé d'une œuvre : « movie_123 » (type + id TMDb), la même dans toutes les langues.
+// C'est aussi la forme enregistrée en base (favoris, collections : « movie_123:2 »).
 function getFilmId(film) {
-  const t = ((state.lang === 'ja' && film.titre_ja ? film.titre_ja : (state.lang === 'en' && film.titre_en ? film.titre_en : (film.titre || film.titre_original))) || 'x').toLowerCase().replace(/[^a-z0-9]/g,'_');
+  if (film && film.id && film.type_media) return `${film.type_media}_${film.id}`;
+  const t = ((film.titre || film.titre_original) || 'x').toLowerCase().replace(/[^a-z0-9]/g,'_');
   return `${t}_${film.date_sortie||'?'}`;
+}
+// Anciennes clés (titre de la langue affichée + date), pour convertir les favoris d'avant.
+function ancienIdsFilm(film) {
+  return [film.titre, film.titre_en, film.titre_ja, film.titre_original].filter(Boolean)
+    .map(x => `${x.toLowerCase().replace(/[^a-z0-9]/g,'_')}_${film.date_sortie||'?'}`);
 }
 
 // Poster-level key: "filmId:posterIndex"
@@ -4783,7 +4817,6 @@ function bindEvents() {
   if (dom.authTabLogin) dom.authTabLogin.addEventListener('click', () => switchAuthTab('login'));
   if (dom.authTabRegister) dom.authTabRegister.addEventListener('click', () => switchAuthTab('register'));
   dom.authFormLogin.addEventListener('submit', handleLogin);
-  if (dom.authFormRegister) dom.authFormRegister.addEventListener('submit', handleRegister);
 
   // Profile Modal Actions
   dom.profileModalClose.addEventListener('click', closeProfileModal);
@@ -5797,6 +5830,8 @@ async function extractPaletteFromPosterUrl(imgUrl) {
   readURL();
   bindEvents();
   loadData();
+  // auth.js vérifie la session et recharge favoris et collections depuis la base.
+  CCAuth.pret.then(rechargerDonneesCompte);
   setupPageTransitions();
 
   // Listen to system theme updates

@@ -464,10 +464,11 @@
           <!-- Step 2: Password -->
           <div class="wizard-step" id="step-2">
             <h2 class="wizard-title" data-i18n="register_step2_title">Choisissez un mot de passe</h2>
-            <p class="wizard-desc" data-i18n="register_step2_desc">Créez un mot de passe sécurisé comportant au moins 6 caractères.</p>
+            <p class="wizard-desc" data-i18n="register_step2_desc">Créez un mot de passe sécurisé comportant au moins 8 caractères.</p>
             <div class="wizard-field">
-              <input type="password" id="input-password" class="wizard-input" placeholder="••••••••" required />
-              <div class="wizard-error" id="error-password" data-i18n="register_step2_error">Le mot de passe doit contenir au moins 6 caractères.</div>
+              <input type="password" id="input-password" class="wizard-input" placeholder="••••••••" autocomplete="new-password" minlength="8" required />
+              <input type="password" id="input-password2" class="wizard-input" data-i18n-placeholder="register_pw_confirm_placeholder" placeholder="Confirmez le mot de passe" autocomplete="new-password" required style="margin-top: 10px;" />
+              <div class="wizard-error" id="error-password" data-i18n="register_step2_error">Le mot de passe doit contenir au moins 8 caractères, saisis deux fois à l’identique.</div>
             </div>
             <div class="wizard-buttons">
               <button type="button" class="wizard-btn-prev" onclick="prevStep(2)" data-i18n="back">Retour</button>
@@ -508,7 +509,7 @@
             <h2 class="wizard-title" data-i18n="register_step5_title">Pseudo &amp; Avatar</h2>
             <p class="wizard-desc" data-i18n="register_step5_desc">Choisissez votre pseudonyme unique et votre avatar d'animal coloré pour finaliser la création.</p>
             <div class="wizard-field">
-              <input type="text" id="input-username" class="wizard-input" placeholder="alex_chroma" required style="margin-bottom: 8px;" />
+              <input type="text" id="input-username" class="wizard-input" placeholder="alex_chroma" autocomplete="username" maxlength="20" required style="margin-bottom: 8px;" />
               <div class="wizard-error" id="error-username" style="margin-bottom: 12px;" data-i18n="register_step5_error">Veuillez entrer un nom d'utilisateur.</div>
               
               <!-- Dynamic Username suggestions row -->
@@ -522,7 +523,17 @@
             </div>
             <div class="wizard-buttons">
               <button type="button" class="wizard-btn-prev" onclick="prevStep(5)" data-i18n="back">Retour</button>
-              <button type="button" class="wizard-btn-next" onclick="submitRegister()" data-i18n="register_btn">Finaliser la création</button>
+              <button type="button" class="wizard-btn-next" id="btn-submit-register" onclick="submitRegister()" data-i18n="register_btn">Finaliser la création</button>
+            </div>
+          </div>
+
+          <!-- Fin : vérification de l'adresse email -->
+          <div class="wizard-step" id="step-6">
+            <h2 class="wizard-title" data-i18n="register_check_title">Vérifiez votre boîte mail</h2>
+            <p class="wizard-desc" id="register-check-desc"></p>
+            <div class="wizard-buttons">
+              <button type="button" class="wizard-btn-prev" id="btn-resend-confirmation" data-i18n="auth_resend">Renvoyer l’email de confirmation</button>
+              <a href="./profile.html" class="wizard-btn-next" data-i18n="login" style="text-decoration:none;text-align:center;">Se connecter</a>
             </div>
           </div>
         </div>
@@ -603,7 +614,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./pages.js?v=2.5"></script>
+  <script src="./auth.js?v=1.0.0"></script>
+  <script src="./pages.js?v=2.6"></script>
   <script>
     // 12 High quality Base64 Vector Film Posters for 100% offline reliable rendering
     const rawPosters = [
@@ -689,7 +701,7 @@
       }
       
       currentStep = stepNumber;
-      updateStepIndicator();
+      if (stepNumber <= 5) updateStepIndicator();
       
       if (stepNumber === 5) {
         setupUsernameSuggestions();
@@ -765,7 +777,8 @@
       } else if (step === 2) {
         const val = document.getElementById('input-password').value;
         const err = document.getElementById('error-password');
-        if (val.length < 6) {
+        const val2 = document.getElementById('input-password2').value;
+        if (val.length < 8 || val !== val2) {
           err.classList.add('show');
           return;
         }
@@ -805,39 +818,48 @@
       }, 3000);
     }
 
-    function submitRegister() {
+    // Inscription réelle (Supabase Auth) : un lien de confirmation part par email.
+    async function submitRegister() {
       const username = document.getElementById('input-username').value.trim();
       const err = document.getElementById('error-username');
-      if (!username) {
-        err.classList.add('show');
-        return;
-      }
+      const montrer = cle => { err.textContent = t(cle); err.classList.add('show'); };
+      if (!username) { montrer('register_step5_error'); return; }
+      if (!/^[A-Za-z0-9_.-]{3,20}$/.test(username)) { montrer('register_username_invalid'); return; }
       err.classList.remove('show');
 
       const email = document.getElementById('input-email').value.trim();
       const name = document.getElementById('input-name').value.trim();
       const age = parseInt(document.getElementById('input-age').value, 10);
-
-      const locale = state.lang === 'ja' ? 'ja-JP' : state.lang === 'en' ? 'en-US' : 'fr-FR';
-      const user = {
-        username,
-        email,
-        name,
-        age,
-        avatar: selectedAvatar,
-        joinedDate: new Date().toLocaleDateString(locale, { month: 'long', year: 'numeric' })
-      };
-
-      localStorage.setItem('cinechroma_user', JSON.stringify(user));
-      showToast(t('register_toast_success'));
-
-      setTimeout(() => {
-        document.body.classList.add('page-exit');
-        setTimeout(() => {
-          window.location.href = './profile.html';
-        }, 300);
-      }, 1000);
+      const btn = document.getElementById('btn-submit-register');
+      const libelle = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = t('register_creating');
+      try {
+        if (!(await CCAuth.pseudoDisponible(username))) { montrer('register_username_taken'); return; }
+        const r = await CCAuth.inscrire({
+          email, motDePasse: document.getElementById('input-password').value,
+          pseudo: username, nom: name, age, avatar: selectedAvatar,
+        });
+        if (r.connecte) { window.location.href = './profile.html'; return; }
+        document.getElementById('register-check-desc').textContent = t('register_check_desc').replace('{email}', email);
+        document.getElementById('step-dots').style.visibility = 'hidden';
+        document.getElementById('step-label').style.visibility = 'hidden';
+        showStep(6);
+      } catch (e) {
+        err.textContent = CCAuth.message(e);
+        err.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = libelle;
+      }
     }
+
+    document.getElementById('btn-resend-confirmation').addEventListener('click', async () => {
+      try {
+        await CCAuth.renvoyerConfirmation(document.getElementById('input-email').value.trim());
+        showToast(t('auth_resent'));
+      } catch (e) { showToast(CCAuth.message(e)); }
+    });
 
     document.querySelectorAll('.wizard-input').forEach(input => {
       input.addEventListener('input', () => {

@@ -1794,6 +1794,27 @@ body {
   margin-top: 6px; cursor: pointer; border: none;
 }
 .auth-submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.auth-submit-btn:disabled { opacity: 0.55; cursor: progress; transform: none; }
+.auth-error {
+  margin: 0; padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; line-height: 1.4;
+  color: #b42318; background: rgba(240, 68, 56, 0.1); border: 1px solid rgba(240, 68, 56, 0.25);
+}
+[data-theme="dark"] .auth-error { color: #fda29b; }
+.auth-error.auth-ok { color: #067647; background: rgba(23, 178, 106, 0.1); border-color: rgba(23, 178, 106, 0.25); }
+[data-theme="dark"] .auth-error.auth-ok { color: #75e0a7; }
+button.auth-forgot-link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: 0.78rem; }
+.profile-security { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border, rgba(127,127,127,0.2)); }
+.profile-security-title { margin: 0 0 4px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
+.btn-delete-account {
+  margin-top: 6px; padding: 10px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 0.82rem; font-weight: 600;
+  color: #d92d20; background: transparent; border: 1px solid rgba(240, 68, 56, 0.35);
+}
+.btn-delete-account:hover { background: rgba(240, 68, 56, 0.08); }
+.auth-forgot-link {
+  align-self: center; font-size: 0.78rem; color: var(--text-3); text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-forgot-link:hover { color: var(--text-1); }
 
 /* ─── PROFILE MODAL ───────────────────────────────────────── */
 .profile-modal-card {

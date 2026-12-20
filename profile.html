@@ -68,13 +68,29 @@
         <form id="profile-login-form" class="profile-login-form">
           <div class="form-group">
             <label for="login-username" data-i18n="auth_username_email">Nom d'utilisateur ou Adresse Email</label>
-            <input type="text" id="login-username" required placeholder="Ex: alexandre" class="form-input" />
+            <input type="text" id="login-username" required autocomplete="username" placeholder="Ex: alexandre" class="form-input" />
           </div>
           <div class="form-group">
             <label for="login-pwd" data-i18n="auth_password">Mot de passe</label>
-            <input type="password" id="login-pwd" required placeholder="••••••••" class="form-input" />
+            <input type="password" id="login-pwd" required autocomplete="current-password" placeholder="••••••••" class="form-input" />
           </div>
+          <p id="profile-login-error" class="auth-error" role="alert" hidden></p>
+          <button type="button" id="btn-resend-confirmation" class="auth-forgot-link" data-i18n="auth_resend" hidden>Renvoyer l’email de confirmation</button>
           <button type="submit" class="auth-submit-btn" data-i18n="login">Se connecter</button>
+          <button type="button" id="btn-show-forgot" class="auth-forgot-link" data-i18n="auth_forgot">Mot de passe oublié ?</button>
+        </form>
+
+        <!-- Mot de passe oublié -->
+        <form id="profile-forgot-form" class="profile-login-form" hidden>
+          <h3 class="auth-card-subtitle" style="font-weight:700;color:var(--text-1);margin:0;" data-i18n="auth_forgot_title">Réinitialiser le mot de passe</h3>
+          <p class="auth-card-subtitle" style="margin:0;" data-i18n="auth_forgot_desc">Entrez l’adresse de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+          <div class="form-group">
+            <label for="forgot-email" data-i18n="auth_email">Adresse Email</label>
+            <input type="email" id="forgot-email" required autocomplete="email" class="form-input" />
+          </div>
+          <p id="profile-forgot-msg" class="auth-error" role="status" hidden></p>
+          <button type="submit" class="auth-submit-btn" data-i18n="auth_forgot_btn">Envoyer le lien</button>
+          <button type="button" id="btn-back-login" class="auth-forgot-link" data-i18n="auth_back_login">Retour à la connexion</button>
         </form>
         <div class="auth-switch-prompt">
           <span data-i18n="profile_no_account">Pas encore de compte ?</span>
@@ -466,9 +482,26 @@
         </div>
         <div class="form-group">
           <label for="edit-profile-age" data-i18n="profile_age">Âge</label>
-          <input type="number" id="edit-profile-age" min="1" max="120" class="form-input" />
+          <input type="number" id="edit-profile-age" min="13" max="120" class="form-input" />
         </div>
+        <p id="edit-profile-error" class="auth-error" role="alert" hidden></p>
         <button type="submit" class="auth-submit-btn" data-i18n="profile_save_btn">Sauvegarder les modifications</button>
+      </form>
+
+      <!-- Sécurité : mot de passe et suppression du compte -->
+      <form id="change-password-form" class="edit-profile-form profile-security">
+        <h4 class="profile-security-title" data-i18n="profile_security">Sécurité du compte</h4>
+        <div class="form-group">
+          <label for="new-password" data-i18n="auth_new_password">Nouveau mot de passe</label>
+          <input type="password" id="new-password" required minlength="8" autocomplete="new-password" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="new-password2" data-i18n="auth_confirm_password">Confirmer le mot de passe</label>
+          <input type="password" id="new-password2" required minlength="8" autocomplete="new-password" class="form-input" />
+        </div>
+        <p id="change-password-error" class="auth-error" role="alert" hidden></p>
+        <button type="submit" class="auth-submit-btn" data-i18n="auth_change_password_btn">Changer le mot de passe</button>
+        <button type="button" id="btn-delete-account" class="btn-delete-account" data-i18n="profile_delete_account">Supprimer mon compte</button>
       </form>
     </div>
   </div>
@@ -485,8 +518,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts -->
-  <script src="./pages.js?v=2.5"></script>
+  <script src="./auth.js?v=1.0.0"></script>
+  <script src="./pages.js?v=2.6"></script>
   <script src="./poster-guard.js?v=1.0.0"></script>
-  <script src="./profile.js?v=1.2.0"></script>
+  <script src="./profile.js?v=1.3.0"></script>
 </body>
 </html>

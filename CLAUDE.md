@@ -43,6 +43,8 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 
 ## Points connus
 - Les pages Jeu et Profil téléchargent encore les 3 JSON en entier (106 Mo, ~19 Mo en brotli). Base Supabase : 77 Mo sur 500 pour 16 256 œuvres.
-- Comptes, favoris et collections : stockés uniquement dans le localStorage du navigateur.
+- Comptes : Supabase Auth (email + mot de passe, vérification par email). `auth.js` (chargé avant `app.js` / `pages.js` / `profile.js`) gère session, inscription, connexion par email ou pseudo (Edge Function `connexion`, `supabase/functions/`), mot de passe oublié, suppression. Tables `profils`, `favoris`, `collections`, `collection_affiches` (RLS : chacun ses lignes). `cinechroma_user` / `_favorites` / `_collections` restent des copies locales ; connecté, la base fait foi. Sans compte : local seulement, versé dans le compte à la connexion.
+- Clé d'affiche stable `movie_123:2` (`getFilmId` = type + id TMDb). Les anciennes clés titre_date sont converties quand la liste complète des œuvres est chargée (`CCAuth.migrerCles`).
+- Emails d'Auth : SMTP par défaut de Supabase, qui n'envoie qu'aux membres de l'équipe du projet. Ajouter un SMTP (Brevo, Resend) avant d'ouvrir les inscriptions au public. URL du site et adresses de retour : Supabase > Authentication > URL Configuration.
 - Le jeton TMDb est en clair dans `app.js`.
 - Critère de réussite du MVP (moins de 15 s, ≥ 85 % de 10 testeurs) : pas encore mesuré.
