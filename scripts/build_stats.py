@@ -24,6 +24,7 @@ for flux in (sys.stdout, sys.stderr):
         flux.reconfigure(encoding="utf-8")
 
 SORTIE = os.path.join(RACINE, "stats.json")
+COMPTEURS = os.path.join(RACINE, "compteurs.json")   # minuscule, lu par l'accueil et « À propos »
 NOMS_JSON = [os.path.basename(f) for f in FICHIERS]
 SEMAINES_AJOUTS = 12        # historique des ajouts montré
 DERNIERS_AJOUTS = 12        # œuvres récentes montrées avec leur affiche
@@ -339,6 +340,9 @@ def main():
     with open(SORTIE, "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, separators=(",", ":"))
     print(f"stats.json : {os.path.getsize(SORTIE) // 1024} Ko")
+    with open(COMPTEURS, "w", encoding="utf-8") as f:
+        json.dump({k: stats["chiffres"][k] for k in ("oeuvres", "affiches")}, f)
+        f.write("\n")
 
 
 if __name__ == "__main__":

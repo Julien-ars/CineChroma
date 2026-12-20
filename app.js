@@ -203,7 +203,7 @@ const I18N = {
     collection_deleted:  'Collection supprimée',
     hero_tagline:        'EXPÉRIENCE VISUELLE & CINÉMATOGRAPHIQUE',
     hero_title:          'L\'art du cinéma révélé par la couleur',
-    hero_subtitle:       'Explorez plus de 99 000 affiches sous un nouvel angle. Choisissez une teinte et découvrez instantanément les œuvres qui partagent la même signature esthétique.',
+    hero_subtitle:       'Explorez {affiches} affiches sous un nouvel angle. Choisissez une teinte et découvrez instantanément les œuvres qui partagent la même signature esthétique.',
     hero_try_colors:     'Explorez les nuances :',
     hero_btn_explore:    'Explorer la galerie ↓',
     hero_btn_picker:     '🎨 Tester le nuancier',
@@ -416,7 +416,7 @@ const I18N = {
     collection_deleted:  'Collection deleted',
     hero_tagline:        'VISUAL & CINEMATIC EXPERIENCE',
     hero_title:          'The art of cinema revealed by color',
-    hero_subtitle:       'Explore 99,000+ movie posters from a new perspective. Pick a shade and instantly discover posters sharing the same aesthetic signature.',
+    hero_subtitle:       'Explore {affiches} movie posters from a new perspective. Pick a shade and instantly discover posters sharing the same aesthetic signature.',
     hero_try_colors:     'Explore shades:',
     hero_btn_explore:    'Explore gallery ↓',
     hero_btn_picker:     '🎨 Try color picker',
@@ -628,7 +628,7 @@ const I18N = {
       collection_deleted:  'コレクションが削除されました',
       hero_tagline:        '視覚的かつ映画的な体験',
       hero_title:          '色彩で明らかになる映画の芸術',
-      hero_subtitle:       '99,000以上の映画ポスターを新しい視点から探求。色合いを選び、同じ美的シグネチャを共有するポスターを瞬時に発見します。',
+      hero_subtitle:       '{affiches}枚の映画ポスターを新しい視点から探求。色合いを選び、同じ美的シグネチャを共有するポスターを瞬時に発見します。',
       hero_try_colors:     '色合いを探る:',
       hero_btn_explore:    'ギャラリーを見る',
       hero_btn_picker:     'カラーチャートをテスト',
@@ -1044,7 +1044,34 @@ const dom = {
 /* ============================================================
    i18n & THEME
 ============================================================ */
-function t(key) { return (I18N[state.lang] || I18N.fr)[key] || key; }
+function t(key) { return avecCompteurs((I18N[state.lang] || I18N.fr)[key] || key); }
+
+// Nombres d'œuvres et d'affiches : « {oeuvres} » et « {affiches} » dans les textes traduits.
+// Valeurs de secours ici ; les vraies viennent de compteurs.json, recalculé chaque lundi par la synchro.
+const COMPTEURS = { oeuvres: 16256, affiches: 99499 };
+function avecCompteurs(texte) {
+  if (typeof texte !== 'string' || !texte.includes('{')) return texte;
+  const loc = { fr: 'fr-FR', en: 'en-US', ja: 'ja-JP' }[state.lang] || 'fr-FR';
+  return texte.replace(/\{(oeuvres|affiches)\}/g, (_, k) => COMPTEURS[k].toLocaleString(loc));
+}
+function chargerCompteurs() {
+  fetch('./compteurs.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(c => {
+      if (!c || !(c.oeuvres > 0) || !(c.affiches > 0)) return;
+      Object.assign(COMPTEURS, c);
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const brut = (I18N[state.lang] || I18N.fr)[el.getAttribute('data-i18n')];
+        if (typeof brut === 'string' && brut.includes('{')) el.textContent = avecCompteurs(brut);
+      });
+      document.querySelectorAll('[data-compte]').forEach(el => {
+        const k = el.getAttribute('data-compte');
+        if (COMPTEURS[k]) el.textContent = COMPTEURS[k].toLocaleString({ en: 'en-US', ja: 'ja-JP' }[state.lang] || 'fr-FR');
+      });
+    })
+    .catch(() => {});   // hors ligne : on garde les valeurs de secours
+}
+
 
 function applyLang(lang) {
   const current = localStorage.getItem('cinechroma_lang') || 'fr';
@@ -1654,6 +1681,7 @@ async function initApp() {
   setupImageSearchDragAndDrop();
   renderHeaderUserAvatar();
   initLandingHero();
+  chargerCompteurs();   // nombres d'œuvres et d'affiches à jour (compteurs.json)
   syncUIFromState();
   setupScrollObserver();
   setupScrollTopBtn();

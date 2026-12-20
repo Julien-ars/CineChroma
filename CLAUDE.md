@@ -28,6 +28,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 
 ## Page Stats
 - `stats.html` + `stats.js` + `stats.css` lisent `stats.json` (≈ 35 Ko), calculé par `scripts/build_stats.py` à partir des JSON et de l'historique git (ajouts récents). Recalculé par la synchro du lundi ; en local : `python scripts/build_stats.py` (≈ 40 s).
+- Le même script écrit `compteurs.json` (œuvres, affiches) : `{oeuvres}` / `{affiches}` dans les textes traduits (`app.js`, `pages.js`) et `data-compte` dans le HTML. Ne plus écrire ces nombres en dur.
 - Chaque œuvre compte pour 1 (partagée entre ses affiches). Neutres : chroma LAB < 12 ; teintes en tranches de 20°.
 
 ## Moteur (app.js)
