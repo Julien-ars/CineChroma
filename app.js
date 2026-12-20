@@ -3624,6 +3624,37 @@ function populateModal(film, startingPosterIndex = 0) {
   }
 
   let selectedSeasonNum = null;
+  let infosGenerales = null;   // cartel de la série entière, gardé pour y revenir
+  let jetonSaison = 0;         // ignore une palette arrivée après un autre clic
+
+  // Cartel : dates, nombre d'épisodes et ligne « Saisons » propres à la saison choisie.
+  function afficherInfosSaison(s) {
+    if (s && !infosGenerales) {
+      infosGenerales = {
+        date: dom.modalDate?.textContent,
+        saisons: dom.modalSeasonsCount?.innerHTML,
+        eps: dom.modalEpisodesCount?.innerHTML,
+        epsCache: dom.modalEpisodesBlock?.hidden,
+      };
+    }
+    if (!s) {
+      if (!infosGenerales) return;
+      if (dom.modalDate) dom.modalDate.textContent = infosGenerales.date;
+      if (dom.modalSeasonsCount) dom.modalSeasonsCount.innerHTML = infosGenerales.saisons;
+      if (dom.modalEpisodesCount) dom.modalEpisodesCount.innerHTML = infosGenerales.eps;
+      if (dom.modalEpisodesBlock) dom.modalEpisodesBlock.hidden = infosGenerales.epsCache;
+      return;
+    }
+    const sing = t('season_singular');
+    const nom = s.numero === 0 ? t('season_special') : `${sing.charAt(0).toUpperCase()}${sing.slice(1)} ${s.numero}`;
+    if (dom.modalDate) dom.modalDate.textContent = s.date_diffusion ? formatDate(s.date_diffusion) : '—';
+    if (dom.modalSeasonsCount) dom.modalSeasonsCount.innerHTML = `<span class="meta-pill-badge">${esc(nom)}</span>`;
+    const n = s.nb_episodes || 0;
+    if (dom.modalEpisodesBlock) dom.modalEpisodesBlock.hidden = !n;
+    if (dom.modalEpisodesCount) {
+      dom.modalEpisodesCount.innerHTML = n ? `<span class="meta-pill-badge">${n} ${n > 1 ? t('episodes_plural') : t('episode_singular')}</span>` : '';
+    }
+  }
 
   function updateSeasonPillActiveState() {
     $$('.modal-season-pill-btn').forEach(btn => {
@@ -3722,13 +3753,26 @@ function populateModal(film, startingPosterIndex = 0) {
         dom.modalPosterImg.src = sUrl;
         dom.modalPosterImg.alt = `${film.titre || 'Série'} - ${seasonObj?.nom || ('Saison ' + selectedSeasonNum)}`;
         dom.modalPosterImg.classList.add('poster-anim-in');
-
-        // Extraction palette locale si disponible ou fallback sur la première palette de la série
-        renderModalPalette(getFirstPalette(film));
-        updateModalAmbientGlowColor(film, 0);
       }
+      afficherInfosSaison(seasonObj);
+
+      // Les affiches de saison n'ont pas de palette dans la base : elle est
+      // calculée dans le navigateur à partir de l'image (une fois par affiche).
+      dom.modalPalette.innerHTML = '';
+      const jeton = ++jetonSaison;
+      const repli = () => { renderModalPalette(getFirstPalette(film)); updateModalAmbientGlowColor(film, 0); };
+      if (!sUrl) { repli(); return; }
+      paletteSaison(sUrl).then(p => {
+        if (jeton !== jetonSaison || selectedSeasonNum === null) return;
+        if (!p) { repli(); return; }
+        renderModalPalette(p);
+        dom.modalAmbientGlow.style.setProperty('--modal-glow-color', hexToRgba(p[0], 0.45));
+        $('.modal-poster-col')?.style.setProperty('--poster-glow', hexToRgba(p[0], 0.85));
+      });
       return;
     }
+    jetonSaison++;
+    afficherInfosSaison(null);
 
     // Mode Affiches Générales
     const catPosters = grouped[activeCat] || [];
