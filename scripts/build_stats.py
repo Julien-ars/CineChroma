@@ -203,6 +203,39 @@ def ajouts_recents(actuels):
     return par_jour, recents
 
 
+def en_vrac(fiches, realisateurs, mois):
+    """Petits faits amusants. « Connues » = les œuvres les plus populaires, pour des records reconnaissables."""
+    fiches.sort(key=lambda x: -x[0])
+    connues = fiches[:POP_RECORDS]
+    films = [(o, f) for _, o, f in fiches if not o["est_serie"]]
+    def oeuvre(o, f, valeur):
+        return {"titre": titre(o), "annee": (o["date_sortie"] or "")[:4], "img": miniature(f), "valeur": valeur}
+    def maxi(liste, champ, filtre=lambda o, f: True):
+        ok = [(o, f) for o, f in liste if filtre(o, f) and (f.get(champ) or 0) > 0]
+        if not ok:
+            return None
+        o, f = max(ok, key=lambda x: x[1].get(champ) or 0)
+        return oeuvre(o, f, f.get(champ))
+    durees = [f.get("duree_minutes") for o, f in films if (f.get("duree_minutes") or 0) > 0]
+    datees = [(o, f) for _, o, f in fiches if o["date_sortie"]]
+    o0, f0 = min(datees, key=lambda x: x[0]["date_sortie"])
+    connus_films = [(o, f) for _, o, f in connues if not o["est_serie"]]
+    series = [(o, f) for _, o, f in fiches if o["est_serie"]]
+    return {
+        "marathon_minutes": sum(durees),
+        "nb_films_duree": len(durees),
+        "duree_moyenne": round(sum(durees) / len(durees)) if durees else 0,
+        "plus_long": maxi(connus_films, "duree_minutes"),
+        "plus_ancien": oeuvre(o0, f0, o0["date_sortie"]),
+        "budget": maxi(films, "budget"),
+        "recettes": maxi(films, "revenue"),
+        "recettes_total": sum(f.get("revenue") or 0 for o, f in films),
+        "episodes": maxi(series, "nombre_episodes"),
+        "realisateurs": realisateurs.most_common(5),
+        "mois": [mois[m] for m in range(1, 13)],
+    }
+
+
 def main():
     films = charger()
     print(f"{len(films)} œuvres")
@@ -212,6 +245,9 @@ def main():
     categories, n_types = Counter(), Counter()
     nb_affiches, annees = 0, []
     candidats = []
+    par_annee, mois = Counter(), Counter()
+    realisateurs = Counter()
+    fiches = []   # (score_pop, œuvre, film) pour les « en vrac »
 
     for film in films:
         o, lignes = convertir(film)
@@ -235,7 +271,15 @@ def main():
                 genres[g].ajouter(p, part)
             if o["langue"]:
                 langues[o["langue"]].ajouter(p, part)
+        fiches.append((o["score_pop"], o, film))
+        if o["date_sortie"] and len(o["date_sortie"]) >= 7:
+            mois[int(o["date_sortie"][5:7])] += 1
+        if not o["est_serie"]:
+            for nom in (o["realisateur"] or "").split(","):
+                if nom.strip() and nom.strip().lower() not in ("inconnu", "unknown"):
+                    realisateurs[nom.strip()] += 1
         if annee:
+            par_annee[annee] += 1
             annees.append(annee)
             n_dec[annee // 10 * 10] += 1
         for g in o["genres"]:
@@ -266,6 +310,8 @@ def main():
         "mono": record("dom", True, lambda c: round(c["dom"]), "% d'une seule couleur"),
     }
 
+    vrac = en_vrac(fiches, realisateurs, mois)
+
     print("Ajouts récents (historique git) :")
     par_jour, recents = ajouts_recents(actuels)
 
@@ -286,6 +332,8 @@ def main():
                          key=lambda x: x["luminosite"]),
         "langues": [{"code": l, "n": n, **langues[l].resume()} for l, n in n_langue.most_common(NB_LANGUES)],
         "records": records,
+        "par_annee": [[a, par_annee[a]] for a in range(min(par_annee), max(par_annee) + 1)] if par_annee else [],
+        "vrac": vrac,
         "ajouts": {"par_maj": par_jour, "recents": recents},
     }
     with open(SORTIE, "w", encoding="utf-8") as f:

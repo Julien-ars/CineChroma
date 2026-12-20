@@ -15,6 +15,24 @@
   const T = {
     fr: {
       kicker: 'Statistiques',
+      saturation: 'Saturation', vives_l: 'Couleurs vives', dominante: 'Teinte dominante',
+      voir_genre: 'Voir ces affiches →', ouvrir: 'Cliquez sur une ligne pour la détailler.',
+      annees_t: 'Année après année',
+      annees_d: (a, n) => `Nombre d'œuvres par année de sortie. L'année la plus représentée est ${a}, avec ${nf.format(n)} œuvres.`,
+      vrac_t: 'En vrac',
+      vrac_d: 'Quelques chiffres pour le plaisir.',
+      jours: 'jours', episodes: 'épisodes',
+      marathon: (n, ans) => `pour regarder les ${n} films de la base bout à bout, sans dormir (${ans} ans).`,
+      duree_moy: 'durée moyenne d\'un film',
+      plus_long: (t, a) => `<em>${t}</em> (${a}), le plus long des films connus de la base`,
+      plus_ancien: t => `<em>${t}</em>, la plus ancienne œuvre de la base`,
+      recettes_total: 'de recettes cumulées au box-office par les films de la base',
+      recettes: (t, a) => `<em>${t}</em> (${a}), record de recettes`,
+      budget: (t, a) => `<em>${t}</em> (${a}), le plus gros budget`,
+      serie_longue: (t, a) => `<em>${t}</em> (${a}), la série la plus longue`,
+      mois: n => `le mois où sortent le plus d'œuvres (${n})`,
+      realisateur: n => `le réalisateur le plus présent, avec ${n} films`,
+      milliards: v => `${v}\u00a0milliards\u00a0$`, millions: v => `${v}\u00a0millions\u00a0$`,
       title: 'La base, en couleurs',
       lead: (c) => `Ce que racontent les ${nf.format(c.affiches)} affiches de CineChroma : leurs couleurs, leurs époques, leurs genres.`,
       oeuvres: 'œuvres', affiches: 'affiches', couleurs: 'couleurs extraites', langues: 'langues',
@@ -50,6 +68,24 @@
     },
     en: {
       kicker: 'Statistics',
+      saturation: 'Saturation', vives_l: 'Vivid colours', dominante: 'Main hue',
+      voir_genre: 'See these posters →', ouvrir: 'Click a row to see its detail.',
+      annees_t: 'Year after year',
+      annees_d: (a, n) => `Number of titles per release year. The best-represented year is ${a}, with ${nf.format(n)} titles.`,
+      vrac_t: 'Odds and ends',
+      vrac_d: 'A few numbers, just for fun.',
+      jours: 'days', episodes: 'episodes',
+      marathon: (n, ans) => `to watch the collection's ${n} films back to back, without sleeping (${ans} years).`,
+      duree_moy: 'average length of a film',
+      plus_long: (t, a) => `<em>${t}</em> (${a}), the longest of the well-known films`,
+      plus_ancien: t => `<em>${t}</em>, the oldest title in the collection`,
+      recettes_total: 'in combined box-office revenue for the collection\'s films',
+      recettes: (t, a) => `<em>${t}</em> (${a}), box-office record`,
+      budget: (t, a) => `<em>${t}</em> (${a}), the biggest budget`,
+      serie_longue: (t, a) => `<em>${t}</em> (${a}), the longest series`,
+      mois: n => `the month with the most releases (${n})`,
+      realisateur: n => `the most present director, with ${n} films`,
+      milliards: v => `$${v} billion`, millions: v => `$${v} million`,
       title: 'The collection, in colour',
       lead: (c) => `What CineChroma's ${nf.format(c.affiches)} posters reveal: their colours, their eras, their genres.`,
       oeuvres: 'titles', affiches: 'posters', couleurs: 'colours extracted', langues: 'languages',
@@ -103,9 +139,40 @@
   // Une bande de couleurs : chaque tranche a la largeur de sa part. Dégradé vertical de ses
   // couleurs réelles, de la plus vive (en haut) à la plus terne (en bas) ; sinon sa couleur moyenne.
   const fond = b => b.nuances ? `linear-gradient(to top,${b.nuances[0]},${b.nuances[1]} 50%,${b.nuances[2]})` : b.hex;
-  function bande(bandes, cls = '') {
-    return `<div class="st-band ${cls}">${bandes.map(b =>
-      `<span style="flex-grow:${b.part};background:${fond(b)}" data-tip="${esc(nomTranche(b.k))} · ${n1(b.part)} %"></span>`).join('')}</div>`;
+  // uni = couleur médiane réelle par-dessus le dégradé (lignes fines) ; le dégradé apparaît à l'ouverture
+  function bande(bandes, cls = '', uni = false) {
+    return `<div class="st-band ${cls}${uni ? ' st-band--flat' : ''}">${bandes.map(b =>
+      `<span style="flex-grow:${b.part};background:${fond(b)}${uni ? `;--flat:${b.nuances ? b.nuances[1] : b.hex}` : ''}" data-tip="${esc(nomTranche(b.k))} · ${n1(b.part)} %"></span>`).join('')}</div>`;
+  }
+
+  const heures = m => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const argent = v => v >= 1e11 ? T.milliards(nf.format(Math.round(v / 1e9)))
+    : v >= 1e9 ? T.milliards(n1(v / 1e9)) : T.millions(nf.format(Math.round(v / 1e6)));
+
+  function carte(valeur, texte, lien = '', cls = '') {
+    const tag = lien ? 'a' : 'div';
+    return `<${tag} class="st-fact ${cls}"${lien ? ` href="${lien}" title="${esc(T.voir)}"` : ''}><b>${valeur}</b><span>${texte}</span></${tag}>`;
+  }
+
+  function vrac(v) {
+    const c = [];
+    const jours = v.marathon_minutes / 1440;
+    c.push(carte(`${nf.format(Math.round(jours))}\u00a0${T.jours}`, T.marathon(nf.format(v.nb_films_duree), n1(jours / 365.25)), '', 'st-fact--big'));
+    c.push(carte(heures(v.duree_moyenne), T.duree_moy));
+    if (v.plus_long) c.push(carte(heures(v.plus_long.valeur), T.plus_long(esc(v.plus_long.titre), v.plus_long.annee), galerie(v.plus_long.titre)));
+    c.push(carte(esc(v.plus_ancien.annee), T.plus_ancien(esc(v.plus_ancien.titre)), galerie(v.plus_ancien.titre)));
+    c.push(carte(argent(v.recettes_total), T.recettes_total, '', 'st-fact--big'));
+    if (v.recettes) c.push(carte(argent(v.recettes.valeur), T.recettes(esc(v.recettes.titre), v.recettes.annee), galerie(v.recettes.titre)));
+    if (v.budget) c.push(carte(argent(v.budget.valeur), T.budget(esc(v.budget.titre), v.budget.annee), galerie(v.budget.titre)));
+    if (v.episodes) c.push(carte(`${nf.format(v.episodes.valeur)}\u00a0${T.episodes}`, T.serie_longue(esc(v.episodes.titre), v.episodes.annee), galerie(v.episodes.titre)));
+    const mmax = Math.max(...v.mois), im = v.mois.indexOf(mmax);
+    const nomMois = i => new Date(2000, i, 1).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long' });
+    c.push(`<div class="st-fact st-fact--wide"><b>${esc(nomMois(im)[0].toUpperCase() + nomMois(im).slice(1))}</b>
+      <span>${T.mois(nf.format(mmax))}</span>
+      <div class="st-months">${v.mois.map((n, i) => `<span data-tip="${esc(nomMois(i))} · ${nf.format(n)}" class="${i === im ? 'is-max' : ''}"><i style="height:${(n / mmax) * 100}%"></i><small>${esc(nomMois(i)[0].toUpperCase())}</small></span>`).join('')}</div></div>`);
+    c.push(`<div class="st-fact st-fact--full"><b>${esc(v.realisateurs[0][0])}</b><span>${T.realisateur(nf.format(v.realisateurs[0][1]))}</span>
+      <ol class="st-directors">${v.realisateurs.map(([nom, n]) => `<li><a href="${galerie(nom)}">${esc(nom)}</a><span>${nf.format(n)}</span></li>`).join('')}</ol></div>`);
+    return `<div class="st-facts">${c.join('')}</div>`;
   }
 
   function section(id, titre, desc, corps) {
@@ -122,14 +189,24 @@
     const claire = decs.reduce((a, b) => (b.luminosite > a.luminosite ? b : a));
     const derniere = decs[decs.length - 1];
 
-    const ligne = (label, sub, d, extra = '') => `
-      <div class="st-row">
+    // Ligne cliquable : s'agrandit pour montrer le dégradé et le détail
+    const ligne = (label, sub, d, lien = '') => {
+      const dom = d.bandes.filter(b => b.k < 18).reduce((a, b) => (b.part > a.part ? b : a), { part: 0 });
+      return `
+      <div class="st-row" data-row role="button" tabindex="0" aria-expanded="false">
         <div class="st-row-label"><span>${label}</span><small>${sub}</small></div>
-        ${bande(d.bandes)}
+        ${bande(d.bandes, '', true)}
         <div class="st-row-val" data-tip="${T.lum} ${n1(d.luminosite)} / 100">
           <span class="st-meter"><i style="width:${(d.luminosite / 100) * 100}%"></i></span><b>${n1(d.luminosite)}</b>
-        </div>${extra}
+        </div>
+        <div class="st-row-detail">
+          <span>${T.saturation} <b>${n1(d.saturation)}</b></span>
+          <span>${T.vives_l} <b>${n1(d.vives)} %</b></span>
+          ${dom.k !== undefined ? `<span>${T.dominante} <b>${esc(nomTranche(dom.k))} · ${n1(dom.part)} %</b></span>` : ''}
+          ${lien}
+        </div>
       </div>`;
+    };
 
     const html = [];
     html.push(`
@@ -154,7 +231,16 @@
           <span>${T.melange}<code>${s.spectre.moyenne.toUpperCase()}</code></span></div>
       </div>`));
 
-    html.push(section('decennies', T.dec_t, T.dec_find(claire, derniere), `
+    const ans = s.par_annee, anMax = Math.max(1, ...ans.map(a => a[1]));
+    const anTop = ans.reduce((a, b) => (b[1] > a[1] ? b : a));
+    html.push(section('annees', T.annees_t, T.annees_d(anTop[0], anTop[1]), `
+      <div class="st-years">${ans.map(([a, n]) =>
+        `<span data-tip="${a} · ${nf.format(n)} ${T.oeuvres}"><i style="height:${n ? Math.max(1.5, (n / anMax) * 100) : 0}%"></i></span>`).join('')}
+      </div>
+      <div class="st-years-axis">${ans.filter(([a]) => a % 20 === 0).map(([a]) =>
+        `<span style="left:${((a - ans[0][0] + 0.5) / ans.length) * 100}%">${a}</span>`).join('')}</div>`));
+
+    html.push(section('decennies', T.dec_t, `${T.dec_find(claire, derniere)} <em class="st-hint">${T.ouvrir}</em>`, `
       <div class="st-rows">
         <div class="st-row st-row--head"><span></span><span></span><span>${T.lum}</span></div>
         ${decs.map(d => ligne(T.decennie(d.decennie), nf.format(d.n), d)).join('')}
@@ -164,7 +250,8 @@
     html.push(section('genres', T.genre_t, T.genre_find({ ...g[0], nom: nomGenre(g[0].nom) }, { ...g[g.length - 1], nom: nomGenre(g[g.length - 1].nom) }), `
       <div class="st-rows">
         <div class="st-row st-row--head"><span></span><span></span><span>${T.lum}</span></div>
-        ${g.map(x => ligne(esc(nomGenre(x.nom)), nf.format(x.n), x)).join('')}
+        ${g.map(x => ligne(esc(nomGenre(x.nom)), nf.format(x.n), x,
+          `<a class="st-row-link" href="./index.html?genres=${encodeURIComponent(x.nom)}">${T.voir_genre}</a>`)).join('')}
       </div>`));
 
     html.push(section('langues', T.langue_t, T.langue_d, `
@@ -186,6 +273,8 @@
         </a>`).join('')}
       </div>`));
 
+    html.push(section('vrac', T.vrac_t, T.vrac_d, vrac(s.vrac)));
+
     const maj = s.ajouts.par_maj;
     const nmax = Math.max(1, ...maj.map(m => m.n));
     html.push(section('ajouts', T.ajouts_t, T.ajouts_d, `
@@ -206,6 +295,18 @@
     html.push(`<footer class="st-method"><p>${T.methode(new Date(s.maj + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</p></footer>`);
 
     root.innerHTML = html.join('');
+    const basculer = r => {
+      const ouvert = r.classList.toggle('is-open');
+      r.setAttribute('aria-expanded', String(ouvert));
+    };
+    root.addEventListener('click', e => {
+      const r = e.target.closest('.st-row[data-row]');
+      if (r && !e.target.closest('a')) basculer(r);
+    });
+    root.addEventListener('keydown', e => {
+      const r = e.target.closest('.st-row[data-row]');
+      if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); basculer(r); }
+    });
     root.querySelectorAll('img').forEach(img => img.addEventListener('error', () => img.classList.add('is-missing'), { once: true }));
   }
 
