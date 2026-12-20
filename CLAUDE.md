@@ -11,7 +11,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Ne pas pousser sur `main` sans demande.
 - Le bot GitHub Actions pousse sur `main` chaque lundi (synchro TMDb) : faire `git pull` avant tout commit.
 - Pour tester en local : `python -m http.server 8000`. Ne pas utiliser `serve.py` pour de simples tests : son API réécrit les JSON.
-- Dans le navigateur intégré, le serveur local coupe parfois des transferts parallèles : recharger la page ou relancer `loadData()`.
+- Sur le PC de Julien, la connexion coupe plusieurs gros téléchargements simultanés (ERR_CONNECTION_RESET), en local comme sur Vercel ; `curl` n'est pas touché. Les JSON sont donc chargés un par un avec 3 essais (`loadData`, `game.js`, `profile.js`) : ne pas revenir à `Promise.all`.
 
 ## Données
 - `films_part1/2/3.json` : listes d'œuvres. Clé unique = (`id`, `type_media`) ; un film et une série peuvent partager un `id` TMDb.
