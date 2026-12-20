@@ -19,6 +19,13 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Les chiffres changent chaque semaine : toujours re-mesurer. 16 234 œuvres / 99 252 affiches au 15/11 ; 16 247 / 99 347 au 30/11.
 - Textless = affiche TMDb sans langue (`iso_639_1` vide). Palettes : MiniBatchKMeans k=5 en LAB (`scripts/pipeline_core.py`).
 
+## Base en ligne (Supabase, projet `fibqurmgmgrnxmzutihc`, Francfort, offre gratuite)
+- `supabase/schema.sql` = état installé sur le serveur : `recherche`, `fiche`, `palettes_proches`, `listes` (lecture publique), `importer_lot`, `retirer_oeuvres`, `empreintes` (clé secrète). Toute modification SQL se fait dans ce fichier ET sur le serveur.
+- `app.js` : `state.remote = true` → recherche, fiches et palettes proches viennent du serveur ; les œuvres sont « légères » (`_light`) jusqu'à l'ouverture (`loadFilmDetails`). Repli automatique sur les JSON en cas de panne, et pour le filtre « Favoris ». `?source=fichiers` force les JSON.
+- Les règles de couleur existent en double (SQL et `app.js`) : les changer des deux côtés. `game.js` et `profile.js` lisent encore les JSON.
+- Les JSON restent la source : `scripts/export_supabase.py` les envoie (workflow « Export vers Supabase », chaque jour et après la synchro). Secret GitHub : `SUPABASE_SECRET_KEY`, jamais dans le code.
+- La clé publique a 3 s par requête. Ne pas lancer plusieurs calculs en même temps au démarrage.
+
 ## Moteur (app.js)
 - `colorDistance` = ΔE CIE76 en LAB. `getSingleColorScoreForPoster` → `getFilmMultiColorScore` (ET = produit des scores, OU = somme).
 - Une couleur ne compte que si les couleurs de la palette proches d'elle couvrent au moins `CONFIG.MIN_COLOR_COVERAGE` = 10 % de l'affiche (depuis le 4/12).
@@ -29,7 +36,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Références (tolérance 30, base de 16 249 œuvres, règle des 10 %) : `#0F7C8C` + `#E07B1A` → 1 395 œuvres / 2 254 affiches ; `#E50914` → 3 923 / 8 436. Avant la règle des 10 % (base du 15/11, chiffres du PDF MVP) : 2 626 / 4 514 et 6 488 / 16 104.
 
 ## Points connus
-- Les 3 JSON (106 Mo, ~19 Mo en brotli) sont téléchargés en entier au démarrage : ne passera pas à 100 000 œuvres.
+- Les pages Jeu et Profil téléchargent encore les 3 JSON en entier (106 Mo, ~19 Mo en brotli). Base Supabase : 77 Mo sur 500 pour 16 256 œuvres.
 - Comptes, favoris et collections : stockés uniquement dans le localStorage du navigateur.
 - Le jeton TMDb est en clair dans `app.js`.
 - Critère de réussite du MVP (moins de 15 s, ≥ 85 % de 10 testeurs) : pas encore mesuré.
