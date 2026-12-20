@@ -14,6 +14,10 @@
 ============================================================ */
 const CONFIG = {
   DATA_URLS:         ['./films_part1.json', './films_part2.json', './films_part3.json'],
+  // Clé publique (lecture seule) : elle peut figurer dans le code
+  SUPABASE_URL:      'https://fibqurmgmgrnxmzutihc.supabase.co',
+  SUPABASE_KEY:      'sb_publishable_WCrbXRGra2ELND1PQ2YvAw_QaJCH52M',
+  SUPABASE_TIMEOUT:  8000,
   PAGE_SIZE:         60,
   DEFAULT_SORT:      'popularity',
   DEFAULT_THRESHOLD: 30,
@@ -150,6 +154,7 @@ const I18N = {
     color_added:         'Couleur ajoutée',
     color_max:           'Maximum 5 couleurs',
     picker_title:        'Votre palette',
+    details_error:       'Fiche indisponible, réessayez.',
     picker_sub:          'Jusqu\'à 5 couleurs. Chaque affiche trouvée les contient toutes.',
     picker_presets:      'Nuancier',
     picker_custom:       'Choisir une couleur',
@@ -362,6 +367,7 @@ const I18N = {
     color_added:         'Color added',
     color_max:           'Maximum 5 colors',
     picker_title:        'Your palette',
+    details_error:       'Details unavailable, please retry.',
     picker_sub:          'Up to 5 colors. Every poster found contains all of them.',
     picker_presets:      'Swatches',
     picker_custom:       'Pick a color',
@@ -573,6 +579,7 @@ const I18N = {
       color_added:         '色が追加されました',
       color_max:           '最大5色',
       picker_title:        'あなたのパレット',
+      details_error:       '詳細を読み込めません。もう一度お試しください。',
       picker_sub:          '最大5色。見つかるポスターはすべての色を含みます。',
       picker_presets:      'カラーパレット',
       picker_custom:       '色を選ぶ',
@@ -795,6 +802,12 @@ const state = {
   pickerVal:       1,
   pickerHex:       '#FF0000',
   editingColorHex: null,
+  remote:          false, // true = données en ligne (Supabase), false = films_part*.json
+  remoteReady:     false,
+  remoteOffset:    0,
+  remoteDone:      true,
+  total:           0,
+  lists:           null,
   pickerDraft:     [],   // couleurs choisies dans le sélecteur, appliquées au clic sur « Voir les affiches »
   isDragging2D:    false,
 };
@@ -1221,6 +1234,7 @@ function getSingleColorScoreForPoster(affiche, targetHex, threshold) {
 }
 
 function getFilmMultiColorScore(film) {
+  if (film._score !== undefined) return film._score; // calculé par le serveur
   if (!state.activeColors.length || !film.affiches || !film.affiches.length) return 0;
   
   let bestFilmScore = 0;
@@ -1252,6 +1266,7 @@ function filmMatchesColors(film, colors, mode, threshold) {
 }
 
 function getMatchingPosterUrl(film) {
+  if (film._poster) return film._poster.affiche_w500; // choisie par le serveur
   if (!film.affiches || !film.affiches.length) return null;
 
   // Filter by active poster style if any
@@ -1358,61 +1373,20 @@ async function loadData() {
   showState('loading');
   updateSplash(10, t('splash_init'));
   try {
-    updateSplash(30, t('splash_db'));
-    // Les 3 fichiers sont téléchargés l'un après l'autre, avec 3 essais chacun :
-    // sur certaines connexions (box, antivirus, pare-feu), plusieurs gros
-    // téléchargements simultanés sont coupés (ERR_CONNECTION_RESET) — mesuré :
-    // 7 échecs sur 8 en parallèle, 0 sur 5 en séquentiel.
-    const fetchJsonWithRetry = async (url, tries = 3) => {
-      let lastErr;
-      for (let attempt = 1; attempt <= tries; attempt++) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`HTTP ${res.status} sur ${res.url}`);
-          return await res.json();
-        } catch (err) {
-          lastErr = err;
-          console.warn(`[CineChroma] ${url} : essai ${attempt}/${tries} échoué`, err);
-          if (attempt < tries) await new Promise(r => setTimeout(r, 400 * attempt));
-        }
-      }
-      throw lastErr;
-    };
-    const rawDataArray = [];
-    for (let i = 0; i < CONFIG.DATA_URLS.length; i++) {
-      rawDataArray.push(await fetchJsonWithRetry(CONFIG.DATA_URLS[i]));
-      updateSplash(30 + Math.round(50 * (i + 1) / CONFIG.DATA_URLS.length), t('splash_download'));
+    // ?source=fichiers force l'ancien chargement (pour comparer)
+    state.remote = new URLSearchParams(location.search).get('source') !== 'fichiers';
+    if (state.remote) {
+      updateSplash(40, t('splash_db'));
+      await loadCustomFilms();
+    } else {
+      await loadLocalData();
     }
-    
-    updateSplash(80, t('splash_index'));
-    let films = [];
-    for (const raw of rawDataArray) {
-      const partFilms = Array.isArray(raw) ? raw : raw.films || raw.data || Object.values(raw);
-      films = films.concat(partFilms);
-    }
-    
-    // Merge custom films saved locally (client additions)
-    try {
-      const customFilms = JSON.parse(localStorage.getItem('cinechroma_custom_films') || '[]');
-      if (Array.isArray(customFilms) && customFilms.length > 0) {
-        const existingIds = new Set(films.map(f => getFilmId(f)));
-        const uniqueCustom = customFilms.filter(cf => !existingIds.has(getFilmId(cf)));
-        films = uniqueCustom.concat(films);
-      }
-    } catch (_) {}
-
-    // Apply live TMDb refresh overrides saved locally
-    applyFilmOverrides(films);
-
-    // Normalize all films
-    films = films.map(normalizeFilmObject);
-
-    if (!films.length) throw new Error('Aucun film trouvé.');
-    state.allFilms = films;
-    updateSplash(95, t('splash_gallery'));
-    initApp();
+    updateSplash(80, t('splash_gallery'));
+    await initApp();
     updateSplash(100, t('splash_ready'));
     setTimeout(hideSplashScreen, 300);
+    // après les premières affiches : deux calculs simultanés ralentiraient la première recherche
+    if (state.remote && !state.lists) loadRemoteLists();
   } catch (err) {
     console.error('[CineChroma]', err);
     dom.errorMessage.textContent = err.message;
@@ -1421,10 +1395,258 @@ async function loadData() {
   }
 }
 
+async function loadLocalData() {
+  updateSplash(30, t('splash_db'));
+  // Les 3 fichiers sont téléchargés l'un après l'autre, avec 3 essais chacun :
+  // sur certaines connexions (box, antivirus, pare-feu), plusieurs gros
+  // téléchargements simultanés sont coupés (ERR_CONNECTION_RESET) — mesuré :
+  // 7 échecs sur 8 en parallèle, 0 sur 5 en séquentiel.
+  const fetchJsonWithRetry = async (url, tries = 3) => {
+    let lastErr;
+    for (let attempt = 1; attempt <= tries; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} sur ${res.url}`);
+        return await res.json();
+      } catch (err) {
+        lastErr = err;
+        console.warn(`[CineChroma] ${url} : essai ${attempt}/${tries} échoué`, err);
+        if (attempt < tries) await new Promise(r => setTimeout(r, 400 * attempt));
+      }
+    }
+    throw lastErr;
+  };
+  const rawDataArray = [];
+  for (let i = 0; i < CONFIG.DATA_URLS.length; i++) {
+    rawDataArray.push(await fetchJsonWithRetry(CONFIG.DATA_URLS[i]));
+    updateSplash(30 + Math.round(50 * (i + 1) / CONFIG.DATA_URLS.length), t('splash_download'));
+  }
+  
+  updateSplash(80, t('splash_index'));
+  let films = [];
+  for (const raw of rawDataArray) {
+    const partFilms = Array.isArray(raw) ? raw : raw.films || raw.data || Object.values(raw);
+    films = films.concat(partFilms);
+  }
+  
+  // Merge custom films saved locally (client additions)
+  try {
+    const customFilms = JSON.parse(localStorage.getItem('cinechroma_custom_films') || '[]');
+    if (Array.isArray(customFilms) && customFilms.length > 0) {
+      const existingIds = new Set(films.map(f => getFilmId(f)));
+      const uniqueCustom = customFilms.filter(cf => !existingIds.has(getFilmId(cf)));
+      films = uniqueCustom.concat(films);
+    }
+  } catch (_) {}
+
+  // Apply live TMDb refresh overrides saved locally
+  applyFilmOverrides(films);
+
+  // Normalize all films
+  films = films.map(normalizeFilmObject);
+
+  if (!films.length) throw new Error('Aucun film trouvé.');
+  state.allFilms = films;
+}
+
+/* ============================================================
+   DONNÉES EN LIGNE (Supabase — voir supabase/schema.sql)
+   state.remote = true : la recherche, les fiches et les palettes proches
+   sont calculées par le serveur ; le navigateur ne reçoit que les affiches
+   à montrer. state.allFilms ne contient alors que les films ajoutés
+   localement. En cas de panne, repli automatique sur les films_part*.json.
+============================================================ */
+let _searchSeq = 0;
+let _searchTimer = null;
+let _searchAbort = null;
+let _searchResolve = null;
+let _openSeq = 0;
+
+async function supabaseRpc(fn, params = {}, { signal, tries = 2 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    const ctrl = new AbortController();
+    const cancel = () => ctrl.abort();
+    if (signal) {
+      if (signal.aborted) throw new DOMException('Annulé', 'AbortError');
+      signal.addEventListener('abort', cancel, { once: true });
+    }
+    const timer = setTimeout(cancel, CONFIG.SUPABASE_TIMEOUT);
+    try {
+      const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+        method: 'POST',
+        headers: { apikey: CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(params),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error(`Supabase ${fn} : HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      if (signal?.aborted) throw new DOMException('Annulé', 'AbortError');
+      if (attempt >= tries) throw err;
+      await new Promise(r => setTimeout(r, 300));
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', cancel);
+    }
+  }
+}
+
+const filmKey = f => `${f.type_media}:${f.id}`;
+
+function remotePoster(a) {
+  return {
+    categorie: a.categorie || '', type: a.categorie || '',
+    affiche_w500: `https://image.tmdb.org/t/p/w500${a.chemin}`,
+    affiche_original: `https://image.tmdb.org/t/p/original${a.chemin}`,
+    palette: a.palette || (a.hexs || []).map(hex => ({ hex, weight: 20 })),
+  };
+}
+
+// Œuvre « légère » : de quoi dessiner une carte. La fiche complète est chargée à l'ouverture.
+function remoteFilm(o) {
+  const film = { ...o, affiches: [], _light: true, _score: o.score };
+  film.date_sortie = o.date_sortie || '';
+  if (o.affiche) {
+    film._poster = remotePoster(o.affiche);
+    // l'affiche garde son rang réel : les favoris sont enregistrés par rang
+    for (let i = 0; i < o.affiche.position; i++) film.affiches.push({ palette: [] });
+    film.affiches.push(film._poster);
+  }
+  return film;
+}
+
+function loadFilmDetails(film) {
+  if (!film._light) return Promise.resolve(film);
+  if (!film._loading) {
+    film._loading = supabaseRpc('fiche', { p_id: film.id, p_type: film.type_media }).then(data => {
+      if (!data) throw new Error('Fiche introuvable');
+      data.affiches_globales = data.affiches_globales.map(remotePoster);
+      Object.assign(film, data);
+      applyFilmOverrides([film]);
+      normalizeFilmObject(film);
+      film._light = false;
+      return film;
+    }).finally(() => { film._loading = null; });
+  }
+  return film._loading;
+}
+
+function remoteParams(limit, offset) {
+  return {
+    p_couleurs:   state.activeColors,
+    p_tolerance:  state.colorThreshold,
+    p_mode:       state.filterMode,
+    p_media:      state.mediaType,
+    p_texte:      normalizeStr(state.searchQuery).slice(0, 100),
+    p_genres:     [...state.activeGenres].filter(g => !g.startsWith('__')),
+    p_classiques: state.activeGenres.has('__classics__'),
+    p_langues:    [...state.activeLanguages],
+    p_styles:     [...state.activePosterStyles],
+    p_tri:        state.sort,
+    p_limite:     limit,
+    p_decalage:   offset,
+  };
+}
+
+function addRemotePage(data) {
+  const shown = new Set(state.sorted.map(filmKey));
+  state.remoteOffset += data.oeuvres.length;
+  state.remoteDone = data.oeuvres.length < CONFIG.PAGE_SIZE;
+  state.sorted.push(...data.oeuvres.filter(o => !shown.has(filmKey(o))).map(remoteFilm));
+  state.filtered = state.sorted;
+}
+
+// Plusieurs changements rapprochés (curseur de tolérance) = une seule requête
+function scheduleRemoteSearch() {
+  _searchAbort?.abort();
+  clearTimeout(_searchTimer);
+  const seq = ++_searchSeq;
+  dom.filmGrid.style.opacity = '0.45';
+  syncUIFromState();
+  _searchResolve?.(); // la recherche remplacée ne sera jamais lancée : libérer qui l'attend
+  return new Promise(resolve => {
+    _searchResolve = resolve;
+    _searchTimer = setTimeout(() => runRemoteSearch(seq).then(resolve), state.remoteReady ? 80 : 0);
+  });
+}
+
+async function runRemoteSearch(seq) {
+  const ctrl = _searchAbort = new AbortController();
+  try {
+    const data = await supabaseRpc('recherche', remoteParams(CONFIG.PAGE_SIZE, 0), { signal: ctrl.signal });
+    if (seq !== _searchSeq) return;
+    const local = sortFilms(filterFilms(state.allFilms), state.sort); // films ajoutés par l'utilisateur
+    state.sorted = local;
+    state.total = data.total + local.length; // avant addRemotePage, qui complète ce même tableau
+    state.remoteOffset = 0;
+    addRemotePage(data);
+    state.currentPage = 1;
+    state.isLoadingMore = false;
+    state.remoteReady = true;
+    dom.filmGrid.style.opacity = '';
+    renderGrid(true);
+    syncUIFromState();
+  } catch (err) {
+    if (seq !== _searchSeq || err.name === 'AbortError') return;
+    console.warn('[CineChroma] Base en ligne indisponible, repli sur les fichiers.', err);
+    await switchToLocalData();
+  }
+}
+
+// Panne de la base, ou filtre « Favoris » (enregistrés dans le navigateur) : moteur local
+async function switchToLocalData() {
+  _searchAbort?.abort();
+  _searchSeq++;
+  state.remote = false;
+  dom.filmGrid.style.opacity = '';
+  showState('loading');
+  try {
+    await loadLocalData();
+    buildDrawerGenreChips();
+    buildDrawerLanguageChips();
+    applyFiltersAndRender();
+  } catch (err) {
+    console.error('[CineChroma]', err);
+    dom.errorMessage.textContent = err.message;
+    showState('error');
+  }
+}
+
+// Films ajoutés depuis ce navigateur et absents de la base en ligne
+async function loadCustomFilms() {
+  const custom = safeGetJSON('cinechroma_custom_films', []);
+  if (!Array.isArray(custom) || !custom.length) return;
+  const films = custom.map(normalizeFilmObject);
+  try {
+    const ids = films.map(f => Number(f.id)).filter(Number.isFinite);
+    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/oeuvres?select=id,type_media&id=in.(${ids.join(',')})`,
+      { headers: { apikey: CONFIG.SUPABASE_KEY } });
+    const known = new Set((res.ok ? await res.json() : []).map(filmKey));
+    state.allFilms = films.filter(f => !known.has(filmKey(f)));
+  } catch (_) {
+    state.allFilms = films;
+  }
+}
+
+async function loadRemoteLists() {
+  try {
+    state.lists = await supabaseRpc('listes');
+    if (!state.remote) return;
+    buildDrawerGenreChips();
+    buildDrawerLanguageChips();
+  } catch (err) {
+    console.warn('[CineChroma] Listes de filtres indisponibles', err);
+  }
+}
+
 /* ============================================================
    APP INIT
 ============================================================ */
-function initApp() {
+let _appReady = false;
+
+async function initApp() {
+  if (_appReady) return applyFiltersAndRender(); // « Réessayer » : ne pas rebrancher les boutons
+  _appReady = true;
   applyLang(state.lang);
   applyTheme(state.theme);
   buildDrawerGenreChips();
@@ -1435,9 +1657,9 @@ function initApp() {
   renderHeaderUserAvatar();
   initLandingHero();
   syncUIFromState();
-  applyFiltersAndRender();
   setupScrollObserver();
   setupScrollTopBtn();
+  await applyFiltersAndRender();
 }
 
 function syncUIFromState() {
@@ -1547,7 +1769,7 @@ function renderActiveFilterBar() {
   const hasImage = !!state.activeImageSrc;
 
   if (dom.activeCountBadge) {
-    dom.activeCountBadge.textContent = getFormattedCountText(state.filtered.length, state.mediaType, state.lang);
+    dom.activeCountBadge.textContent = getFormattedCountText(state.remote ? state.total : state.filtered.length, state.mediaType, state.lang);
   }
 
   if (!hasColors && !hasGenres && !state.searchQuery && !hasImage && state.mediaType === 'all') {
@@ -1936,7 +2158,7 @@ function getFilmPopularityScore(film) {
 }
 
 function buildDrawerGenreChips() {
-  const genres = [...new Set(state.allFilms.flatMap(f => f.genres || []))].sort();
+  const genres = [...new Set(state.allFilms.flatMap(f => f.genres || []).concat((state.remote && state.lists?.genres) || []))].sort();
   dom.drawerGenreChips.innerHTML = '';
 
   const isFavActive = state.activeGenres.has('__favorites__');
@@ -2020,7 +2242,7 @@ function getLangName(code) {
 }
 
 function buildDrawerLanguageChips() {
-  const allLangCodes = [...new Set(state.allFilms.map(f => (f.langue_origine || f.langue_originale || '').toLowerCase()).filter(Boolean))].sort();
+  const allLangCodes = [...new Set(state.allFilms.map(f => (f.langue_origine || f.langue_originale || '').toLowerCase()).filter(Boolean).concat((state.remote && state.lists?.langues) || []))].sort();
 
   // Build the search input UI replacing the old select
   const container = $('#drawer-language-container');
@@ -2245,8 +2467,17 @@ function closeSortPopover() {
 ============================================================ */
 function applyFiltersAndRender() {
   syncDrawerModeButtons();
-  let films = state.allFilms;
+  if (state.remote) {
+    return state.activeGenres.has('__favorites__') ? switchToLocalData() : scheduleRemoteSearch();
+  }
+  state.filtered = filterFilms(state.allFilms);
+  state.sorted   = sortFilms(state.filtered, state.sort);
+  state.currentPage = 1;
+  renderGrid(true);
+  syncUIFromState();
+}
 
+function filterFilms(films) {
   // Media Type Filter (all / movie / tv / anime)
   if (state.mediaType === 'movie') {
     films = films.filter(f => !f.est_anime && !f.est_serie && f.type_media !== 'tv');
@@ -2297,11 +2528,7 @@ function applyFiltersAndRender() {
     films = films.filter(f => filmMatchesColors(f, state.activeColors, state.filterMode, state.colorThreshold));
   }
 
-  state.filtered = films;
-  state.sorted   = sortFilms(films, state.sort);
-  state.currentPage = 1;
-  renderGrid(true);
-  syncUIFromState();
+  return films;
 }
 
 function sortFilms(films, key) {
@@ -2389,7 +2616,7 @@ function renderGrid(reset = false) {
   });
 
   const loaded = Math.min(end, state.sorted.length);
-  dom.scrollSentinel.innerHTML = loaded < state.sorted.length
+  dom.scrollSentinel.innerHTML = loaded < state.sorted.length || (state.remote && !state.remoteDone)
     ? '<div class="scroll-loading"></div>' : '';
 }
 
@@ -2471,6 +2698,14 @@ function buildCard(film, ratioClass) {
   const affiches2 = film.affiches || [];
   const clickedPosterIndex2 = Math.max(0, affiches2.findIndex(a => (a.affiche_w500 || a.affiche_original) === src));
   card.addEventListener('click', () => openModal(film, clickedPosterIndex2));
+  if (film._light) {
+    // la fiche est demandée dès le survol ou l'appui, pour s'ouvrir sans attente
+    let hover = null;
+    const prefetch = () => loadFilmDetails(film).catch(() => {});
+    card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = setTimeout(prefetch, 120); });
+    card.addEventListener('pointerleave', () => clearTimeout(hover));
+    card.addEventListener('pointerdown', prefetch);
+  }
   card.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(film, clickedPosterIndex2); }
   });
@@ -2504,7 +2739,25 @@ function setupScrollObserver() {
 
 function loadNextPage() {
   const end = state.currentPage * CONFIG.PAGE_SIZE;
-  if (end >= state.sorted.length || state.isLoadingMore) return;
+  if (state.isLoadingMore) return;
+  if (state.remote && state.sorted.length && !state.remoteDone && state.sorted.length < end + CONFIG.PAGE_SIZE) {
+    const seq = _searchSeq;
+    state.isLoadingMore = true;
+    supabaseRpc('recherche', remoteParams(CONFIG.PAGE_SIZE, state.remoteOffset), { signal: _searchAbort?.signal })
+      .then(data => {
+        if (seq !== _searchSeq) return;
+        addRemotePage(data);
+        state.isLoadingMore = false;
+        if (state.sorted.length > end) { state.currentPage++; renderGrid(false); }
+      })
+      .catch(err => {
+        if (seq !== _searchSeq) return;
+        state.isLoadingMore = false;
+        if (err.name !== 'AbortError') console.warn('[CineChroma] Suite des résultats indisponible', err);
+      });
+    return;
+  }
+  if (end >= state.sorted.length) return;
   state.isLoadingMore = true;
   state.currentPage++;
   requestAnimationFrame(() => {
@@ -3159,6 +3412,18 @@ function hexToRgba(hex, alpha = 0.2) {
    FILM DETAIL MODAL (Point 1: Download button + Centered poster)
 ============================================================ */
 function openModal(film, startingPosterIndex = 0) {
+  const seq = ++_openSeq;
+  if (film._light) {
+    document.body.style.cursor = 'progress';
+    loadFilmDetails(film)
+      .then(() => { if (seq === _openSeq) openModal(film, startingPosterIndex); })
+      .catch(err => {
+        console.warn('[CineChroma] Fiche indisponible', err);
+        if (seq === _openSeq) showToast(t('details_error'));
+      })
+      .finally(() => { document.body.style.cursor = ''; });
+    return;
+  }
   state.modalFilm = film;
   state.modalPosterIndex = startingPosterIndex;
   try {
@@ -3805,9 +4070,23 @@ function scheduleSimilarPalettes(film, poster) {
   clearTimeout(_similarTimer);
   if (!poster || !poster.palette || !poster.palette.length) { box.hidden = true; return; }
   // calcul après l'affichage de la fiche, pour ne pas la ralentir
-  _similarTimer = setTimeout(() => {
+  if (state.remote) box.hidden = true; // évite de montrer un instant celles de la fiche précédente
+  _similarTimer = setTimeout(async () => {
     if (state.modalFilm !== film) return;
-    const items = findSimilarPalettes(film, poster);
+    let items;
+    if (state.remote) {
+      const position = film.affiches.indexOf(poster);
+      try {
+        const rows = await supabaseRpc('palettes_proches', { p_id: film.id, p_type: film.type_media, p_position: position });
+        items = rows.map(o => ({
+          film: remoteFilm({ ...o, affiche: { position: o.position, chemin: o.chemin } }), idx: o.position,
+        }));
+      } catch (_) { return; }
+      // entre-temps, la fiche ou l'affiche a pu changer
+      if (state.modalFilm !== film || state.modalPosterIndex !== position) return;
+    } else {
+      items = findSimilarPalettes(film, poster);
+    }
     grid.innerHTML = '';
     for (const { film: f, idx } of items) {
       const a = f.affiches[idx];

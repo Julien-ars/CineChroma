@@ -210,6 +210,7 @@ begin
           'titre', o.titre, 'titre_en', o.titre_en, 'titre_ja', o.titre_ja, 'titre_original', o.titre_original,
           'realisateur', o.realisateur, 'date_sortie', o.date_sortie,
           'est_serie', o.est_serie, 'est_anime', o.est_anime,
+          'createur', o.detail -> 'createur', 'nombre_saisons', o.detail -> 'nombre_saisons',
           'score', p.score,
           'affiche', (
             select jsonb_build_object('position', a.position, 'categorie', a.categorie, 'chemin', a.chemin, 'hexs', a.hexs)
@@ -254,6 +255,14 @@ returns jsonb language sql stable set search_path = '' as $$
       ) order by a.position)
       from public.affiches a where a.oeuvre_id = o.id and a.type_media = o.type_media), '[]'::jsonb))
   from public.oeuvres o where o.id = p_id and o.type_media = p_type
+$$;
+
+-- Genres et langues proposés dans les filtres
+create or replace function public.listes()
+returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object(
+    'genres',  (select coalesce(jsonb_agg(distinct g), '[]'::jsonb) from public.oeuvres, unnest(genres) g),
+    'langues', (select coalesce(jsonb_agg(distinct langue), '[]'::jsonb) from public.oeuvres where langue <> ''))
 $$;
 
 -- ─── Palettes proches ────────────────────────────────────────────────
@@ -352,5 +361,5 @@ grant  execute on function public.empreintes(), public.importer_lot(jsonb, jsonb
 
 grant execute on function
   public.recherche(text[], float8, text, text, text, text[], text[], boolean, text[], text, int, int),
-  public.fiche(bigint, text), public.palettes_proches(bigint, text, int, int)
+  public.fiche(bigint, text), public.listes(), public.palettes_proches(bigint, text, int, int)
 to anon, authenticated;
