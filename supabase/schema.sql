@@ -368,3 +368,111 @@ grant execute on function
   public.recherche(text[], float8, text, text, text, text[], text[], boolean, text[], text, int, int),
   public.fiche(bigint, text), public.listes(), public.palettes_proches(bigint, text, int, int)
 to anon, authenticated;
+
+-- ─── Comptes (Supabase Auth) ─────────────────────────────────────────
+-- Mots de passe et sessions : gérés par Supabase Auth (auth.users), jamais par le site.
+-- Chaque visiteur connecté ne lit et n'écrit que ses propres lignes (RLS).
+-- Clé d'une affiche : « movie_123:2 » = type_media, id TMDb, position de l'affiche.
+
+create table if not exists public.profils (
+  id          uuid primary key references auth.users (id) on delete cascade,
+  pseudo      text not null check (pseudo ~ '^[A-Za-z0-9_.-]{3,20}$'),
+  nom         text check (char_length(nom) <= 80),
+  age         smallint check (age between 13 and 120),
+  avatar      text check (char_length(avatar) <= 100000),
+  cree_le     timestamptz not null default now()
+);
+create unique index if not exists profils_pseudo_unique on public.profils (lower(pseudo));
+
+create table if not exists public.favoris (
+  user_id  uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  cle      text not null check (cle ~ '^(movie|tv)_[0-9]+:[0-9]+$'),
+  cree_le  timestamptz not null default now(),
+  primary key (user_id, cle)
+);
+
+create table if not exists public.collections (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  titre        text not null check (char_length(titre) between 1 and 80),
+  description  text check (char_length(description) <= 300),
+  cree_le      timestamptz not null default now()
+);
+create index if not exists collections_user on public.collections (user_id);
+
+create table if not exists public.collection_affiches (
+  collection_id  uuid not null references public.collections (id) on delete cascade,
+  cle            text not null check (cle ~ '^(movie|tv)_[0-9]+:[0-9]+$'),
+  ajoute_le      timestamptz not null default now(),
+  primary key (collection_id, cle)
+);
+
+alter table public.profils             enable row level security;
+alter table public.favoris             enable row level security;
+alter table public.collections         enable row level security;
+alter table public.collection_affiches enable row level security;
+
+drop policy if exists "profil : le sien" on public.profils;
+create policy "profil : le sien" on public.profils for all to authenticated
+  using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+drop policy if exists "favoris : les siens" on public.favoris;
+create policy "favoris : les siens" on public.favoris for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "collections : les siennes" on public.collections;
+create policy "collections : les siennes" on public.collections for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "affiches de collection : les siennes" on public.collection_affiches;
+create policy "affiches de collection : les siennes" on public.collection_affiches for all to authenticated
+  using (exists (select 1 from public.collections c where c.id = collection_id and c.user_id = (select auth.uid())))
+  with check (exists (select 1 from public.collections c where c.id = collection_id and c.user_id = (select auth.uid())));
+
+revoke all on public.profils, public.favoris, public.collections, public.collection_affiches from anon, authenticated;
+grant select, update (pseudo, nom, age, avatar) on public.profils to authenticated;
+grant select, insert, delete on public.favoris, public.collection_affiches to authenticated;
+grant select, insert, update (titre, description), delete on public.collections to authenticated;
+
+-- Le profil naît avec le compte, à partir des données envoyées à l'inscription.
+create or replace function public.creer_profil()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare m jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
+begin
+  insert into public.profils (id, pseudo, nom, age, avatar)
+  values (
+    new.id,
+    coalesce(nullif(m->>'pseudo', ''), 'membre_' || substr(replace(new.id::text, '-', ''), 1, 8)),
+    nullif(m->>'nom', ''),
+    case when m->>'age' ~ '^[0-9]{1,3}$' then (m->>'age')::smallint end,
+    nullif(m->>'avatar', '')
+  );
+  return new;
+end $$;
+
+drop trigger if exists creer_profil on auth.users;
+create trigger creer_profil after insert on auth.users
+  for each row execute function public.creer_profil();
+
+create or replace function public.pseudo_disponible(p_pseudo text)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select p_pseudo ~ '^[A-Za-z0-9_.-]{3,20}$'
+     and not exists (select 1 from public.profils where lower(pseudo) = lower(p_pseudo));
+$$;
+
+-- Pour la connexion par pseudo : appelée seulement par l'Edge Function « connexion » (clé secrète).
+create or replace function public.email_du_pseudo(p_pseudo text)
+returns text language sql stable security definer set search_path = '' as $$
+  select u.email from public.profils p join auth.users u on u.id = p.id
+  where lower(p.pseudo) = lower(p_pseudo);
+$$;
+
+create or replace function public.supprimer_mon_compte()
+returns void language sql security definer set search_path = '' as $$
+  delete from auth.users where id = auth.uid();
+$$;
+
+revoke execute on function public.creer_profil()             from public, anon, authenticated;
+revoke execute on function public.email_du_pseudo(text)      from public, anon, authenticated;
+revoke execute on function public.supprimer_mon_compte()     from public, anon;
+revoke execute on function public.pseudo_disponible(text)    from public;
+grant  execute on function public.email_du_pseudo(text)      to service_role;
+grant  execute on function public.supprimer_mon_compte()     to authenticated;
+grant  execute on function public.pseudo_disponible(text)    to anon, authenticated;
