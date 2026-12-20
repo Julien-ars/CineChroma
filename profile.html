@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=3.13.0" />
+  <link rel="stylesheet" href="./style.css?v=3.14.0" />
   <!-- Three.js & OrbitControls for Chromatic Cloud -->
 </head>
 <body>
@@ -155,6 +155,10 @@
             
             <!-- A. Favorites List -->
             <div id="view-likes" class="profile-tab-content-view">
+              <div id="classer-bandeau" class="classer-bandeau" hidden>
+                <span id="classer-bandeau-texte"></span>
+                <button type="button" id="btn-ouvrir-classer" class="pf-btn pf-btn--primary"></button>
+              </div>
               <div id="likes-grid" class="profile-posters-masonry"></div>
               <div id="likes-empty" class="view-empty-state" hidden>
                 <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
@@ -517,6 +521,61 @@
     </div>
   </div>
 
+  <!-- CLASSER : les favoris un par un, rangés dans les collections -->
+  <div id="classer" class="classer" hidden role="dialog" aria-modal="true" aria-labelledby="classer-titre-mode">
+    <div class="classer-fond" aria-hidden="true"></div>
+    <header class="classer-haut">
+      <div class="classer-haut-gauche">
+        <h2 id="classer-titre-mode" class="classer-titre-mode"></h2>
+        <span id="classer-compteur" class="classer-compteur"></span>
+      </div>
+      <button type="button" id="btn-classer-fermer" class="classer-fermer" data-i18n-title="sort_close" title="Fermer (Échap)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="classer-barre"><span id="classer-progression"></span></div>
+    </header>
+
+    <div class="classer-scene">
+      <figure id="classer-carte" class="classer-carte">
+        <img id="classer-img" src="" alt="" />
+        <figcaption>
+          <strong id="classer-film"></strong>
+          <span id="classer-meta"></span>
+          <div id="classer-palette" class="classer-palette"></div>
+        </figcaption>
+      </figure>
+
+      <aside class="classer-panneau">
+        <p class="classer-consigne" data-i18n="sort_hint">Rangez cette affiche dans une collection.</p>
+        <div id="classer-collections" class="classer-collections"></div>
+        <form id="classer-form" class="classer-form" autocomplete="off">
+          <input id="classer-nouvelle" type="text" maxlength="80" data-i18n-placeholder="sort_new_placeholder" placeholder="Nouvelle collection…" />
+          <button type="submit" data-i18n="sort_new_btn">Créer et ranger</button>
+        </form>
+        <div class="classer-nav">
+          <button type="button" id="btn-classer-retour" class="pf-btn pf-btn--ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span data-i18n="sort_back">Retour</span>
+          </button>
+          <button type="button" id="btn-classer-passer" class="pf-btn">
+            <span data-i18n="sort_skip">Passer</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="classer-raccourcis" data-i18n="sort_keys">1–9 ranger · Maj + 1–9 ranger sans avancer · → passer · ← retour · N nouvelle collection</p>
+      </aside>
+    </div>
+
+    <div class="classer-fin">
+      <h2 id="classer-fin-titre"></h2>
+      <p id="classer-fin-texte"></p>
+      <div class="classer-fin-actions">
+        <button type="button" id="btn-classer-fin-collections" class="pf-btn pf-btn--primary" data-i18n="sort_see_collections">Voir mes collections</button>
+        <button type="button" id="btn-classer-fin-fermer" class="pf-btn pf-btn--ghost" data-i18n="sort_close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
   <!-- BIENVENUE : première visite après la création du compte -->
   <div id="welcome" class="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="welcome-backdrop"></div>
@@ -549,6 +608,6 @@
   <script src="./auth.js?v=1.0.0"></script>
   <script src="./pages.js?v=2.6"></script>
   <script src="./poster-guard.js?v=1.0.0"></script>
-  <script src="./profile.js?v=1.4.0"></script>
+  <script src="./profile.js?v=1.5.0"></script>
 </body>
 </html>

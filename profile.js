@@ -234,6 +234,7 @@ function bindCommonUI() {
     $$('#pw-rules-profile li').forEach(li => li.classList.toggle('ok', regles[li.dataset.regle]));
   });
   $('#btn-delete-account').addEventListener('click', handleDeleteAccount);
+  initClasser();
   
   // Sidebar
   dom.btnEditProfile.addEventListener('click', openEditProfileModal);
@@ -419,6 +420,7 @@ function syncSidebarInfo() {
   dom.tabLikesCount.textContent = nFav ? nb(nFav) : '';
   dom.tabColsCount.textContent = nCol ? nb(nCol) : '';
   renderPalette();
+  majBandeauClasser();
   
   // Sync pages.js header triggers if present
   const headerAvatarImg = $('#header-avatar-img');
@@ -430,6 +432,254 @@ function syncSidebarInfo() {
   if (headerPlaceholder) {
     headerPlaceholder.style.display = 'none';
   }
+}
+
+/* ============================================================
+   MODE « CLASSER » : les favoris défilent un par un, on les range
+   dans les collections d'un clic (ou des touches 1 à 9).
+   ============================================================ */
+const classer = { file: [], i: 0, historique: [], ranges: 0, passes: 0, revue: false, verrou: false };
+
+// Favoris dans aucune collection ; s'il n'y en a pas, revue de tous les favoris.
+function fileAClasser() {
+  const dansUneCollection = new Set(state.collections.flatMap(c => c.posterKeys || []));
+  const parFilm = new Map(state.allFilms.map(f => [getFilmId(f), f]));
+  const tous = [...state.favorites].reverse()
+    .map(key => ({ key, ...parsePosterKey(key) }))
+    .map(o => ({ ...o, film: parFilm.get(o.filmId) }))
+    .filter(o => o.film);
+  const libres = tous.filter(o => !dansUneCollection.has(o.key));
+  return libres.length ? { file: libres, revue: false } : { file: tous, revue: true };
+}
+
+function nbAClasser() {
+  const dansUneCollection = new Set(state.collections.flatMap(c => c.posterKeys || []));
+  return [...state.favorites].filter(k => !dansUneCollection.has(k)).length;
+}
+
+// Bandeau au-dessus des favoris : « 5 affiches à classer — Classer »
+function majBandeauClasser() {
+  const bandeau = $('#classer-bandeau');
+  if (!bandeau) return;
+  const n = nbAClasser();
+  bandeau.hidden = state.favorites.size === 0;
+  $('#classer-bandeau-texte').textContent = n
+    ? t(n > 1 ? 'sort_pending_many' : 'sort_pending_one').replace('{n}', n)
+    : t('sort_all_done');
+  $('#btn-ouvrir-classer').textContent = n ? t('sort_open') : t('sort_review');
+}
+
+function ouvrirClasser() {
+  const { file, revue } = fileAClasser();
+  if (!file.length) return;
+  Object.assign(classer, { file, revue, i: 0, historique: [], ranges: 0, passes: 0, verrou: false });
+  const el = $('#classer');
+  el.hidden = false;
+  el.classList.remove('is-fini');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => el.classList.add('is-open'));
+  document.addEventListener('keydown', clavierClasser);
+  afficherAfficheClasser();
+}
+
+function fermerClasser() {
+  const el = $('#classer');
+  el.classList.remove('is-open');
+  document.body.style.overflow = '';
+  document.removeEventListener('keydown', clavierClasser);
+  setTimeout(() => { el.hidden = true; }, 250);
+  syncSidebarInfo();
+  majBandeauClasser();
+  if (state.activeTab === 'collections') renderCollectionsTab();
+}
+
+function elementCourant() { return classer.file[classer.i]; }
+
+function afficherAfficheClasser(sens = 1) {
+  const el = $('#classer');
+  const total = classer.file.length;
+  if (classer.i >= total) return finClasser();
+
+  const { film, posterIndex, key } = elementCourant();
+  const affiches = film.affiches || [];
+  const affiche = affiches[posterIndex] || affiches[0] || {};
+  const palette = affiche.palette || [];
+  const dominante = palette[0]?.hex || '#444444';
+
+  $('#classer-compteur').textContent = `${classer.i + 1} / ${total}`;
+  $('#classer-progression').style.width = `${(classer.i / total) * 100}%`;
+  $('#classer-titre-mode').textContent = t(classer.revue ? 'sort_mode_review' : 'sort_mode_title');
+  el.style.setProperty('--classer-teinte', dominante);
+
+  const carte = $('#classer-carte');
+  carte.classList.remove('sort-in-next', 'sort-in-prev', 'sort-out');
+  void carte.offsetWidth;
+  carte.classList.add(sens >= 0 ? 'sort-in-next' : 'sort-in-prev');
+
+  const img = $('#classer-img');
+  img.src = affiche.affiche_w500 || affiche.affiche_original || '';
+  img.alt = film.titre || film.titre_original || '';
+  $('#classer-film').textContent = film.titre || film.titre_original || '';
+  const annee = film.date_sortie ? new Date(film.date_sortie).getFullYear() : '';
+  const type = film.type_media === 'tv' ? t('sort_type_tv') : t('sort_type_movie');
+  $('#classer-meta').textContent = [annee, type].filter(Boolean).join(' · ');
+  $('#classer-palette').innerHTML = palette.map(c =>
+    `<span style="flex-grow:${Number(c.weight) || 1};background:${esc(c.hex)}" title="${esc(c.hex)}"></span>`).join('');
+
+  // Préchargement de l'affiche suivante
+  const suivant = classer.file[classer.i + 1];
+  if (suivant) {
+    const a = (suivant.film.affiches || [])[suivant.posterIndex] || (suivant.film.affiches || [])[0];
+    if (a?.affiche_w500) new Image().src = a.affiche_w500;
+  }
+
+  $('#btn-classer-retour').disabled = classer.i === 0;
+  renderChoixCollections(key);
+}
+
+function renderChoixCollections(key) {
+  const liste = $('#classer-collections');
+  if (!state.collections.length) {
+    liste.innerHTML = `<p class="classer-vide">${esc(t('sort_no_collection'))}</p>`;
+    return;
+  }
+  liste.innerHTML = state.collections.map((col, n) => {
+    const dedans = (col.posterKeys || []).includes(key);
+    const nb = (col.posterKeys || []).length;
+    return `<button type="button" class="classer-col${dedans ? ' is-in' : ''}" data-col="${esc(col.id)}" aria-pressed="${dedans}">
+        <span class="classer-col-touche">${n < 9 ? n + 1 : ''}</span>
+        <span class="classer-col-nom">${esc(col.title)}</span>
+        <span class="classer-col-nb">${nb}</span>
+        <svg class="classer-col-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      </button>`;
+  }).join('');
+}
+
+// Ajoute ou retire l'affiche courante d'une collection, sans message (la case cochée suffit).
+function basculerDansCollection(colId) {
+  const col = state.collections.find(c => c.id === colId);
+  const cour = elementCourant();
+  if (!col || !cour) return null;
+  if (!col.posterKeys) col.posterKeys = [];
+  const idx = col.posterKeys.indexOf(cour.key);
+  if (idx === -1) col.posterKeys.push(cour.key);
+  else col.posterKeys.splice(idx, 1);
+  localStorage.setItem('cinechroma_collections', JSON.stringify(state.collections));
+  if (enLigne(cour.key)) {
+    (idx === -1 ? CCAuth.ajouterACollection(colId, cour.key) : CCAuth.retirerDeCollection(colId, cour.key))
+      .catch(erreurSynchro);
+  }
+  return idx === -1;
+}
+
+// Clic (ou touche) sur une collection : range et passe à la suivante.
+// Maj + clic : range sans avancer, pour mettre une affiche dans plusieurs collections.
+function choisirCollection(colId, resterIci = false) {
+  if (classer.verrou) return;
+  const ajoute = basculerDansCollection(colId);
+  if (ajoute === null) return;
+  renderChoixCollections(elementCourant().key);
+  const etape = classer.historique[classer.i] || (classer.historique[classer.i] = { ajouts: [] });
+  if (ajoute) etape.ajouts.push(colId);
+  else etape.ajouts = etape.ajouts.filter(id => id !== colId);
+  if (!ajoute || resterIci) return;
+
+  classer.verrou = true;
+  const bouton = $(`.classer-col[data-col="${CSS.escape(colId)}"]`);
+  bouton?.classList.add('is-flash');
+  $('#classer-carte').classList.add('sort-out');
+  setTimeout(() => {
+    classer.verrou = false;
+    classer.ranges++;
+    classer.i++;
+    afficherAfficheClasser(1);
+  }, 320);
+}
+
+function passerAffiche() {
+  if (classer.verrou) return;
+  const etape = classer.historique[classer.i];
+  if (etape?.ajouts.length) classer.ranges++; else classer.passes++;
+  classer.i++;
+  afficherAfficheClasser(1);
+}
+
+// Retour : revient à l'affiche précédente et annule ce qui y avait été rangé.
+function retourAffiche() {
+  if (classer.verrou || classer.i === 0) return;
+  classer.i--;
+  const etape = classer.historique[classer.i];
+  if (etape?.ajouts.length) {
+    etape.ajouts.forEach(colId => {
+      const col = state.collections.find(c => c.id === colId);
+      if (col && (col.posterKeys || []).includes(elementCourant().key)) basculerDansCollection(colId);
+    });
+    etape.ajouts = [];
+    classer.ranges = Math.max(0, classer.ranges - 1);
+  } else {
+    classer.passes = Math.max(0, classer.passes - 1);
+  }
+  afficherAfficheClasser(-1);
+}
+
+function finClasser() {
+  const el = $('#classer');
+  el.classList.add('is-fini');
+  el.style.setProperty('--classer-teinte', '#3a3a3a');
+  $('#classer-progression').style.width = '100%';
+  $('#classer-compteur').textContent = `${classer.file.length} / ${classer.file.length}`;
+  const r = classer.ranges, p = classer.passes;
+  $('#classer-fin-titre').textContent = t(r ? 'sort_done_title' : 'sort_done_title_none');
+  $('#classer-fin-texte').textContent = t('sort_done_desc')
+    .replaceAll('{rs}', r > 1 ? 's' : '').replaceAll('{ps}', p > 1 ? 's' : '')
+    .replace('{r}', r).replace('{p}', p);
+  $('#btn-classer-fin-collections').focus();
+}
+
+async function creerCollectionDepuisClasser(e) {
+  e.preventDefault();
+  const champ = $('#classer-nouvelle');
+  const titre = champ.value.trim();
+  if (!titre) return;
+  let col = { id: 'col_' + Date.now(), title: titre, desc: '', posterKeys: [] };
+  if (state.user) {
+    try { col = await CCAuth.creerCollection(titre, ''); }
+    catch (err) { showToast(CCAuth.message(err)); return; }
+  }
+  state.collections.push(col);
+  localStorage.setItem('cinechroma_collections', JSON.stringify(state.collections));
+  champ.value = '';
+  champ.blur();
+  choisirCollection(col.id);
+}
+
+function clavierClasser(e) {
+  if ($('#classer').hidden) return;
+  const dansChamp = !!e.target?.closest?.('input, textarea, select, [contenteditable]');
+  if (e.key === 'Escape') { if (dansChamp) e.target.blur(); else fermerClasser(); return; }
+  if (dansChamp || $('#classer').classList.contains('is-fini')) return;
+  if (/^[1-9]$/.test(e.key) || /^Digit[1-9]$/.test(e.code)) {
+    const n = Number(e.code.startsWith('Digit') ? e.code.slice(5) : e.key) - 1;
+    const col = state.collections[n];
+    if (col) { e.preventDefault(); choisirCollection(col.id, e.shiftKey); }
+  } else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); passerAffiche(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); retourAffiche(); }
+  else if (e.key.toLowerCase() === 'n') { e.preventDefault(); $('#classer-nouvelle').focus(); }
+}
+
+function initClasser() {
+  if (!$('#classer')) return;
+  $('#btn-ouvrir-classer').addEventListener('click', ouvrirClasser);
+  $('#btn-classer-fermer').addEventListener('click', fermerClasser);
+  $('#btn-classer-passer').addEventListener('click', passerAffiche);
+  $('#btn-classer-retour').addEventListener('click', retourAffiche);
+  $('#classer-form').addEventListener('submit', creerCollectionDepuisClasser);
+  $('#classer-collections').addEventListener('click', e => {
+    const b = e.target.closest('.classer-col');
+    if (b) choisirCollection(b.dataset.col, e.shiftKey);
+  });
+  $('#btn-classer-fin-collections').addEventListener('click', () => { fermerClasser(); switchTab('collections'); });
+  $('#btn-classer-fin-fermer').addEventListener('click', fermerClasser);
 }
 
 // Palette des favoris : couleurs des affiches aimées, pondérées, rangées par teinte.
