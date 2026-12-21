@@ -102,7 +102,7 @@ const I18N = {
     // Tab 4: Legal (Amplified)
     about_legal_title:   'Mentions Légales & Crédits',
     legal_section_editor:'Édition & Responsabilité du site',
-    legal_editor_desc:   'Le site internet CineChroma (cinechroma.app) est édité et géré par un collectif indépendant d\'artistes numériques, de cinéphiles et de développeurs de logiciels. Ce projet constitue une vitrine d\'expérimentation technique et artistique à but non lucratif visant à analyser et valoriser la composition chromatique des affiches du cinéma mondial. Pour toute question, suggestion ou signalement, un formulaire de contact officiel est accessible depuis la navigation.',
+    legal_editor_desc:   'Le site internet CineChroma (cinechroma.fr) est édité et géré par un collectif indépendant d\'artistes numériques, de cinéphiles et de développeurs de logiciels. Ce projet constitue une vitrine d\'expérimentation technique et artistique à but non lucratif visant à analyser et valoriser la composition chromatique des affiches du cinéma mondial. Pour toute question, suggestion ou signalement, un formulaire de contact officiel est accessible depuis la navigation.',
     legal_section_host:  'Hébergement & Sécurité',
     legal_host_desc:     'Le site CineChroma est déployé de manière statique et sécurisée sur une infrastructure cloud internationale à haute disponibilité. Toutes les communications sont protégées par chiffrement HTTPS de bout en bout (protocole TLS 1.3). Aucun serveur applicatif tiers n\'intercepte vos actions de navigation.',
     legal_section_data:  'Données TMDb, Ajout de Films & Propriété Intellectuelle',
@@ -510,7 +510,7 @@ const I18N = {
     // Tab 4: Legal (Amplified)
     about_legal_title:   'Legal Notice & Credits',
     legal_section_editor:'Website Publication & Governance',
-    legal_editor_desc:   'The CineChroma website (cinechroma.app) is published and managed by an independent collective of digital artists, film lovers, and software developers. This project constitutes a non-profit technical and artistic showcase aimed at exploring and analyzing the chromatic composition of world cinema posters. For inquiries or feedback, a dedicated contact form is available directly from the navigation menu.',
+    legal_editor_desc:   'The CineChroma website (cinechroma.fr) is published and managed by an independent collective of digital artists, film lovers, and software developers. This project constitutes a non-profit technical and artistic showcase aimed at exploring and analyzing the chromatic composition of world cinema posters. For inquiries or feedback, a dedicated contact form is available directly from the navigation menu.',
     legal_section_host:  'Hosting & Security',
     legal_host_desc:     'The CineChroma website is statically and securely deployed on global high-availability cloud infrastructure. All communications are protected by end-to-end HTTPS encryption (TLS 1.3). No third-party dynamic application servers intercept your browsing actions.',
     legal_section_data:  'TMDb Data, Movie Additions & Intellectual Property',
@@ -920,7 +920,7 @@ const I18N = {
       // Tab 4: Legal (Amplified)
       about_legal_title:   '法的通知とクレジット',
       legal_section_editor:'サイト運営・管理',
-      legal_editor_desc:   'CineChromaウェブサイト（cinechroma.app）は、デジタルアーティスト、映画ファン、ソフトウェア開発者の独立したコレクティブによって運営・管理されています。本プロジェクトは、世界映画ポスターの色彩構成を分析・可視化することを目的とした、非営利の技術的・芸術的実験ショーケースです。ご質問やご連絡は、ナビゲーション内のお問い合わせフォームより承っております。',
+      legal_editor_desc:   'CineChromaウェブサイト（cinechroma.fr）は、デジタルアーティスト、映画ファン、ソフトウェア開発者の独立したコレクティブによって運営・管理されています。本プロジェクトは、世界映画ポスターの色彩構成を分析・可視化することを目的とした、非営利の技術的・芸術的実験ショーケースです。ご質問やご連絡は、ナビゲーション内のお問い合わせフォームより承っております。',
       legal_section_host:  'ホスティングとセキュリティ',
       legal_host_desc:     'CineChromaウェブサイトは、グローバルなクラウドインフラサーバー上で静的かつ安全にホストされており、高い可用性と最適な読み込み速度を保証します。通信はエンドツーエンドのHTTPS暗号化（TLS 1.3）で保護されています。サードパーティの動的アプリケーションサーバーはお客様の閲覧操作に介入しません。',
       legal_section_data:  'TMDbデータ、映画の追加および知的財産権',

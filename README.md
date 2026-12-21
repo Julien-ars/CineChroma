@@ -3,10 +3,10 @@
 # 🎬 CineChroma
 ### *L'art du cinéma révélé par la couleur*
 
-[![Version en ligne](https://img.shields.io/badge/Live_Demo-cinechroma.vercel.app-E50914?style=for-the-badge&logo=vercel&logoColor=white)](https://cinechroma.vercel.app/)
+[![Version en ligne](https://img.shields.io/badge/Live_Demo-cinechroma.fr-E50914?style=for-the-badge&logo=vercel&logoColor=white)](https://cinechroma.fr/)
 [![GitHub Actions CI](https://img.shields.io/badge/CI%2FCD-Automated_Sync-10B981?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Julien-ars/CineChroma/actions)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Catalogue](https://img.shields.io/badge/Catalogue-16%20000%2B_%C5%93uvres-8B5CF6?style=for-the-badge)](https://cinechroma.vercel.app/)
+[![Catalogue](https://img.shields.io/badge/Catalogue-16%20000%2B_%C5%93uvres-8B5CF6?style=for-the-badge)](https://cinechroma.fr/)
 [![License](https://img.shields.io/badge/Licence-MIT-blue?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -15,7 +15,7 @@
   <b>Une plateforme web interactive et un moteur de recherche visuel permettant d'explorer le patrimoine cinématographique à travers le prisme de la couleur, accompagné d'un hub de jeux cinématographiques.</b>
 </p>
 
-[🌐 Tester l'application en ligne](https://cinechroma.vercel.app/) • [🎮 Jouer aux mini-jeux](https://cinechroma.vercel.app/game.html) • [📄 Page de Synthèse MVP (PDF)](./CineChroma_MVP.pdf)
+[🌐 Tester l'application en ligne](https://cinechroma.fr/) • [🎮 Jouer aux mini-jeux](https://cinechroma.fr/game.html) • [📄 Page de Synthèse MVP (PDF)](./CineChroma_MVP.pdf)
 
 <br/>
 
@@ -45,7 +45,7 @@ L'affiche d'un film constitue sa première signature esthétique et émotionnell
 - **Filtres croisés & Tri dynamique :** Filtrez par type de média (films, séries télévisées, animés), genres, décennies, langues et styles d'affiches, avec tri en temps réel par popularité réelle TMDb, note critique ou date de sortie.
 
 ### 🎮 2. Hub de Jeux Cinématographiques (*CineChroma Games*)
-Accessible directement depuis l'onglet dédié [game.html](https://cinechroma.vercel.app/game.html) :
+Accessible directement depuis l'onglet dédié [game.html](https://cinechroma.fr/game.html) :
 - **🎨 PalettePure :** Une palette de 5 couleurs dominantes est affichée. Retrouvez à quel film culte elle appartient.
 - **⚡ ChronoChroma :** Un défi de rapidité contre la montre. Associez le maximum d'œuvres à leurs accords colorimétriques avant la fin du temps imparti.
 - **🎯 CouleurQuiz :** QCM cinématographique stimulant votre mémoire visuelle (directeurs de la photographie, signatures esthétiques, univers graphiques).
@@ -144,5 +144,5 @@ L'application est en ligne et accessible sans installation, sur ordinateur comme
 **Julien Arsena**
 - GitHub : [@Julien-ars](https://github.com/Julien-ars)
 - Projet : [CineChroma](https://github.com/Julien-ars/CineChroma)
-- Déploiement : [https://cinechroma.vercel.app/](https://cinechroma.vercel.app/)
+- Déploiement : [https://cinechroma.fr/](https://cinechroma.fr/)
 

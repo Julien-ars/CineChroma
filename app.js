@@ -4463,7 +4463,7 @@ async function shareCardImage(film) {
       ctx.textAlign = 'right';
       ctx.font = '20px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#636366';
-      ctx.fillText('cinechroma.vercel.app', 1000, footerTextY);
+      ctx.fillText('cinechroma.fr', 1000, footerTextY);
 
       // Convert to blob properly wrapped in Promise
       const blob = await new Promise((resolve) => {

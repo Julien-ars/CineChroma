@@ -2,7 +2,7 @@
 
 Projet final de Julien Arsena (CPES Sciences des données, art et culture). Répondre en français.
 Moteur de recherche de films, séries et animés par la couleur de leurs affiches.
-Site statique (JavaScript sans framework), déployé par Vercel depuis la branche `main` : https://cinechroma.vercel.app/
+Site statique (JavaScript sans framework), déployé par Vercel depuis la branche `main` : https://cinechroma.fr/
 
 ## Règles de travail
 - Ne jamais modifier `films_part*.json` sans demande explicite.
