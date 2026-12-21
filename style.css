@@ -13160,3 +13160,59 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
   .adm-ligne { grid-template-columns: 46px 1fr; }
   .adm-actions { grid-column: 2; }
 }
+
+/* ============================================================
+   « PROPOSER UNE ŒUVRE » — version éditoriale (déc. 2026)
+   Angles droits, filets fins, actions en texte : comme la fiche d'une œuvre.
+============================================================ */
+#add-movie-modal .add-movie-card {
+  border-radius: 0 !important; box-shadow: 0 30px 80px rgba(0, 0, 0, .45) !important;
+  background: var(--bg) !important; border: 1px solid var(--border-mid) !important;
+  padding: 36px 36px 26px !important; max-width: 620px;
+}
+#add-movie-modal .cosmos-modal-close { border-radius: 0 !important; background: none !important; }
+#add-movie-modal .add-movie-title { font-size: 2rem !important; }
+
+/* Recherche : un simple champ souligné, bouton en texte */
+#add-movie-modal .add-movie-search-wrap,
+[data-theme="light"] #add-movie-modal .add-movie-search-wrap {
+  background: none !important; border: none !important; border-bottom: 1px solid var(--border-strong) !important;
+  border-radius: 0 !important; padding: 0 0 4px !important; box-shadow: none !important;
+}
+#add-movie-modal .add-movie-search-wrap:focus-within { border-bottom-color: var(--text-1) !important; }
+#add-movie-modal .add-movie-input { font-size: 1rem !important; padding: 10px 0 !important; }
+#add-movie-modal .add-movie-search-btn {
+  background: none !important; color: var(--text-1) !important; border-radius: 0 !important;
+  padding: 8px 0 8px 12px !important; font-size: .78rem !important; letter-spacing: .08em; text-transform: uppercase;
+}
+#add-movie-modal .add-movie-search-btn:hover { opacity: .6; }
+
+/* Résultats : lignes à filets, vignettes à angles droits */
+#add-movie-modal .add-movie-results { margin-top: 10px; border-radius: 0 !important; }
+#add-movie-modal .add-movie-result-item { padding: 12px 0 !important; gap: 14px !important; }
+#add-movie-modal .add-movie-result-item:hover { background: none !important; }
+#add-movie-modal .add-movie-poster-thumb,
+#add-movie-modal .add-movie-poster-placeholder { border-radius: 0 !important; width: 40px !important; height: 60px !important; }
+#add-movie-modal .add-movie-result-type-tag,
+[data-theme="light"] #add-movie-modal .add-movie-result-type-tag {
+  border: none !important; padding: 0 !important; border-radius: 0 !important; background: none !important;
+  font-size: .68rem !important; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3) !important;
+}
+#add-movie-modal .add-movie-result-action,
+[data-theme="light"] #add-movie-modal .add-movie-result-action {
+  background: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 4px 0 !important; color: var(--text-1) !important; font-size: .82rem !important;
+  border-bottom: 1px solid transparent !important;
+}
+#add-movie-modal .add-movie-result-action::after { content: ' →'; }
+#add-movie-modal .add-movie-result-item:hover .add-movie-result-action {
+  background: none !important; color: var(--text-1) !important; border-bottom-color: var(--text-1) !important;
+}
+#add-movie-modal .add-movie-result-present { font-style: italic; }
+
+/* Invitation à se connecter */
+#add-movie-modal .add-movie-login-btn {
+  border-radius: 0 !important; background: none !important; color: var(--text-1) !important;
+  height: auto; padding: 4px 0; border-bottom: 1px solid var(--text-1); font-size: .85rem;
+}
+#add-movie-modal .add-movie-login-btn::after { content: ' →'; }
