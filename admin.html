@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineChroma — Administration</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=3.18.0" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="app-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="CineChroma — Accueil">
+        <div class="brand-logo-svg-wrap" title="CineChroma">
+          <svg class="brand-logo-svg" viewBox="0 0 380 70" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="52" class="logo-text-groovy">CINE CHROMA</text>
+          </svg>
+        </div>
+      </a>
+
+      <div class="header-right" style="margin-left:auto;">
+        <!-- Elegant Header Language Dropdown -->
+        <div class="header-lang-switcher">
+          <button id="header-lang-btn" class="header-lang-btn" aria-haspopup="true" aria-expanded="false" title="Changer la langue">FR</button>
+          <div id="header-lang-dropdown" class="header-lang-dropdown" hidden>
+            <button class="lang-dropdown-item" data-lang-val="fr">Français</button>
+            <button class="lang-dropdown-item" data-lang-val="en">English</button>
+            <button class="lang-dropdown-item" data-lang-val="ja">日本語</button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="header-icon-btn" aria-label="Inverser les couleurs" title="Changer le thème">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 1 0-18z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <!-- User Profile -->
+        <button id="user-profile-trigger" class="header-avatar-btn" aria-label="Compte utilisateur" title="Mon Profil / Connexion">
+          <img id="header-avatar-img" src="" alt="Avatar" class="header-avatar-img" hidden />
+          <div id="header-avatar-placeholder" class="header-avatar-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Burger -->
+        <button id="burger-trigger" class="header-icon-btn burger-trigger-lines" aria-label="Menu de navigation" title="Navigation">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT : rempli par admin.js -->
+  <main id="adm-root" class="adm-main" aria-busy="true">
+    <p class="adm-message">Chargement…</p>
+  </main>
+
+  <!-- NAV MENU -->
+  <div id="nav-menu" class="nav-menu" hidden role="dialog" aria-modal="true" aria-label="Navigation">
+    <div class="nav-menu-backdrop" id="nav-menu-backdrop"></div>
+    <div class="nav-menu-content">
+      <div class="nav-menu-header">
+        <span class="nav-menu-logo">CINE CHROMA</span>
+        <button id="nav-menu-close" class="drawer-close-btn" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="nav-menu-links">
+        <a href="./index.html" id="nav-link-gallery" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span data-i18n="nav_gallery">Explorer</span>
+        </a>
+        <a href="./game.html" id="nav-link-game" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+            <rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect>
+            <path d="M6 12h4"></path><path d="M8 10v4"></path>
+            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+          </svg>
+          <span data-i18n="nav_game">Le Jeu</span>
+        </a>
+        <a href="./stats.html" id="nav-link-stats" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+          </svg>
+          <span data-i18n="nav_stats">Stats</span>
+        </a>
+        <a href="./profile.html?tab=likes" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span data-i18n="favorites">Favoris</span>
+        </a>
+        <a href="./profile.html?tab=collections" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="nav_collections">Collections</span>
+        </a>
+        <a href="./profile.html" id="nav-link-profile" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="nav_profile">Mon Profil</span>
+        </a>
+        <div class="nav-menu-separator"></div>
+        <!-- Language switch inside drawer -->
+        <div class="nav-menu-lang-section" style="padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" style="color: var(--text-2); flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <div class="lang-switch-buttons">
+            <button class="lang-switch-btn" data-lang-val="fr">FR</button>
+            <button class="lang-switch-btn" data-lang-val="en">EN</button>
+            <button class="lang-switch-btn" data-lang-val="ja">JA</button>
+          </div>
+          <!-- Keep hidden select for compatibility with legacy events -->
+          <select id="lang-switch-drawer" aria-label="Changer la langue" style="display: none;">
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="ja">JA</option>
+          </select>
+        </div>
+        <a href="./contact.html" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="nav_contact">Contact</span>
+        </a>
+        <a href="./about.html" class="nav-menu-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span data-i18n="nav_about">En savoir plus</span>
+        </a>
+        <a href="#" id="nav-link-logout" class="nav-menu-link logout-link" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span data-i18n="logout">Se déconnecter</span>
+        </a>
+      </nav>
+      <div class="nav-menu-footer"><span class="nav-menu-version">CineChroma v1.0</span></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="./auth.js?v=1.1.0"></script>
+  <script src="./pages.js?v=2.7"></script>
+  <script src="./admin.js?v=1.0.0"></script>
+</body>
+</html>

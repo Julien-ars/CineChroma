@@ -114,6 +114,7 @@
       name: p.nom || '',
       age: p.age || '',
       avatar: p.avatar || '',
+      admin: !!p.admin,
       joinedDate: date.toLocaleDateString(loc, { month: 'long', year: 'numeric' }),
       createdAt: p.cree_le,
     };
@@ -251,6 +252,29 @@
       try { await appel('/auth/v1/logout?scope=local', { method: 'POST', jeton: s.access_token }); } catch (_) { /* session déjà finie */ }
     }
     oublierCompte();
+  }
+
+  /* ---------- Propositions d'œuvres (voir supabase/schema.sql) ---------- */
+  // Réponse : ok | deja_presente | deja_proposee | limite
+  async function proposerOeuvre({ id, type, titre, annee, affiche }) {
+    return rest('rpc/proposer_oeuvre', { method: 'POST', body: {
+      p_id: id, p_type: type, p_titre: titre, p_annee: annee || '', p_affiche: affiche || '',
+    } });
+  }
+  // Clés « movie:123 » déjà proposées et en attente (lisible sans compte)
+  async function propositionsOuvertes(ids) {
+    const s = estConnecte() ? await session().catch(() => null) : null;
+    return appel('/rest/v1/rpc/propositions_ouvertes', { method: 'POST', body: { p_ids: ids }, jeton: s?.access_token });
+  }
+  async function estAdmin() {
+    if (!estConnecte()) return false;
+    try { return !!(await rest('rpc/est_admin', { method: 'POST', body: {} })); } catch (_) { return false; }
+  }
+  async function propositionsATraiter() {
+    return rest('rpc/propositions_a_traiter', { method: 'POST', body: {} });
+  }
+  async function trancherProposition(id, accepter) {
+    return rest('rpc/trancher_proposition', { method: 'POST', body: { p_id: id, p_accepter: accepter } });
   }
 
   async function supprimerCompte() {
@@ -399,5 +423,6 @@
     reglesMotDePasse, motDePasseValide, chargerProfil, majProfil,
     chargerDonnees, ajouterFavori, retirerFavori, creerCollection, majCollection, supprimerCollection,
     ajouterACollection, retirerDeCollection, migrerCles, message, CLE_AFFICHE,
+    proposerOeuvre, propositionsOuvertes, estAdmin, propositionsATraiter, trancherProposition,
   };
 })();

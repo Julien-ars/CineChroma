@@ -400,6 +400,10 @@ function showDashboard() {
 
 // Sync Sidebar text and icons
 function syncSidebarInfo() {
+  // Lien vers la page des propositions : seulement pour l'administrateur
+  // (le serveur revérifie le rôle à chaque appel).
+  const lienAdmin = document.getElementById('btn-admin');
+  if (lienAdmin) lienAdmin.hidden = !state.user?.admin;
   if (!state.user) return;
   const u = state.user;
   const loc = { fr: 'fr-FR', en: 'en-US', ja: 'ja-JP' }[state.lang] || 'fr-FR';

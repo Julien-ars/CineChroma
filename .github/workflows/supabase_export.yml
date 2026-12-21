@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: '30 5 * * *'
   workflow_run:
-    workflows: ["CineChroma Weekly TMDb Sync"]
+    workflows: ["CineChroma Weekly TMDb Sync", "Propositions acceptées"]
     types: [completed]
 
 permissions:

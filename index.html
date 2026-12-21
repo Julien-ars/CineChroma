@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shrikhand&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3.17.0" />
+  <link rel="stylesheet" href="style.css?v=3.18.0" />
 
   <!-- Three.js & OrbitControls -->
 </head>
@@ -463,7 +463,7 @@
             <line x1="12" y1="8" x2="12" y2="16"/>
             <line x1="8" y1="12" x2="16" y2="12"/>
           </svg>
-          <span data-i18n="nav_add_movie">Ajouter un film</span>
+          <span data-i18n="nav_add_movie">Proposer une œuvre</span>
         </a>
 
         <div class="nav-menu-separator"></div>
@@ -581,11 +581,10 @@
 
       <!-- Prompt pour ajouter une œuvre absente depuis TMDb -->
       <div class="empty-add-movie-box" id="empty-add-movie-box">
-        <p class="empty-add-movie-prompt" data-i18n="film_not_found_prompt">L'œuvre que vous cherchez n'est pas encore sur CineChroma ?</p>
-        <button id="empty-add-movie-btn" class="btn-primary-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg>
-          <span data-i18n="add_movie_from_tmdb">Ajouter depuis TMDb</span>
-        </button>
+        <p class="empty-add-movie-prompt">
+          <span data-i18n="film_not_found_prompt">Elle n'est pas encore sur CineChroma ?</span>
+          <button id="empty-add-movie-btn" class="empty-add-movie-link" type="button" data-i18n="add_movie_from_tmdb">Proposez-la →</button>
+        </p>
       </div>
 
       <button id="reset-filters-btn" class="btn-outline-pill" data-i18n="reset_filters">Réinitialiser</button>
@@ -932,7 +931,7 @@
   <!-- ============================================================
        ADD MOVIE MODAL (TMDB LIVE SEARCH & IMPORT)
   ============================================================ -->
-  <div id="add-movie-modal" class="cosmos-modal" hidden role="dialog" aria-modal="true" data-i18n-aria-label="add_movie_title" aria-label="Ajouter un film">
+  <div id="add-movie-modal" class="cosmos-modal" hidden role="dialog" aria-modal="true" data-i18n-aria-label="add_movie_title" aria-label="Proposer une œuvre">
     <div class="cosmos-modal-backdrop" id="add-movie-backdrop"></div>
     <div class="cosmos-modal-card add-movie-card">
       <button class="cosmos-modal-close" id="add-movie-close" data-i18n-aria-label="close" aria-label="Fermer">
@@ -942,8 +941,8 @@
       </button>
 
       <div class="add-movie-header">
-        <h3 class="add-movie-title" data-i18n="add_movie_title">Ajouter une œuvre</h3>
-        <p class="add-movie-subtitle" data-i18n="add_movie_desc">Recherchez un film, une série ou un animé sur TMDb pour calculer ses palettes et l'intégrer instantanément.</p>
+        <h3 class="add-movie-title" data-i18n="add_movie_title">Proposer une œuvre</h3>
+        <p class="add-movie-subtitle" data-i18n="add_movie_desc">Cherchez-la sur TMDb et envoyez-la. Chaque proposition est relue avant d'entrer dans la base.</p>
       </div>
 
       <div class="add-movie-search-wrap">
@@ -978,8 +977,8 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="./poster-guard.js?v=1.0.0"></script>
-  <script src="./auth.js?v=1.0.0"></script>
-  <script src="./app.js?v=3.9.0"></script>
+  <script src="./auth.js?v=1.1.0"></script>
+  <script src="./app.js?v=3.10.0"></script>
   <script src="./search-suggest.js?v=1.3.0"></script>
 </body>
 </html>

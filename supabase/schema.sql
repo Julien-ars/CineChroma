@@ -485,3 +485,108 @@ returns boolean language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.email_disponible(text) from public;
 grant  execute on function public.email_disponible(text) to anon, authenticated;
+
+
+-- ─── Propositions d'œuvres (déc. 2026) ───────────────────────────────
+-- Un membre connecté propose une œuvre TMDb ; l'administrateur l'accepte ou la refuse
+-- (page admin.html) ; le robot GitHub ajoute les œuvres acceptées aux JSON
+-- (scripts/importer_propositions.py), puis l'export les envoie ici.
+-- Personne n'écrit dans la table directement : tout passe par les fonctions ci-dessous.
+
+alter table public.profils add column if not exists admin boolean not null default false;
+-- (la colonne n'est pas dans le « grant update » des membres : seul le serveur la change)
+
+create table if not exists public.propositions (
+  id          bigint generated always as identity primary key,
+  tmdb_id     bigint not null check (tmdb_id > 0),
+  type_media  text   not null check (type_media in ('movie', 'tv')),
+  titre       text   not null check (char_length(titre) between 1 and 200),
+  annee       text   check (annee ~ '^[0-9]{4}$'),
+  affiche     text   check (affiche ~ '^/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$'),
+  user_id     uuid   references auth.users (id) on delete set null,
+  statut      text   not null default 'en_attente'
+              check (statut in ('en_attente', 'acceptee', 'refusee', 'ajoutee', 'echec')),
+  cree_le     timestamptz not null default now(),
+  traite_le   timestamptz
+);
+-- une œuvre ne peut être proposée qu'une fois tant qu'elle n'est pas tranchée ou ajoutée
+create unique index if not exists propositions_ouvertes
+  on public.propositions (tmdb_id, type_media) where statut in ('en_attente', 'acceptee');
+create index if not exists propositions_user on public.propositions (user_id, cree_le);
+
+alter table public.propositions enable row level security;
+revoke all on public.propositions from anon, authenticated;
+grant select, update on public.propositions to service_role;
+
+create or replace function public.est_admin()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select admin from public.profils where id = auth.uid()), false);
+$$;
+
+-- Réponses : ok | deja_presente | deja_proposee | limite (10 par 24 h et par membre)
+create or replace function public.proposer_oeuvre(p_id bigint, p_type text, p_titre text, p_annee text, p_affiche text)
+returns text language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'non_connecte' using errcode = '28000'; end if;
+  if exists (select 1 from public.oeuvres where id = p_id and type_media = p_type) then return 'deja_presente'; end if;
+  if exists (select 1 from public.propositions
+             where tmdb_id = p_id and type_media = p_type and statut in ('en_attente', 'acceptee')) then
+    return 'deja_proposee';
+  end if;
+  if (select count(*) from public.propositions
+      where user_id = auth.uid() and cree_le > now() - interval '24 hours') >= 10 then
+    return 'limite';
+  end if;
+  insert into public.propositions (tmdb_id, type_media, titre, annee, affiche, user_id)
+  values (p_id, p_type, left(p_titre, 200), nullif(left(p_annee, 4), ''), nullif(p_affiche, ''), auth.uid());
+  return 'ok';
+end $$;
+
+-- Parmi ces œuvres TMDb, celles qui attendent déjà une décision (clés « movie:123 »).
+create or replace function public.propositions_ouvertes(p_ids bigint[])
+returns setof text language sql stable security definer set search_path = '' as $$
+  select type_media || ':' || tmdb_id from public.propositions
+  where tmdb_id = any (p_ids) and statut in ('en_attente', 'acceptee');
+$$;
+
+-- Admin : la file (en attente, acceptées pas encore ajoutées, échecs) et les 50 dernières décisions.
+create or replace function public.propositions_a_traiter()
+returns table (id bigint, tmdb_id bigint, type_media text, titre text, annee text, affiche text,
+               statut text, pseudo text, cree_le timestamptz, traite_le timestamptz)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.est_admin() then raise exception 'reserve_admin' using errcode = '42501'; end if;
+  return query
+    (select p.id, p.tmdb_id, p.type_media, p.titre, p.annee, p.affiche, p.statut, pr.pseudo, p.cree_le, p.traite_le
+       from public.propositions p left join public.profils pr on pr.id = p.user_id
+      where p.statut in ('en_attente', 'acceptee', 'echec'))
+    union all
+    (select p.id, p.tmdb_id, p.type_media, p.titre, p.annee, p.affiche, p.statut, pr.pseudo, p.cree_le, p.traite_le
+       from public.propositions p left join public.profils pr on pr.id = p.user_id
+      where p.statut in ('refusee', 'ajoutee')
+      order by p.traite_le desc nulls last limit 50);
+end $$;
+
+-- Admin : accepter (le robot l'ajoutera) ou refuser une proposition en attente.
+-- Une acceptée pas encore ajoutée, ou un échec, peut aussi être refusée ou relancée.
+create or replace function public.trancher_proposition(p_id bigint, p_accepter boolean)
+returns text language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if not public.est_admin() then raise exception 'reserve_admin' using errcode = '42501'; end if;
+  update public.propositions
+     set statut = case when p_accepter then 'acceptee' else 'refusee' end, traite_le = now()
+   where id = p_id and statut in ('en_attente', 'acceptee', 'echec');
+  get diagnostics n = row_count;
+  return case when n = 1 then 'ok' else 'introuvable' end;
+end $$;
+
+revoke all on function public.est_admin(), public.proposer_oeuvre(bigint, text, text, text, text),
+  public.propositions_ouvertes(bigint[]), public.propositions_a_traiter(),
+  public.trancher_proposition(bigint, boolean) from public, anon;
+grant execute on function public.est_admin(), public.proposer_oeuvre(bigint, text, text, text, text),
+  public.propositions_a_traiter(), public.trancher_proposition(bigint, boolean) to authenticated;
+grant execute on function public.propositions_ouvertes(bigint[]) to anon, authenticated;
+
+-- Rôle admin : donné à la main sur le serveur, jamais depuis le site :
+--   update public.profils set admin = true where id = '<uuid du compte>';

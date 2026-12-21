@@ -245,12 +245,12 @@ const I18N = {
     legal_data_desc:     'Les données des films et affiches proviennent de l\'API publique de TMDb (The Movie Database). Les affiches restent la propriété exclusive de leurs producteurs et studios respectifs.',
     legal_section_cookies:'Données personnelles',
     legal_cookies_desc:  'Aucun cookie traceur tiers n\'est utilisé. Vos favoris et collections sont stockés exclusivement en local dans votre navigateur (localStorage).',
-    nav_add_movie:       'Ajouter une œuvre',
-    add_movie_title:     'Ajouter une œuvre',
-    add_movie_desc:      'Recherchez un film, une série ou un animé sur TMDb pour calculer ses palettes et l\'intégrer instantanément.',
+    nav_add_movie:       'Proposer une œuvre',
+    add_movie_title:     'Proposer une œuvre',
+    add_movie_desc:      'Cherchez-la sur TMDb et envoyez-la. Chaque proposition est relue avant d\'entrer dans la base.',
     add_movie_placeholder:'Titre du film, de la série ou de l\'animé...',
-    add_movie_from_tmdb: 'Ajouter depuis TMDb',
-    film_not_found_prompt:'L\'œuvre que vous cherchez n\'est pas encore sur CineChroma ?',
+    add_movie_from_tmdb: 'Proposez-la →',
+    film_not_found_prompt:'Elle n\'est pas encore sur CineChroma ?',
     film_added_success:  'Œuvre ajoutée avec succès !',
     tmdb_direct_import:  'IMPORTATION TMDB',
     refresh_data_hint:   'Actualisation recommandée : film récent ou données financières manquantes',
@@ -269,7 +269,14 @@ const I18N = {
     dropzone_subtext:    'JPG, PNG, WEBP — Analyse 100% locale',
     extracting_colors:   'Extraction des couleurs',
     add_movie_extracting:'Téléchargement des affiches et extraction des palettes...',
-    add_btn_text:        'Ajouter',
+    add_btn_text:        'Proposer',
+    propose_login: 'Connectez-vous pour proposer une œuvre.',
+    propose_login_btn: 'Se connecter',
+    propose_ok: 'Proposition envoyée, merci ! Elle sera relue avant d\'être ajoutée.',
+    propose_sent: 'Proposée',
+    propose_already: 'Déjà proposée',
+    propose_limit: 'Limite atteinte : 10 propositions par jour.',
+    propose_error: 'La proposition n\'a pas pu être envoyée. Réessayez.',
     add_already_present: 'Déjà sur CineChroma',
     season_poster_no_save: 'Les affiches de saison ne peuvent pas être enregistrées',
     add_fav:             'Ajouter aux favoris',
@@ -464,12 +471,12 @@ const I18N = {
     legal_data_desc:     'Movie data and posters are provided by the TMDb API. Posters remain the property of their respective production companies.',
     legal_section_cookies:'Privacy & GDPR',
     legal_cookies_desc:  'No third-party trackers are used. Your favorites and collections are stored exclusively in your browser\'s local storage.',
-    nav_add_movie:       'Add Media',
-    add_movie_title:     'Add a Title',
-    add_movie_desc:      'Search for a movie, TV series, or anime on TMDb to extract palettes and integrate it instantly.',
+    nav_add_movie:       'Suggest a title',
+    add_movie_title:     'Suggest a title',
+    add_movie_desc:      'Find it on TMDb and send it. Every suggestion is reviewed before it joins the collection.',
     add_movie_placeholder:'Title of movie, series, or anime...',
-    add_movie_from_tmdb: 'Add from TMDb',
-    film_not_found_prompt:'Can\'t find what you are looking for on CineChroma?',
+    add_movie_from_tmdb: 'Suggest it →',
+    film_not_found_prompt:'Not on CineChroma yet?',
     film_added_success:  'Title added successfully!',
     tmdb_direct_import:  'TMDB IMPORT',
     refresh_data_hint:   'Recommended refresh: recent release or missing financials',
@@ -488,7 +495,14 @@ const I18N = {
     dropzone_subtext:    'JPG, PNG, WEBP — 100% local analysis',
     extracting_colors:   'Extracting colors',
     add_movie_extracting:'Downloading posters and extracting palettes...',
-    add_btn_text:        'Add',
+    add_btn_text:        'Suggest',
+    propose_login: 'Sign in to suggest a title.',
+    propose_login_btn: 'Sign in',
+    propose_ok: 'Suggestion sent, thank you! It will be reviewed before being added.',
+    propose_sent: 'Suggested',
+    propose_already: 'Already suggested',
+    propose_limit: 'Limit reached: 10 suggestions a day.',
+    propose_error: 'The suggestion could not be sent. Please try again.',
     add_already_present: 'Already on CineChroma',
     season_poster_no_save: 'Season posters cannot be saved',
     add_fav:             'Add to favourites',
@@ -683,12 +697,12 @@ const I18N = {
       legal_data_desc:     '映画とポスターのデータはTMDb (The Movie Database)の公開APIから提供されています。ポスターは各プロデューサーとスタジオの独占的な財産です。',
       legal_section_cookies:'個人データ',
       legal_cookies_desc:  'サードパーティのトラッキングクッキーは使用されていません。お気に入りやコレクションは、ブラウザ(localStorage)にローカルにのみ保存されます。',
-      nav_add_movie:       '作品を追加',
-      add_movie_title:     '作品を追加',
-      add_movie_desc:      '映画、ドラマ、アニメをTMDbで検索し、パレットを抽出して即座に追加します。',
+      nav_add_movie:       '作品を提案',
+      add_movie_title:     '作品を提案',
+      add_movie_desc:      'TMDbで探して送信してください。提案はすべて確認してから追加されます。',
       add_movie_placeholder:'映画・ドラマ・アニメのタイトル...',
-      add_movie_from_tmdb: 'TMDbから追加',
-      film_not_found_prompt:'探している作品はまだCineChromaにありませんか？',
+      add_movie_from_tmdb: '提案する →',
+      film_not_found_prompt:'まだCineChromaにありませんか？',
       film_added_success:  '作品が正常に追加されました！',
       tmdb_direct_import:  'TMDBインポート',
       refresh_data_hint:   '推奨される更新：最近の公開作品または未完全な財務データ',
@@ -708,7 +722,14 @@ const I18N = {
       dropzone_subtext:    'JPG、PNG、WEBP — 100%ローカル分析',
       extracting_colors:   '色を抽出中',
       add_movie_extracting:'ポスターをダウンロードしてパレットを抽出中...',
-      add_btn_text:        '追加',
+      add_btn_text:        '提案',
+      propose_login: '作品を提案するにはログインしてください。',
+      propose_login_btn: 'ログイン',
+      propose_ok: '提案を送信しました。確認後に追加されます。',
+      propose_sent: '提案済み',
+      propose_already: '提案済み',
+      propose_limit: '上限に達しました（1日10件まで）。',
+      propose_error: '提案を送信できませんでした。もう一度お試しください。',
       add_already_present: 'CineChroma に登録済み',
       season_poster_no_save: 'シーズンのポスターは保存できません',
       add_fav:             'お気に入りに追加',
@@ -5357,6 +5378,18 @@ function openAddMovieModal(initialQuery = '') {
   if (dom.addMovieLoading) dom.addMovieLoading.hidden = true;
   if (dom.addMovieResults) dom.addMovieResults.innerHTML = '';
 
+  // Proposer demande un compte : la proposition est rattachée à son auteur.
+  const connecte = !!state.user;
+  dom.addMovieModal.querySelector('.add-movie-search-wrap')?.toggleAttribute('hidden', !connecte);
+  if (!connecte) {
+    dom.addMovieResults.innerHTML = `
+      <div class="add-movie-login">
+        <p>${t('propose_login')}</p>
+        <a href="profile.html" class="add-movie-login-btn">${t('propose_login_btn')}</a>
+      </div>`;
+    return;
+  }
+
   if (dom.addMovieInput) {
     dom.addMovieInput.value = initialQuery;
     setTimeout(() => dom.addMovieInput.focus(), 150);
@@ -5438,7 +5471,8 @@ async function searchTmdbMoviesToAdd() {
       }
     }
 
-    renderAddMovieResults(results, await oeuvresDejaPresentes(results));
+    const [presentes, proposees] = await Promise.all([oeuvresDejaPresentes(results), oeuvresDejaProposees(results)]);
+    renderAddMovieResults(results, presentes, proposees);
   } catch (err) {
     console.error('Erreur recherche TMDb :', err);
     dom.addMovieResults.innerHTML = `
@@ -5466,7 +5500,14 @@ async function oeuvresDejaPresentes(results) {
   return presentes;
 }
 
-function renderAddMovieResults(results, presentes = new Set()) {
+// Œuvres de la liste déjà proposées et en attente de décision (clés « movie:123 »)
+async function oeuvresDejaProposees(results) {
+  const ids = [...new Set((results || []).map(r => Number(r.id)).filter(Number.isFinite))];
+  if (!ids.length || !window.CCAuth) return new Set();
+  try { return new Set(await CCAuth.propositionsOuvertes(ids)); } catch (_) { return new Set(); }
+}
+
+function renderAddMovieResults(results, presentes = new Set(), proposees = new Set()) {
   if (!dom.addMovieResults) return;
   dom.addMovieResults.innerHTML = '';
 
@@ -5492,319 +5533,62 @@ function renderAddMovieResults(results, presentes = new Set()) {
       : null;
     const voteAvg = itemData.vote_average || itemData.note_moyenne;
     const formatLabel = itemData.format === 'anime' ? 'Animé' : (itemData.media_type === 'tv' ? 'Série' : 'Film');
-    const dejaLa = presentes.has(`${itemData.media_type === 'tv' ? 'tv' : 'movie'}:${itemData.id}`);
-    if (dejaLa) item.classList.add('is-present');
+    const typeMedia = itemData.media_type === 'tv' ? 'tv' : 'movie';
+    const dejaLa = presentes.has(`${typeMedia}:${itemData.id}`);
+    const dejaProposee = !dejaLa && proposees.has(`${typeMedia}:${itemData.id}`);
+    if (dejaLa || dejaProposee) item.classList.add('is-present');
 
     item.innerHTML = `
       ${posterUrl
-        ? `<img src="${posterUrl}" class="add-movie-poster-thumb" alt="${displayTitle}" loading="lazy" />`
+        ? `<img src="${esc(posterUrl)}" class="add-movie-poster-thumb" alt="" loading="lazy" />`
         : `<div class="add-movie-poster-placeholder"><span>N/A</span></div>`
       }
       <div class="add-movie-result-info">
-        <span class="add-movie-result-title">${displayTitle}</span>
+        <span class="add-movie-result-title">${esc(displayTitle)}</span>
         <div class="add-movie-result-meta">
           <span class="add-movie-result-type-tag">${formatLabel}</span>
-          <span>${year}</span>
-          ${origTitle && origTitle !== displayTitle ? `<span>· ${origTitle}</span>` : ''}
+          <span>${esc(year)}</span>
+          ${origTitle && origTitle !== displayTitle ? `<span>· ${esc(origTitle)}</span>` : ''}
           ${voteAvg ? `<span>· ${Number(voteAvg).toFixed(1)}/10</span>` : ''}
         </div>
       </div>
-      ${dejaLa
-        ? `<span class="add-movie-result-present">${t('add_already_present')}</span>`
-        : `<button class="add-movie-result-action" title="${t('tmdb_search_action_title')}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
-          <path d="M12 5v14M5 12h14"/>
-        </svg>
-        <span>${t('add_btn_text')}</span>
-      </button>`}
+      ${dejaLa || dejaProposee
+        ? `<span class="add-movie-result-present">${t(dejaLa ? 'add_already_present' : 'propose_already')}</span>`
+        : `<button type="button" class="add-movie-result-action">${t('add_btn_text')}</button>`}
     `;
 
-    item.addEventListener('click', () => {
+    let envoi = false;
+    item.addEventListener('click', async () => {
       if (dejaLa) { showToast(t('add_already_toast')); return; }
-      importTmdbMovie(itemData.id, {
-        media_type: itemData.media_type || (itemData.format === 'serie' || itemData.format === 'anime' ? 'tv' : 'movie'),
-        format: itemData.format,
-        titre: displayTitle,
-        titre_original: origTitle
-      });
+      if (dejaProposee || envoi || item.classList.contains('is-present')) return;
+      envoi = true;
+      item.classList.add('is-sending');
+      let rep = null;
+      try {
+        rep = await CCAuth.proposerOeuvre({
+          id: Number(itemData.id), type: typeMedia, titre: displayTitle,
+          annee: /^\d{4}$/.test(year) ? year : '',
+          affiche: /^\/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$/.test(posterPath || '') ? posterPath : '',
+        });
+      } catch (err) {
+        console.warn('[CineChroma] proposition', err);
+      }
+      item.classList.remove('is-sending');
+      envoi = false;
+      const fin = libelle => {
+        item.classList.add('is-present');
+        item.querySelector('.add-movie-result-action')?.replaceWith(Object.assign(document.createElement('span'),
+          { className: 'add-movie-result-present', textContent: libelle }));
+      };
+      if (rep === 'ok') { fin(t('propose_sent')); showToast(t('propose_ok')); }
+      else if (rep === 'deja_presente') { fin(t('add_already_present')); showToast(t('add_already_toast')); }
+      else if (rep === 'deja_proposee') { fin(t('propose_already')); }
+      else if (rep === 'limite') showToast(t('propose_limit'));
+      else showToast(t('propose_error'));
     });
 
     dom.addMovieResults.appendChild(item);
   });
-}
-
-async function importTmdbMovie(tmdbId, basicInfo = {}) {
-  if (!dom.addMovieLoading) return;
-  // Garde-fou : jamais deux fois la même œuvre (même id TMDb, même type)
-  const typeVise = basicInfo.media_type || (basicInfo.format === 'serie' || basicInfo.format === 'anime' ? 'tv' : 'movie');
-  if ((await oeuvresDejaPresentes([{ id: tmdbId, media_type: typeVise }])).size) {
-    showToast(t('add_already_toast'));
-    return;
-  }
-  dom.addMovieLoading.hidden = false;
-  if (dom.addMovieResults) dom.addMovieResults.innerHTML = '';
-  if (dom.addMovieLoadingMsg) {
-    dom.addMovieLoadingMsg.textContent = t('add_movie_extracting');
-  }
-
-  const mediaType = basicInfo.media_type || (basicInfo.format === 'serie' || basicInfo.format === 'anime' ? 'tv' : 'movie');
-  const TMDB_BEARER = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyZDY4ZDgwMDBlMjNjY2E1Mzc4NDAxYmY5MDA0ZTg4NCIsIm5iZiI6MTc4NDU3ODY2MS45ODg5OTk4LCJzdWIiOiI2YTVlODI2NTFhODNiZTIyYWM0ZjYyN2QiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.fxMEYiohV7Ot3AuR1R5GxoMMROYjZmAUp1RMUJN_1Sg";
-
-  try {
-    let finalFilmObj = null;
-
-    // 1. Try Python backend API (persists directly to films_part3.json)
-    try {
-      if (dom.addMovieLoadingMsg) dom.addMovieLoadingMsg.textContent = 'Traitement par le pipeline K-Means (LAB)...';
-      const srvRes = await fetch('/api/add-film', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: tmdbId, media_type: mediaType })
-      });
-      if (srvRes.ok) {
-        const srvData = await srvRes.json();
-        if (srvData.success && srvData.film) {
-          finalFilmObj = srvData.film;
-        }
-      }
-    } catch (_) {}
-
-    // 2. Client-side fallback if server not reachable
-    if (!finalFilmObj) {
-      if (dom.addMovieLoadingMsg) dom.addMovieLoadingMsg.textContent = 'Récupération des métadonnées multilingues TMDb...';
-      const endpoint = mediaType === 'tv' ? 'tv' : 'movie';
-
-      const [resFr, resEn, resJa, resImages] = await Promise.all([
-        fetch(`https://api.themoviedb.org/3/${endpoint}/${tmdbId}?language=fr-FR&append_to_response=credits,content_ratings,release_dates`, {
-          headers: { Authorization: `Bearer ${TMDB_BEARER}`, accept: 'application/json' }
-        }),
-        fetch(`https://api.themoviedb.org/3/${endpoint}/${tmdbId}?language=en-US`, {
-          headers: { Authorization: `Bearer ${TMDB_BEARER}`, accept: 'application/json' }
-        }).catch(() => null),
-        fetch(`https://api.themoviedb.org/3/${endpoint}/${tmdbId}?language=ja-JP`, {
-          headers: { Authorization: `Bearer ${TMDB_BEARER}`, accept: 'application/json' }
-        }).catch(() => null),
-        fetch(`https://api.themoviedb.org/3/${endpoint}/${tmdbId}/images`, {
-          headers: { Authorization: `Bearer ${TMDB_BEARER}`, accept: 'application/json' }
-        }).catch(() => null)
-      ]);
-
-      if (!resFr.ok) throw new Error("Impossible de charger les détails de l'œuvre sur TMDb.");
-      const dataFr = await resFr.json();
-      const dataEn = resEn && resEn.ok ? await resEn.json() : null;
-      const dataJa = resJa && resJa.ok ? await resJa.json() : null;
-      const dataImages = resImages && resImages.ok ? await resImages.json() : null;
-      const origLang = (dataFr.original_language || 'en').toLowerCase();
-
-      // Director / Creator
-      let director = '';
-      if (mediaType === 'tv') {
-        if (Array.isArray(dataFr.created_by) && dataFr.created_by.length) {
-          director = dataFr.created_by.map(c => c.name).join(', ');
-        } else if (dataFr.credits && Array.isArray(dataFr.credits.crew)) {
-          const showrunners = dataFr.credits.crew.filter(c => c.job === 'Executive Producer' || c.job === 'Director');
-          if (showrunners.length) director = showrunners[0].name;
-        }
-      } else {
-        if (dataFr.credits && Array.isArray(dataFr.credits.crew)) {
-          const dObj = dataFr.credits.crew.find(c => c.job === 'Director');
-          if (dObj) director = dObj.name;
-        }
-      }
-
-      // Format detection (film / serie / anime)
-      const genresList = (dataFr.genres || []).map(g => g.name);
-      const isAnimation = genresList.some(g => /animation/i.test(g));
-      let determinedFormat = 'film';
-      if (mediaType === 'tv') {
-        determinedFormat = (isAnimation && (origLang === 'ja' || (dataFr.origin_country || []).includes('JP'))) ? 'anime' : 'serie';
-      } else if (isAnimation && origLang === 'ja') {
-        determinedFormat = 'anime';
-      }
-
-      // Certifications
-      const certs = { France: '', USA: '' };
-      if (mediaType === 'tv' && dataFr.content_ratings && dataFr.content_ratings.results) {
-        const frRel = dataFr.content_ratings.results.find(r => r.iso_3166_1 === 'FR');
-        if (frRel) certs.France = frRel.rating || '';
-        const usRel = dataFr.content_ratings.results.find(r => r.iso_3166_1 === 'US');
-        if (usRel) certs.USA = usRel.rating || '';
-      } else if (dataFr.release_dates && dataFr.release_dates.results) {
-        const frRel = dataFr.release_dates.results.find(r => r.iso_3166_1 === 'FR');
-        if (frRel && frRel.release_dates && frRel.release_dates.length) certs.France = frRel.release_dates[0].certification || '';
-        const usRel = dataFr.release_dates.results.find(r => r.iso_3166_1 === 'US');
-        if (usRel && usRel.release_dates && usRel.release_dates.length) certs.USA = usRel.release_dates[0].certification || '';
-      }
-
-      // Posters extraction
-      const rawPosters = (dataImages && dataImages.posters) || (dataFr.images && dataFr.images.posters) || [];
-      const affiches = [];
-
-      function isOrigMatch(langCode, oLang) {
-        if (!langCode) return false;
-        langCode = langCode.toLowerCase();
-        oLang = (oLang || '').toLowerCase();
-        if (['zh', 'cn'].includes(oLang) && ['zh', 'cn'].includes(langCode)) return true;
-        return langCode === oLang;
-      }
-
-      const textlessList = rawPosters.filter(p => !p.iso_639_1);
-      const origList = rawPosters.filter(p => isOrigMatch(p.iso_639_1, origLang));
-      const worldCandidates = rawPosters.filter(p => p.iso_639_1 && !isOrigMatch(p.iso_639_1, origLang));
-
-      const selectedPosters = [];
-      textlessList.slice(0, 3).forEach(p => selectedPosters.push({ ...p, type: 'textless', categorie: 'textless' }));
-      origList.slice(0, 3).forEach(p => selectedPosters.push({ ...p, type: 'origine', categorie: 'origine' }));
-
-      const selectedWorldLangs = new Set();
-      const seenWorldPaths = new Set();
-      for (const p of worldCandidates) {
-        const lang = (p.iso_639_1 || '').toLowerCase();
-        if (!lang || selectedWorldLangs.has(lang) || seenWorldPaths.has(p.file_path)) continue;
-        selectedPosters.push({ ...p, type: 'monde', categorie: 'monde' });
-        selectedWorldLangs.add(lang);
-        seenWorldPaths.add(p.file_path);
-        if (selectedWorldLangs.size === 3) break;
-      }
-      if (selectedWorldLangs.size < 3) {
-        for (const p of worldCandidates) {
-          if (!seenWorldPaths.has(p.file_path)) {
-            selectedPosters.push({ ...p, type: 'monde', categorie: 'monde' });
-            seenWorldPaths.add(p.file_path);
-            if (selectedPosters.filter(x => x.type === 'monde').length === 3) break;
-          }
-        }
-      }
-
-      if (selectedPosters.length === 0 && dataFr.poster_path) {
-        selectedPosters.push({ file_path: dataFr.poster_path, type: 'origine', categorie: 'origine' });
-      }
-
-      if (dom.addMovieLoadingMsg) dom.addMovieLoadingMsg.textContent = 'Extraction des palettes chromatiques (Canvas 2D)...';
-
-      for (const p of selectedPosters) {
-        const imgUrl = `https://image.tmdb.org/t/p/w500${p.file_path}`;
-        const palette = await extractPaletteFromPosterUrl(imgUrl);
-        affiches.push({
-          affiche_w500: imgUrl,
-          affiche_original: `https://image.tmdb.org/t/p/original${p.file_path}`,
-          palette: palette,
-          palette_brute: palette,
-          type: p.type || 'monde',
-          iso_639_1: p.iso_639_1 || null
-        });
-      }
-
-      // Saisons pour séries/animés
-      const saisonsList = [];
-      if (mediaType === 'tv' && Array.isArray(dataFr.seasons)) {
-        for (const s of dataFr.seasons) {
-          if (s.poster_path) {
-            const sImgUrl = `https://image.tmdb.org/t/p/w500${s.poster_path}`;
-            saisonsList.push({
-              numero_saison: s.season_number,
-              nom: s.name,
-              affiche_w500: sImgUrl,
-              affiche_original: `https://image.tmdb.org/t/p/original${s.poster_path}`,
-              nb_episodes: s.episode_count || 0
-            });
-          }
-        }
-      }
-
-      finalFilmObj = {
-        id: dataFr.id,
-        tmdb_id: dataFr.id,
-        type_media: determinedFormat,
-        format: determinedFormat,
-        titre: dataFr.title || dataFr.name || '',
-        titre_original: dataFr.original_title || dataFr.original_name || '',
-        titre_en: dataEn ? (dataEn.title || dataEn.name || '') : '',
-        titre_ja: dataJa ? (dataJa.title || dataJa.name || '') : '',
-        realisateur: director,
-        createur: director,
-        date_sortie: dataFr.release_date || dataFr.first_air_date || '',
-        duree_minutes: dataFr.runtime || (dataFr.episode_run_time && dataFr.episode_run_time[0]) || 0,
-        nombre_saisons: dataFr.number_of_seasons || 0,
-        nombre_episodes: dataFr.number_of_episodes || 0,
-        diffuseur: (dataFr.networks && dataFr.networks[0] && dataFr.networks[0].name) || '',
-        statut: dataFr.status || '',
-        genres: genresList,
-        langue_origine: dataFr.original_language || '',
-        note_moyenne: dataFr.vote_average || 0,
-        vote_count: dataFr.vote_count || 0,
-        popularite: dataFr.popularity || 0,
-        budget: dataFr.budget || 0,
-        recette: dataFr.revenue || 0,
-        resume: dataFr.overview || '',
-        certifications: certs,
-        affiches: affiches,
-        affiches_globales: affiches,
-        saisons: saisonsList
-      };
-
-      // Save to localStorage for persistence across sessions
-      try {
-        finalFilmObj = normalizeFilmObject(finalFilmObj);
-        const localList = JSON.parse(localStorage.getItem('cinechroma_custom_films') || '[]');
-        const existingLocalIdx = localList.findIndex(f => f.id === finalFilmObj.id && (f.type_media || 'film') === (finalFilmObj.type_media || 'film'));
-        if (existingLocalIdx >= 0) localList[existingLocalIdx] = finalFilmObj;
-        else localList.unshift(finalFilmObj);
-        localStorage.setItem('cinechroma_custom_films', JSON.stringify(localList));
-      } catch (_) {}
-    }
-
-    // Ensure film object is fully normalized
-    finalFilmObj = normalizeFilmObject(finalFilmObj);
-
-    // Insert into runtime state
-    const existingStateIdx = state.allFilms.findIndex(f => getFilmId(f) === getFilmId(finalFilmObj));
-    if (existingStateIdx >= 0) {
-      state.allFilms[existingStateIdx] = finalFilmObj;
-    } else {
-      state.allFilms.unshift(finalFilmObj);
-    }
-
-    // Clear search and reset filters so the newly added film appears right at the top
-    state.searchQuery = '';
-    if (dom.searchInput) dom.searchInput.value = '';
-    if (dom.searchClear) dom.searchClear.hidden = true;
-    state.activeColors = [];
-    state.activeGenres.clear();
-    state.activeLanguages.clear();
-    state.sort = (finalFilmObj.date_sortie || '') > aujourdhui() ? 'upcoming' : 'recent';
-
-    closeAddMovieModal();
-    applyFiltersAndRender();
-    updateURL();
-
-    const voteCount = finalFilmObj.vote_count || 0;
-    const isQualityApproved = voteCount >= 50 && !finalFilmObj.adult && ((finalFilmObj.affiches_globales || []).length > 0 || (finalFilmObj.affiches || []).length > 0);
-    const mediaName = finalFilmObj.type_media === 'anime' ? 'Animé' : (finalFilmObj.type_media === 'serie' ? 'Série' : 'Film');
-
-    if (isQualityApproved) {
-      showToast(`🎬 ${mediaName} "${finalFilmObj.titre || finalFilmObj.titre_original}" ajouté ! Éligible à la base globale.`);
-    } else {
-      showToast(`🎬 ${mediaName} "${finalFilmObj.titre || finalFilmObj.titre_original}" ajouté à votre galerie locale.`);
-    }
-
-    // Open detail modal immediately
-    setTimeout(() => {
-      openModal(finalFilmObj, 0);
-    }, 300);
-
-  } catch (err) {
-    console.error('Erreur import film TMDb :', err);
-    if (dom.addMovieLoading) dom.addMovieLoading.hidden = true;
-    if (dom.addMovieResults) {
-      dom.addMovieResults.innerHTML = `
-        <div class="add-movie-empty-msg">
-          ❌ Erreur lors de l'ajout : ${err.message}
-        </div>
-      `;
-    }
-    showToast(`Erreur : ${err.message}`);
-  }
 }
 
 // Palette d'une affiche de saison (absente des JSON), calculée une fois puis gardée.

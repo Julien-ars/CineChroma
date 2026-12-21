@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=3.17.0" />
+  <link rel="stylesheet" href="./style.css?v=3.18.0" />
   <!-- Three.js & OrbitControls for Chromatic Cloud -->
 </head>
 <body>
@@ -116,6 +116,7 @@
           </div>
         </div>
         <div class="pf-actions">
+          <a id="btn-admin" class="pf-btn" href="admin.html" hidden>Propositions</a>
           <button id="btn-edit-profile" class="pf-btn" data-i18n="profile_settings">Paramètres du compte</button>
           <button id="btn-logout" class="pf-btn pf-btn--ghost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
@@ -266,7 +267,7 @@
             <line x1="12" y1="8" x2="12" y2="16"></line>
             <line x1="8" y1="12" x2="16" y2="12"></line>
           </svg>
-          <span data-i18n="nav_add_movie">Ajouter un film</span>
+          <span data-i18n="nav_add_movie">Proposer une œuvre</span>
         </a>
         <a href="./profile.html" id="nav-link-profile" class="nav-menu-link nav-menu-link--active">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -597,9 +598,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts -->
-  <script src="./auth.js?v=1.0.0"></script>
-  <script src="./pages.js?v=2.6"></script>
+  <script src="./auth.js?v=1.1.0"></script>
+  <script src="./pages.js?v=2.7"></script>
   <script src="./poster-guard.js?v=1.0.0"></script>
-  <script src="./profile.js?v=1.5.1"></script>
+  <script src="./profile.js?v=1.5.2"></script>
 </body>
 </html>

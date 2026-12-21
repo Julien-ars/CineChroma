@@ -13081,15 +13081,37 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 .add-movie-result-present { flex-shrink: 0; font-size: .74rem; color: var(--text-3); white-space: nowrap; }
 .add-movie-spinner { border-color: var(--border-mid) !important; border-top-color: var(--text-1) !important; }
 
-/* Bouton de l'état vide + « Réessayer » : plein, sobre */
-.btn-primary-pill, #empty-add-movie-btn,
-[data-theme="light"] .btn-primary-pill, [data-theme="light"] #empty-add-movie-btn {
+/* État vide : simple lien texte « Proposez-la → » */
+.empty-add-movie-prompt { font-size: .9rem; color: var(--text-2); margin: 0; }
+#empty-add-movie-btn, [data-theme="light"] #empty-add-movie-btn {
+  all: unset; cursor: pointer; color: var(--text-1); font-weight: 600;
+  border-bottom: 1px solid var(--border-strong); padding-bottom: 1px; margin-left: 4px;
+  transition: border-color .15s ease;
+}
+#empty-add-movie-btn:hover { border-color: var(--text-1); }
+#empty-add-movie-btn:focus-visible { outline: 2px solid var(--text-1); outline-offset: 3px; }
+
+/* « Réessayer » : plein, sobre */
+.btn-primary-pill,
+[data-theme="light"] .btn-primary-pill {
   background: var(--accent) !important; color: var(--accent-inverse) !important;
   border: none !important; box-shadow: none !important; padding: 10px 22px !important;
 }
-.btn-primary-pill svg, #empty-add-movie-btn svg { stroke: currentColor !important; }
-.btn-primary-pill:hover, #empty-add-movie-btn:hover,
-[data-theme="light"] .btn-primary-pill:hover, [data-theme="light"] #empty-add-movie-btn:hover { transform: none !important; box-shadow: none !important; opacity: .85; }
+.btn-primary-pill svg { stroke: currentColor !important; }
+.btn-primary-pill:hover,
+[data-theme="light"] .btn-primary-pill:hover { transform: none !important; box-shadow: none !important; opacity: .85; }
+
+/* Fenêtre « Proposer une œuvre » : connexion, envoi en cours */
+.add-movie-search-wrap[hidden] { display: none !important; }
+.add-movie-login { padding: 8px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.add-movie-login p { margin: 0; color: var(--text-2); font-size: .9rem; }
+.add-movie-login-btn {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 18px; border-radius: var(--radius-pill);
+  background: var(--accent); color: var(--accent-inverse); font-weight: 600; font-size: .85rem; text-decoration: none;
+}
+.add-movie-login-btn:hover { opacity: .85; }
+.add-movie-result-action { padding: 6px 14px !important; font-size: .8rem !important; font-weight: 600 !important; font-family: inherit; cursor: pointer; }
+.add-movie-result-item.is-sending { opacity: .55; pointer-events: none; }
 
 /* Lien du menu : comme les autres entrées */
 #nav-link-add-movie, #nav-link-add-movie svg,
@@ -13098,3 +13120,43 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 
 /* Fiche : J'aime / Enregistrer indisponibles sur une affiche de saison */
 #film-modal .modal-action-btn-circle:disabled { opacity: .3; cursor: not-allowed; }
+
+/* ============================================================
+   ADMINISTRATION — propositions d'œuvres (admin.html)
+============================================================ */
+.adm-main { max-width: 880px; margin: 0 auto; padding: calc(var(--header-h) + 32px) 24px 80px; }
+.adm-message { color: var(--text-2); font-size: .95rem; }
+.adm-message a, .adm-intro a { color: var(--text-1); border-bottom: 1px solid var(--border-strong); text-decoration: none; }
+.adm-tete { margin-bottom: 36px; }
+.adm-kicker { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+.adm-h1 {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-weight: 500; font-size: 2.4rem; letter-spacing: -0.01em; margin: 6px 0 10px; color: var(--text-1);
+}
+.adm-intro { color: var(--text-2); font-size: .92rem; line-height: 1.6; max-width: 62ch; margin: 0; }
+.adm-section { margin-top: 34px; }
+.adm-h2 { font-size: 1rem; font-weight: 700; margin: 0 0 6px; color: var(--text-1); }
+.adm-h2 span { color: var(--text-3); font-weight: 500; margin-left: 6px; }
+.adm-note { color: var(--text-3); font-size: .82rem; margin: 0 0 10px; }
+.adm-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.adm-ligne { display: grid; grid-template-columns: 46px 1fr auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); transition: opacity .15s; }
+.adm-ligne.is-busy { opacity: .45; pointer-events: none; }
+.adm-affiche img, .adm-sans-affiche { display: block; width: 46px; height: 69px; object-fit: cover; border-radius: 3px; background: var(--bg-surface); }
+.adm-infos { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.adm-titre { color: var(--text-1); font-weight: 600; text-decoration: none; }
+.adm-titre:hover { text-decoration: underline; }
+.adm-meta { color: var(--text-3); font-size: .8rem; }
+.adm-actions { display: flex; gap: 8px; }
+.adm-btn {
+  font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; height: 34px; padding: 0 16px;
+  border-radius: var(--radius-pill); border: 1px solid var(--border-mid); background: none; color: var(--text-1);
+}
+.adm-btn:hover { border-color: var(--text-1); }
+.adm-btn--plein { background: var(--accent); color: var(--accent-inverse); border-color: var(--accent); }
+.adm-btn--plein:hover { opacity: .85; }
+.adm-etat { font-size: .78rem; color: var(--text-3); }
+.adm-etat--ajoutee { color: var(--text-1); }
+@media (max-width: 600px) {
+  .adm-ligne { grid-template-columns: 46px 1fr; }
+  .adm-actions { grid-column: 2; }
+}
