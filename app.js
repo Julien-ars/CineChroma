@@ -1443,7 +1443,6 @@ async function loadData() {
     state.remote = new URLSearchParams(location.search).get('source') !== 'fichiers';
     if (state.remote) {
       updateSplash(40, t('splash_db'));
-      await loadCustomFilms();
     } else {
       await loadLocalData();
     }
@@ -1495,16 +1494,6 @@ async function loadLocalData() {
     films = films.concat(partFilms);
   }
   
-  // Merge custom films saved locally (client additions)
-  try {
-    const customFilms = JSON.parse(localStorage.getItem('cinechroma_custom_films') || '[]');
-    if (Array.isArray(customFilms) && customFilms.length > 0) {
-      const existingIds = new Set(films.map(f => getFilmId(f)));
-      const uniqueCustom = customFilms.filter(cf => !existingIds.has(getFilmId(cf)));
-      films = uniqueCustom.concat(films);
-    }
-  } catch (_) {}
-
   // Apply live TMDb refresh overrides saved locally
   applyFilmOverrides(films);
 
@@ -1641,7 +1630,7 @@ async function runRemoteSearch(seq) {
   try {
     const data = await supabaseRpc('recherche', remoteParams(CONFIG.PAGE_SIZE, 0), { signal: ctrl.signal });
     if (seq !== _searchSeq) return;
-    const local = sortFilms(filterFilms(state.allFilms), state.sort); // films ajoutés par l'utilisateur
+    const local = sortFilms(filterFilms(state.allFilms), state.sort); // vide en mode en ligne
     state.sorted = local;
     state.total = data.total + local.length; // avant addRemotePage, qui complète ce même tableau
     state.remoteOffset = 0;
@@ -1678,21 +1667,9 @@ async function switchToLocalData() {
   }
 }
 
-// Films ajoutés depuis ce navigateur et absents de la base en ligne
-async function loadCustomFilms() {
-  const custom = safeGetJSON('cinechroma_custom_films', []);
-  if (!Array.isArray(custom) || !custom.length) return;
-  const films = custom.map(normalizeFilmObject);
-  try {
-    const ids = films.map(f => Number(f.id)).filter(Number.isFinite);
-    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/oeuvres?select=id,type_media&id=in.(${ids.join(',')})`,
-      { headers: { apikey: CONFIG.SUPABASE_KEY } });
-    const known = new Set((res.ok ? await res.json() : []).map(filmKey));
-    state.allFilms = films.filter(f => !known.has(filmKey(f)));
-  } catch (_) {
-    state.allFilms = films;
-  }
-}
+// Ancien bouton « Ajouter une œuvre » : il enregistrait l'œuvre dans ce navigateur seulement,
+// et elle passait toujours en tête des résultats. Remplacé par les propositions : on efface.
+try { localStorage.removeItem('cinechroma_custom_films'); } catch (_) {}
 
 async function loadRemoteLists() {
   try {
@@ -5562,7 +5539,7 @@ async function searchTmdbMoviesToAdd() {
 }
 
 // Œuvres de la liste TMDb déjà dans la base (clé « movie:123 ») : base en ligne
-// + œuvres chargées dans la page (mode fichiers, ajouts locaux).
+// + œuvres chargées dans la page (mode fichiers).
 async function oeuvresDejaPresentes(results) {
   const cle = r => `${r.media_type === 'tv' ? 'tv' : 'movie'}:${r.id}`;
   const presentes = new Set();
