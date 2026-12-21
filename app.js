@@ -2164,6 +2164,25 @@ function renderModalActiveColorsRow() {
         slot.classList.add('is-preview');
         slot.style.setProperty('--preview', state.pickerHex);
       }
+      // la première case libre porte un « + » : ajouter une couleur
+      if (i === shown.length) {
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'cc-slot-plus';
+        plus.setAttribute('aria-label', t('picker_add'));
+        plus.title = t('picker_add');
+        plus.textContent = '+';
+        plus.addEventListener('click', () => {
+          if (!pending && !state.editingColorHex && draft.includes(state.pickerHex)) {
+            // la couleur réglée est déjà dans la palette : en proposer une nouvelle
+            setPickerColorFromHex(nextStarterColor());
+            renderModalActiveColorsRow();
+          } else {
+            dom.pickerAddColorBtn.click();
+          }
+        });
+        slot.appendChild(plus);
+      }
       strip.appendChild(slot);
       continue;
     }

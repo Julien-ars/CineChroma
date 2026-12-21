@@ -13216,3 +13216,15 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
   height: auto; padding: 4px 0; border-bottom: 1px solid var(--text-1); font-size: .85rem;
 }
 #add-movie-modal .add-movie-login-btn::after { content: ' →'; }
+
+/* « + » dans la première case libre de la palette du sélecteur */
+#cosmos-color-modal .cc-slot-plus {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; padding: 0; cursor: pointer;
+  font-size: 1.9rem; font-weight: 200; line-height: 1; color: var(--text-3);
+  transition: color .15s ease;
+}
+#cosmos-color-modal .cc-slot-plus:hover,
+#cosmos-color-modal .cc-slot-plus:focus-visible { color: var(--text-1); }
+#cosmos-color-modal .cc-slot-plus:focus-visible { outline: 1px solid var(--text-1); outline-offset: -4px; }
