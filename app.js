@@ -165,6 +165,7 @@ const I18N = {
     picker_replace:      'Remplacer',
     picker_added:        'Déjà ajoutée',
     picker_add:          'Ajouter à la palette',
+    picker_add_another:  '+ Ajouter une autre couleur',
     picker_apply:        'Voir les affiches',
     picker_apply_none:   'Retirer les couleurs',
     color_removed:       'Couleur retirée',
@@ -391,6 +392,7 @@ const I18N = {
     picker_replace:      'Replace',
     picker_added:        'Already added',
     picker_add:          'Add to palette',
+    picker_add_another:  '+ Add another color',
     picker_apply:        'Show posters',
     picker_apply_none:   'Clear colors',
     color_removed:       'Color removed',
@@ -616,6 +618,7 @@ const I18N = {
       picker_replace:      '置き換え',
       picker_added:        '追加済み',
       picker_add:          'パレットに追加',
+      picker_add_another:  '+ 別の色を追加',
       picker_apply:        'ポスターを表示',
       picker_apply_none:   '色をクリア',
       color_removed:       '色が削除されました',
@@ -840,6 +843,7 @@ const state = {
   pickerSat:       1,
   pickerVal:       1,
   pickerHex:       '#FF0000',
+  pickerTouched:   false,   // la couleur en cours de réglage a été touchée : elle compte sans validation
   editingColorHex: null,
   remote:          false, // true = données en ligne (Supabase), false = films_part*.json
   remoteReady:     false,
@@ -1961,6 +1965,7 @@ function setupCosmosColorPicker() {
     dom.picker2dCursor.style.left = `${x * 100}%`;
     dom.picker2dCursor.style.top  = `${y * 100}%`;
 
+    state.pickerTouched = true;
     updatePickerColorOutputs();
   }
 
@@ -1995,6 +2000,7 @@ function setupCosmosColorPicker() {
   dom.pickerHueSlider.addEventListener('input', e => {
     state.pickerHue = parseInt(e.target.value, 10);
     dom.picker2dBg.style.background = `hsl(${state.pickerHue}, 100%, 50%)`;
+    state.pickerTouched = true;
     updatePickerColorOutputs();
   });
 
@@ -2002,27 +2008,24 @@ function setupCosmosColorPicker() {
     let hex = dom.pickerHexInput.value.trim();
     if (!hex.startsWith('#')) hex = `#${hex}`;
     if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+      state.pickerTouched = true;
       setPickerColorFromHex(hex);
     }
   });
 
   // Ajouter (ou remplacer) la couleur précise dans le brouillon
+  // La couleur réglée est fixée dans la palette, puis le réglage repart sur une nouvelle couleur
   dom.pickerAddColorBtn.addEventListener('click', () => {
-    const hex = state.pickerHex;
-    const draft = state.pickerDraft;
-    if (state.editingColorHex && draft.includes(state.editingColorHex)) {
-      draft[draft.indexOf(state.editingColorHex)] = hex;
-      state.editingColorHex = null;
-    } else if (!draft.includes(hex)) {
-      if (draft.length >= CONFIG.MAX_COLORS) { showToast(t('color_max')); return; }
-      draft.push(hex);
-    }
-    state.pickerDraft = [...new Set(draft)];
+    if (!state.editingColorHex && !state.pickerDraft.includes(state.pickerHex)
+        && state.pickerDraft.length >= CONFIG.MAX_COLORS) { showToast(t('color_max')); return; }
+    commitPickerColor(true);
+    if (state.pickerDraft.length < CONFIG.MAX_COLORS) setPickerColorFromHex(nextStarterColor());
     renderModalActiveColorsRow();
   });
 
   // Seule action qui modifie la recherche
   dom.pickerSearchBtn.addEventListener('click', () => {
+    commitPickerColor(false);
     const changed = state.pickerDraft.join() !== state.activeColors.join();
     state.activeColors = [...state.pickerDraft];
     if (state.activeColors.length > 0) {
@@ -2042,6 +2045,7 @@ function setupCosmosColorPicker() {
     dom.ccClearBtn.addEventListener('click', () => {
       state.pickerDraft = [];
       state.editingColorHex = null;
+      state.pickerTouched = false;
       renderModalActiveColorsRow();
     });
   }
@@ -2059,11 +2063,46 @@ function openColorModal(editHex) {
   state.pickerDraft = [...state.activeColors];
   state.editingColorHex = (typeof editHex === 'string' && state.activeColors.includes(editHex)) ? editHex : null;
   // Démarrer le réglage sur une couleur qui n'est pas encore dans la palette
-  const starters = ['#E50914', '#1D4ED8', '#FFD60A', '#2A9D8F', '#8B5CF6', '#E85D04'];
-  const initial = state.editingColorHex
-    || starters.find(h => !state.pickerDraft.includes(h)) || '#808080';
-  setPickerColorFromHex(initial);
+  state.pickerTouched = false;
+  setPickerColorFromHex(state.editingColorHex || nextStarterColor());
   renderModalActiveColorsRow();
+}
+
+// Couleur de départ du réglage : une couleur qui n'est pas encore dans la palette
+function nextStarterColor() {
+  const starters = ['#E50914', '#1D4ED8', '#FFD60A', '#2A9D8F', '#8B5CF6', '#E85D04'];
+  return starters.find(h => !state.pickerDraft.includes(h)) || '#808080';
+}
+
+// La couleur en cours de réglage, si l'utilisateur l'a touchée, compte sans bouton à valider :
+// elle remplace la couleur reprise, ou s'ajoute à la palette s'il reste une case.
+function pickerPendingColor() {
+  if (!state.pickerTouched) return null;
+  const hex = state.pickerHex;
+  const draft = state.pickerDraft;
+  if (state.editingColorHex && draft.includes(state.editingColorHex)) {
+    return hex === state.editingColorHex ? null : { hex, replace: state.editingColorHex };
+  }
+  if (draft.includes(hex) || draft.length >= CONFIG.MAX_COLORS) return null;
+  return { hex, replace: null };
+}
+
+// force : ajoute aussi une couleur non touchée (clic explicite sur « Ajouter »)
+function commitPickerColor(force) {
+  const draft = state.pickerDraft;
+  let p = pickerPendingColor();
+  if (!p && force) {
+    const hex = state.pickerHex;
+    if (state.editingColorHex && draft.includes(state.editingColorHex)) p = { hex, replace: state.editingColorHex };
+    else if (!draft.includes(hex) && draft.length < CONFIG.MAX_COLORS) p = { hex, replace: null };
+  }
+  if (p) {
+    if (p.replace) draft[draft.indexOf(p.replace)] = p.hex;
+    else draft.push(p.hex);
+  }
+  state.pickerDraft = [...new Set(draft)];
+  state.editingColorHex = null;
+  state.pickerTouched = false;
 }
 
 function closeColorModal() {
@@ -2106,15 +2145,22 @@ function renderModalActiveColorsRow() {
   const draft = state.pickerDraft;
   const strip = dom.modalActiveColorsRow;
   strip.innerHTML = '';
+  const pending = pickerPendingColor();
+  // ce qui sera cherché : la palette avec la couleur en cours de réglage
+  const shown = [...draft];
+  if (pending) {
+    if (pending.replace) shown[shown.indexOf(pending.replace)] = pending.hex;
+    else shown.push(pending.hex);
+  }
 
   // 5 cases, comme les palettes des affiches : couleurs choisies puis cases libres
   for (let i = 0; i < CONFIG.MAX_COLORS; i++) {
-    const hex = draft[i];
+    const hex = shown[i];
     const slot = document.createElement('div');
     if (!hex) {
       slot.className = 'cc-slot is-empty';
-      // la première case libre montre la couleur en cours de réglage
-      if (i === draft.length && !state.editingColorHex && !draft.includes(state.pickerHex)) {
+      // la première case libre montre (en filet) la couleur en cours de réglage, pas encore touchée
+      if (i === shown.length && !pending && !state.editingColorHex && !draft.includes(state.pickerHex)) {
         slot.classList.add('is-preview');
         slot.style.setProperty('--preview', state.pickerHex);
       }
@@ -2123,13 +2169,17 @@ function renderModalActiveColorsRow() {
     }
     const rgb = hexToRgb(hex);
     const light = rgb && (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) > 150;
-    slot.className = 'cc-slot' + (hex === state.editingColorHex ? ' is-editing' : '') + (light ? ' is-light' : '');
+    const enReglage = pending && hex === pending.hex;
+    const reprise = enReglage ? pending.replace : hex;
+    slot.className = 'cc-slot' + ((enReglage || hex === state.editingColorHex) ? ' is-editing' : '') + (light ? ' is-light' : '');
     slot.style.background = hex;
     slot.title = hex;
     slot.innerHTML = `<span class="cc-slot-hex">${hex.replace('#', '')}</span>`;
     // toucher la case : la reprendre pour l'ajuster
     slot.addEventListener('click', () => {
+      if (enReglage) return;   // déjà en cours de réglage
       state.editingColorHex = (state.editingColorHex === hex) ? null : hex;
+      state.pickerTouched = false;
       setPickerColorFromHex(hex);
       renderModalActiveColorsRow();
     });
@@ -2140,8 +2190,13 @@ function renderModalActiveColorsRow() {
     del.textContent = '×';
     del.addEventListener('click', (e) => {
       e.stopPropagation();
-      draft.splice(draft.indexOf(hex), 1);
-      if (state.editingColorHex === hex) state.editingColorHex = null;
+      if (enReglage && !reprise) {
+        // couleur en cours de réglage, pas encore dans la palette : on l'abandonne
+        state.pickerTouched = false;
+      } else {
+        draft.splice(draft.indexOf(reprise), 1);
+        if (state.editingColorHex === reprise) { state.editingColorHex = null; state.pickerTouched = false; }
+      }
       renderModalActiveColorsRow();
     });
     slot.appendChild(del);
@@ -2150,16 +2205,20 @@ function renderModalActiveColorsRow() {
 
   // Bouton « Ajouter » : dit ce qu'il va faire
   const pickerIn = draft.includes(state.pickerHex);
-  if (state.editingColorHex && draft.includes(state.editingColorHex) && state.editingColorHex !== state.pickerHex) {
-    dom.pickerAddColorBtn.textContent = t('picker_replace');
-    dom.pickerAddColorBtn.disabled = false;
+  if (pending) {
+    // la couleur compte déjà : le bouton sert à en régler une autre
+    dom.pickerAddColorBtn.textContent = t('picker_add_another');
+    dom.pickerAddColorBtn.disabled = shown.length >= CONFIG.MAX_COLORS;
+  } else if (state.editingColorHex && draft.includes(state.editingColorHex)) {
+    dom.pickerAddColorBtn.textContent = t('picker_add_another');
+    dom.pickerAddColorBtn.disabled = draft.length >= CONFIG.MAX_COLORS;
   } else {
     dom.pickerAddColorBtn.textContent = pickerIn ? t('picker_added') : t('picker_add');
     dom.pickerAddColorBtn.disabled = pickerIn || draft.length >= CONFIG.MAX_COLORS;
   }
 
-  // Bouton principal
-  const n = draft.length;
+  // Bouton principal : compte la couleur en cours de réglage
+  const n = shown.length;
   if (n === 0) {
     dom.pickerSearchBtn.textContent = state.activeColors.length ? t('picker_apply_none') : t('picker_apply');
     dom.pickerSearchBtn.disabled = state.activeColors.length === 0;
