@@ -11871,6 +11871,9 @@ body.page-exit {
     width: 38px; height: 38px; border-radius: 8px; box-shadow: none;
   }
 
+}
+/* (téléphone et tablette en portrait) */
+@media (max-width: 900px) {
   /* ── Sous-barre : types en onglets, puis Filtres · Tri · compteur ── */
   #sub-navbar { height: auto; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   #sub-navbar .sub-navbar-inner {
@@ -11910,6 +11913,9 @@ body.page-exit {
   }
   #sub-navbar .sub-navbar-clear { height: 44px; padding: 0 0 0 12px; font-size: 0.8rem; }
 
+}
+/* (téléphone) */
+@media (max-width: 640px) {
   /* ── Couleurs actives : une ligne de pastilles compactes ── */
   #active-filter-bar { padding: 10px 0 2px; }
   #active-filter-bar .cosmos-filter-inner { padding: 0 16px; }
@@ -11951,6 +11957,9 @@ body.page-exit {
   #film-grid .film-card:hover,
   #film-grid .film-card:hover .card-poster { transform: none; }
 
+}
+/* (téléphone et tablette en portrait) */
+@media (max-width: 900px) {
   /* ── Accueil : une présentation courte et légère ──
      Titre, une phrase, une rangée de pastilles, un lien. Pas de gros
      bouton coloré : les pastilles lancent déjà la recherche. */
@@ -11996,6 +12005,9 @@ body.page-exit {
     top: 16px; right: 10px; width: 32px; height: 32px; background: none; border: none; box-shadow: none; color: var(--text-3);
   }
 
+}
+/* (téléphone) */
+@media (max-width: 640px) {
   /* ── Sélecteur de couleur : panneau en bas d'écran ── */
   #cosmos-color-modal { align-items: flex-end; padding: 0; }
   #cosmos-color-modal .cosmos-modal-backdrop {
@@ -12012,6 +12024,9 @@ body.page-exit {
   #cosmos-color-modal .picker-swatch-hex { flex: 1; height: 44px; border-radius: 8px; }
   #cosmos-color-modal #picker-hex-input { font-size: 16px; } /* évite le zoom auto d'iOS */
 
+}
+/* (téléphone et tablette en portrait) */
+@media (max-width: 900px) {
   /* ── Fiche film (cartel) : une seule page qui défile ──
      Avant : l'affiche restait figée en haut et les infos défilaient
      dans le tiers inférieur de l'écran. */
@@ -12423,7 +12438,7 @@ body.page-exit {
 #film-modal .modal-season-pill-btn.active { color: var(--text-1) !important; border-bottom-color: var(--text-1) !important; }
 
 /* Ordinateur et tablette */
-@media (min-width: 641px) {
+@media (min-width: 901px) {
   #film-modal .modal-backdrop { background: rgba(0, 0, 0, 0.78) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   #film-modal .modal-ambient-glow { display: none !important; }
   #film-modal .modal-container {
@@ -12506,7 +12521,7 @@ body.page-exit {
 }
 
 /* Téléphone : même esprit */
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   #film-modal .modal-film-title { font-size: 1.9rem !important; }
   #film-modal .modal-palette-dot { height: 40px !important; }
   #film-modal .modal-palette-section { margin-bottom: 30px !important; }
@@ -12655,7 +12670,7 @@ body.page-exit {
   font-size: 0.75rem; color: var(--text-2); line-height: 1.3;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   #film-modal .modal-similar { order: -12 !important; margin: 8px 0 24px; }
   #film-modal .modal-similar-grid {
     display: flex; overflow-x: auto; gap: 10px; scrollbar-width: none; margin-right: -16px; padding-right: 16px;
@@ -13228,3 +13243,99 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 #cosmos-color-modal .cc-slot-plus:hover,
 #cosmos-color-modal .cc-slot-plus:focus-visible { color: var(--text-1); }
 #cosmos-color-modal .cc-slot-plus:focus-visible { outline: 1px solid var(--text-1); outline-offset: -4px; }
+
+/* ============================================================
+   TÉLÉPHONE ET TABLETTE (déc. 2026)
+   - champs en 16 px : iOS ne zoome plus quand on touche « Rechercher »
+   - fiche : poignée, affiche moins haute, résumé replié, fiche technique
+     réduite au réalisateur et à la date (« Plus d'infos »)
+   - tablette en portrait : même fiche que le téléphone, centrée
+============================================================ */
+@media (max-width: 1024px) {
+  input[type="text"], input[type="search"], input[type="email"], input[type="password"],
+  input[type="url"], input[type="tel"], input[type="number"], input:not([type]), textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Fiche : une feuille qu'on peut faire glisser vers le bas */
+  #film-modal .modal-layout { display: flex !important; flex-direction: column !important; }
+  #film-modal .modal-poster-col { display: flex !important; flex-direction: column !important; padding: 0 16px !important; align-items: center !important; justify-content: flex-start !important; }
+  #film-modal .modal-poster-col::before {
+    content: '' !important; display: block !important; position: static !important; inset: auto !important;
+    width: 40px !important; height: 4px !important; border-radius: 2px !important; margin: 10px auto 14px !important;
+    background: var(--border-mid) !important; opacity: 1 !important; filter: none !important; transform: none !important;
+  }
+  #film-modal #modal-poster-img {
+    width: auto !important; max-width: 100% !important; max-height: 58vh !important; margin: 0 auto !important;
+  }
+  #film-modal .modal-container { touch-action: pan-y; }
+  #film-modal .modal-container.cc-dragging { transition: none !important; }
+  #film-modal .modal-poster-dots-mobile { margin-bottom: 18px !important; }
+  #film-modal .modal-poster-dots-mobile .poster-thumb { width: 36px !important; height: 54px !important; }
+
+  /* Ordre : titre, genres, actions, palette, résumé, infos, palettes proches */
+  #film-modal .modal-synopsis { order: -14 !important; margin: 0 0 6px !important; }
+  #film-modal .modal-synopsis.cc-clamp:not(.cc-open) {
+    display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden !important;
+  }
+  #film-modal .cc-read-more { order: -14 !important; }
+  #film-modal .modal-meta-grid { order: -13 !important; margin: 18px 0 4px !important; }
+  #film-modal .cc-more-info { order: -13 !important; }
+  #film-modal .modal-similar { order: -12 !important; margin-top: 22px !important; }
+  #film-modal .modal-legal { order: -11 !important; }
+  #film-modal .cc-read-more,
+  #film-modal .cc-more-info {
+    align-self: flex-start; background: none; border: none; padding: 6px 0; margin: 0 0 4px; cursor: pointer;
+    font: inherit; font-size: 0.85rem; font-weight: 500; color: var(--text-1);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  #film-modal .cc-read-more[hidden], #film-modal .cc-more-info[hidden] { display: none !important; }
+  /* hors réalisateur et date, la fiche technique attend « Plus d'infos » */
+  #film-modal:not(.cc-meta-open) .modal-meta-grid > div:not(#modal-director-block):not(#modal-date-block) { display: none !important; }
+  /* les codes hexadécimaux sous la palette : sur ordinateur seulement */
+  #film-modal .modal-palette-dot::after { display: none !important; }
+  #film-modal .modal-palette-dots { margin-bottom: 0 !important; }
+
+  /* Accueil : dire tout de suite quoi faire */
+  #landing-hero .hero-subtitle { display: none !important; }
+  #landing-hero .hero-subtitle-short { display: block !important; }
+  #landing-hero .hero-ribbon-wrap { display: block !important; }
+  #landing-hero .hero-color-ribbon { flex-wrap: wrap; align-items: center; }
+  #landing-hero .hero-color-dot { width: 36px !important; height: 36px !important; }
+  #landing-hero .hero-color-more {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px dashed var(--border-mid); background: none;
+    color: var(--text-2); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0;
+  }
+}
+.hero-subtitle-short, .hero-color-more { display: none; }
+.hero-subtitle-short { font-size: 0.92rem; line-height: 1.5; color: var(--text-2); margin: 0 0 16px; text-align: left; }
+
+/* Tablette en portrait : la fiche reste lisible, centrée */
+@media (min-width: 641px) and (max-width: 900px) {
+  #film-modal .modal-container {
+    max-width: none !important; width: 100% !important; height: 100% !important; max-height: none !important;
+    border: none !important; border-radius: 0 !important; overflow-y: auto !important; background: var(--bg) !important;
+  }
+  #film-modal .modal-poster-col { background: none !important; overflow: visible !important; max-height: none !important; }
+  #film-modal .modal-poster-img { margin-left: auto !important; box-shadow: none !important; }
+  #film-modal .modal-info-col { max-width: 640px !important; margin: 0 auto !important; padding: 16px 24px 48px !important; }
+  #film-modal .modal-film-title { font-size: 2.2rem !important; }
+  #landing-hero.landing-hero { padding: 28px 32px 24px !important; }
+  #landing-hero .hero-title { font-size: 2rem !important; }
+}
+
+/* Téléphone : le bouton couleur garde son mot, pour qu'on le trouve */
+@media (max-width: 600px) {
+  #app-header #color-picker-trigger { width: auto !important; padding: 0 12px !important; gap: 6px !important; }
+  #color-picker-trigger .color-btn-text { display: inline-grid !important; font-size: 0.82rem; }
+  #color-picker-trigger .search-go-icon { left: 12px !important; top: 50% !important; margin: -7.5px 0 0 0 !important; }
+}
+
+/* À propos, téléphone : la démonstration de palette ne dépasse plus de l'écran */
+@media (max-width: 640px) {
+  .visualizer-body-wrapper > div { min-width: 0; width: 100%; }
+  .visualizer-palette-row { flex-wrap: wrap; max-width: 100%; }
+}

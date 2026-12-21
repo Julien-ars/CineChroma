@@ -174,6 +174,13 @@ const I18N = {
     fav_removed:         'Retiré des favoris',
     copied_hex:          'Code copié dans le presse-papier !',
     downloading:         'Téléchargement de l\'affiche...',
+    read_more:           'Lire la suite',
+    read_less:           'Réduire',
+    more_details:        "Plus d'infos",
+    less_details:        "Moins d'infos",
+    hero_subtitle_short: 'Touchez une couleur : CineChroma vous montre les affiches qui la contiennent.',
+    hero_other_color:    'Autre couleur',
+    poster_long_press:   "Appuyez longuement sur l'affiche pour l'enregistrer",
     download_error:      'Impossible de télécharger directement (clic droit pour enregistrer)',
     nav_gallery:         'Explorer',
       nav_game:            'Le Jeu',
@@ -401,6 +408,13 @@ const I18N = {
     fav_removed:         'Removed from favorites',
     copied_hex:          'Hex code copied to clipboard!',
     downloading:         'Downloading poster...',
+    read_more:           'Read more',
+    read_less:           'Show less',
+    more_details:        'More details',
+    less_details:        'Fewer details',
+    hero_subtitle_short: 'Tap a colour: CineChroma shows you the posters that contain it.',
+    hero_other_color:    'Another colour',
+    poster_long_press:   'Press and hold the poster to save it',
     download_error:      'Direct download failed (right-click to save)',
     nav_gallery:         'Explore',
     nav_game:            'The Game',
@@ -627,6 +641,13 @@ const I18N = {
       fav_removed:         'お気に入りから削除しました',
       copied_hex:          '16進数コードがクリップボードにコピーされました！',
       downloading:         'ポスターをダウンロード中...',
+      read_more:           '続きを読む',
+      read_less:           '閉じる',
+      more_details:        '詳細を見る',
+      less_details:        '詳細を閉じる',
+      hero_subtitle_short: '色をタップすると、その色を含むポスターが表示されます。',
+      hero_other_color:    'ほかの色',
+      poster_long_press:   'ポスターを長押しして保存してください',
       download_error:      '直接ダウンロードに失敗しました (右クリックで保存)',
       nav_gallery:         '探検',
       nav_game:            'クイズ',
@@ -3623,6 +3644,9 @@ function openModal(film, startingPosterIndex = 0) {
     };
     resetScroll();
     requestAnimationFrame(resetScroll);
+    ccResetModalSheet();
+    requestAnimationFrame(() => requestAnimationFrame(ccSetupCompactModal));
+    ccPrefetchPoster();
     
     // Trigger animation classes
     requestAnimationFrame(() => {
@@ -4299,39 +4323,103 @@ function scheduleSimilarPalettes(film, poster) {
   }, 120);
 }
 
-// Download poster function
-function downloadPosterImage(film) {
-  let src = null;
+// Téléchargement de l'affiche
+// - iPhone / iPad : la feuille de partage du système (« Enregistrer l'image » → Photos).
+//   Le fichier est préparé à l'avance (ccPrefetchPoster) : iOS refuse le partage
+//   s'il arrive trop longtemps après le toucher.
+// - ailleurs : lien de téléchargement. L'adresse temporaire n'est libérée qu'après
+//   coup (la libérer tout de suite annulait le téléchargement sur téléphone).
+const _ccPosterFiles = new Map(); // adresse → { promise, file }
+
+function ccIsIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function ccPosterFilename(film) {
+  const base = (film && film.titre ? film.titre : 'affiche')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return `${base || 'affiche'}_cinechroma.jpg`;
+}
+
+function ccCurrentPosterSrc(film) {
   if (dom.modalPosterImg && dom.modalPosterImg.src && dom.modalPosterImg.src.startsWith('http')) {
-    src = dom.modalPosterImg.src;
-  } else {
-    const affiches = film.affiches || [];
-    const currentPoster = affiches[state.modalPosterIndex] || affiches[0] || {};
-    src = currentPoster.affiche_original || currentPoster.affiche_w500;
+    return dom.modalPosterImg.src;
+  }
+  const affiches = (film && film.affiches) || [];
+  const p = affiches[state.modalPosterIndex] || affiches[0] || {};
+  return p.affiche_original || p.affiche_w500 || null;
+}
+
+function ccFetchPosterFile(src, name) {
+  let entry = _ccPosterFiles.get(src);
+  if (!entry) {
+    entry = { file: null, promise: null };
+    // cache: 'reload' : l'affiche déjà affichée est en cache sans les en-têtes CORS,
+    // et la réutiliser faisait échouer la requête (« Failed to fetch »)
+    entry.promise = fetch(src, { mode: 'cors', cache: 'reload' })
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.blob(); })
+      .then(blob => (entry.file = new File([blob], name, { type: blob.type || 'image/jpeg' })))
+      .catch(err => { _ccPosterFiles.delete(src); throw err; });
+    _ccPosterFiles.set(src, entry);
+    if (_ccPosterFiles.size > 12) _ccPosterFiles.delete(_ccPosterFiles.keys().next().value);
+  }
+  return entry.promise;
+}
+
+function ccCanShareFiles(file) {
+  try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); }
+  catch (_) { return false; }
+}
+
+// Sur iPhone / iPad, prépare le fichier dès que l'affiche s'affiche dans la fiche
+function ccPrefetchPoster() {
+  if (!ccIsIOS() || !state.modalFilm) return;
+  const src = ccCurrentPosterSrc(state.modalFilm);
+  if (src) ccFetchPosterFile(src, ccPosterFilename(state.modalFilm)).catch(() => {});
+}
+
+function ccSaveBlob(file) {
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = file.name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function downloadPosterImage(film) {
+  const src = ccCurrentPosterSrc(film);
+  if (!src) return;
+  const name = ccPosterFilename(film);
+
+  const fallback = (err) => {
+    if (err) console.warn('[CineChroma] Téléchargement direct impossible :', err);
+    window.open(src, '_blank', 'noopener');
+    showToast(ccIsIOS() || matchMedia('(pointer: coarse)').matches ? t('poster_long_press') : t('download_error'));
+  };
+
+  const share = (file) => navigator.share({ files: [file], title: film && film.titre ? film.titre : 'CineChroma' })
+    .catch(err => {
+      if (err && err.name === 'AbortError') return; // partage annulé par la personne
+      try { ccSaveBlob(file); } catch (e) { fallback(e); }
+    });
+
+  if (ccIsIOS()) {
+    const ready = _ccPosterFiles.get(src);
+    if (ready && ready.file && ccCanShareFiles(ready.file)) { share(ready.file); return; }
+    showToast(t('downloading'));
+    ccFetchPosterFile(src, name)
+      .then(file => (ccCanShareFiles(file) ? share(file) : ccSaveBlob(file)))
+      .catch(fallback);
+    return;
   }
 
-  if (!src) return;
-
   showToast(t('downloading'));
-
-  fetch(src)
-    .then(res => res.blob())
-    .then(blob => {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const filename = `${(film.titre || 'affiche').toLowerCase().replace(/[^a-z0-9]/g, '_')}_poster.jpg`;
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    })
-    .catch(err => {
-      console.warn('Blob download fallback to direct tab:', err);
-      window.open(src, '_blank');
-      showToast(t('download_error'));
-    });
+  ccFetchPosterFile(src, name).then(ccSaveBlob).catch(fallback);
 }
 
 // Generate and Share Card
@@ -4498,7 +4586,7 @@ async function shareCardImage(film) {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
   } catch (err) {
     console.error('Erreur génération carte:', err);
@@ -5751,6 +5839,154 @@ async function extractPaletteFromPosterUrl(imgUrl) {
 /* ============================================================
    BOOTSTRAP
 ============================================================ */
+/* ============================================================
+   TÉLÉPHONE ET TABLETTE
+   - fiche : glisser vers le bas pour fermer, résumé replié, « Plus d'infos »
+   - sélecteur de couleur : glisser son en-tête vers le bas pour le fermer
+   - accueil : « + » pour choisir une autre couleur
+============================================================ */
+const ccCompactQuery = window.matchMedia('(max-width: 900px)');
+
+// Fait glisser une feuille vers le bas ; au-delà d'un seuil (ou d'un geste rapide), la ferme.
+// canStart(e) dit si le geste peut commencer (haut de la fiche atteint, zone autorisée…).
+function ccAttachSwipeDown(sheet, { canStart, onClose, fade }) {
+  if (!sheet) return;
+  let startX = 0, startY = 0, startT = 0, dy = 0, mode = null; // null | 'drag' | 'off'
+
+  sheet.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1 || !canStart(e)) { mode = 'off'; return; }
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; startT = Date.now();
+    dy = 0; mode = null;
+  }, { passive: true });
+
+  sheet.addEventListener('touchmove', (e) => {
+    if (mode === 'off') return;
+    const mx = e.touches[0].clientX - startX;
+    const my = e.touches[0].clientY - startY;
+    if (mode === null) {
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      // vers le haut ou de côté : défilement normal
+      if (my <= 0 || Math.abs(mx) > Math.abs(my)) { mode = 'off'; return; }
+      mode = 'drag';
+      sheet.classList.add('cc-dragging');
+      sheet.style.transition = 'none';
+    }
+    dy = Math.max(0, my);
+    e.preventDefault();
+    sheet.style.transform = `translateY(${dy}px)`;
+    if (fade) fade.style.opacity = String(Math.max(0.2, 1 - dy / 500));
+  }, { passive: false });
+
+  const end = () => {
+    if (mode !== 'drag') { mode = null; return; }
+    mode = null;
+    sheet.classList.remove('cc-dragging');
+    const speed = dy / Math.max(1, Date.now() - startT); // px/ms
+    sheet.style.transition = 'transform 0.22s ease-out';
+    if (dy > 120 || (dy > 40 && speed > 0.6)) {
+      sheet.style.transform = `translateY(${window.innerHeight}px)`;
+      setTimeout(() => {
+        onClose();
+        setTimeout(() => { sheet.style.transform = ''; sheet.style.transition = ''; if (fade) fade.style.opacity = ''; }, 320);
+      }, 180);
+    } else {
+      sheet.style.transform = '';
+      if (fade) fade.style.opacity = '';
+      setTimeout(() => { sheet.style.transition = ''; }, 240);
+    }
+  };
+  sheet.addEventListener('touchend', end);
+  sheet.addEventListener('touchcancel', end);
+}
+
+function ccResetModalSheet() {
+  const c = dom.filmModal && dom.filmModal.querySelector('.modal-container');
+  if (c) { c.style.transform = ''; c.style.transition = ''; c.classList.remove('cc-dragging'); }
+  const b = document.getElementById('modal-backdrop');
+  if (b) b.style.opacity = '';
+}
+
+// À chaque ouverture de fiche : résumé replié (4 lignes) et fiche technique réduite
+function ccSetupCompactModal() {
+  const modal = dom.filmModal;
+  if (!modal) return;
+  modal.classList.remove('cc-meta-open');
+  const summary = document.getElementById('modal-summary');
+  const grid = modal.querySelector('.modal-meta-grid');
+
+  let readMore = modal.querySelector('.cc-read-more');
+  if (summary && !readMore) {
+    readMore = document.createElement('button');
+    readMore.type = 'button';
+    readMore.className = 'cc-read-more';
+    readMore.addEventListener('click', () => {
+      const open = summary.classList.toggle('cc-open');
+      readMore.textContent = t(open ? 'read_less' : 'read_more');
+    });
+    summary.after(readMore);
+  }
+  let moreInfo = modal.querySelector('.cc-more-info');
+  if (grid && !moreInfo) {
+    moreInfo = document.createElement('button');
+    moreInfo.type = 'button';
+    moreInfo.className = 'cc-more-info';
+    moreInfo.addEventListener('click', () => {
+      const open = modal.classList.toggle('cc-meta-open');
+      moreInfo.textContent = t(open ? 'less_details' : 'more_details');
+    });
+    grid.after(moreInfo);
+  }
+
+  const compact = ccCompactQuery.matches;
+  if (summary && readMore) {
+    summary.classList.remove('cc-open');
+    summary.classList.toggle('cc-clamp', compact);
+    readMore.textContent = t('read_more');
+    readMore.hidden = !compact || summary.scrollHeight <= summary.clientHeight + 2;
+  }
+  if (grid && moreInfo) {
+    moreInfo.textContent = t('more_details');
+    // le bouton n'apparaît que s'il cache quelque chose
+    const extra = [...grid.children].some(el =>
+      el.id !== 'modal-director-block' && el.id !== 'modal-date-block' && !el.hidden
+      && (el.querySelector('dd')?.textContent || '').trim() !== '');
+    moreInfo.hidden = !compact || !extra;
+  }
+}
+
+function ccInitMobile() {
+  // Fiche : glisser vers le bas, depuis le haut de la fiche
+  const container = dom.filmModal && dom.filmModal.querySelector('.modal-container');
+  ccAttachSwipeDown(container, {
+    canStart: (e) => ccCompactQuery.matches && container.scrollTop <= 0
+      && !e.target.closest('.modal-similar-grid, .modal-seasons-pills, .modal-poster-dots-mobile, .modal-palette-dots'),
+    onClose: closeModal,
+    fade: document.getElementById('modal-backdrop'),
+  });
+
+  // Sélecteur de couleur : seulement depuis son en-tête (le reste sert à choisir la couleur)
+  const card = dom.cosmosColorModal && dom.cosmosColorModal.querySelector('.cosmos-modal-card');
+  if (card) {
+    ccAttachSwipeDown(card, {
+      canStart: (e) => window.matchMedia('(max-width: 640px)').matches && card.scrollTop <= 0
+        && (e.touches[0].clientY - card.getBoundingClientRect().top) < 72
+        && !e.target.closest('button, input'),
+      onClose: closeColorModal,
+    });
+  }
+
+  // iPhone / iPad : préparer le fichier de l'affiche quand elle change
+  if (dom.modalPosterImg) dom.modalPosterImg.addEventListener('load', ccPrefetchPoster);
+
+  // Accueil : « + » ouvre le sélecteur de couleur
+  const more = document.getElementById('hero-color-more');
+  if (more) more.addEventListener('click', () => openColorModal());
+
+  // Passage portrait / paysage pendant qu'une fiche est ouverte
+  ccCompactQuery.addEventListener('change', () => { if (state.modalFilm) ccSetupCompactModal(); });
+}
+ccInitMobile();
+
 (function bootstrap() {
   migrateLegacyFavorites();
   migrateLegacyCollections();
