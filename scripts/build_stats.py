@@ -1,7 +1,8 @@
 """
 CineChroma — build_stats.py
 Calcule les statistiques de la page « Stats » (stats.html) à partir des films_part*.json
-et de l'historique git (ajouts récents). Écrit stats.json, petit fichier lu par stats.js.
+et de l'historique git (ajouts récents). Écrit stats.json, petit fichier lu par stats.js,
+compteurs.json et jeu.json (page Jeu, voir build_jeu.py).
 Les JSON ne sont jamais modifiés.
 
 Usage :
@@ -18,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from export_supabase import FICHIERS, RACINE, convertir, hex_vers_lab  # mêmes règles que la base en ligne
+from build_jeu import ecrire_jeu  # jeu.json, version allégée pour la page Jeu
 
 for flux in (sys.stdout, sys.stderr):
     if hasattr(flux, "reconfigure"):
@@ -343,6 +345,7 @@ def main():
     with open(COMPTEURS, "w", encoding="utf-8") as f:
         json.dump({k: stats["chiffres"][k] for k in ("oeuvres", "affiches")}, f)
         f.write("\n")
+    ecrire_jeu(films)
 
 
 if __name__ == "__main__":

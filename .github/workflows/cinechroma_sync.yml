@@ -57,7 +57,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add films_part1.json films_part2.json films_part3.json stats.json compteurs.json
+          git add films_part1.json films_part2.json films_part3.json stats.json compteurs.json jeu.json
           if git diff --staged --quiet; then
             echo "✨ Aucune modification à enregistrer."
           else

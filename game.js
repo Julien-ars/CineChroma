@@ -8,6 +8,8 @@
   'use strict';
 
   // ─── DATA ─────────────────────────────────────────────────────
+  // jeu.json change chaque semaine : une adresse par jour suffit à ne pas garder une vieille copie
+  const JEU_VERSION = Math.floor(Date.now() / 86400000);
   let allFilms = [];
   let tiers = { tier1: [], tier2: [], tier3: [] };
   let animFilms = [];
@@ -596,13 +598,27 @@
     }
 
     try {
-      const urls = ['./films_part1.json', './films_part2.json', './films_part3.json'];
-      const dataParts = await fetchJsonSequential(urls);
-      const data = dataParts.flat();
-
-      data.forEach(f => {
-        if (!f.affiches && f.affiches_globales) f.affiches = f.affiches_globales;
-      });
+      let data;
+      try {
+        // jeu.json : version allégée (≈ 2 Mo compressé au lieu de ≈ 19 Mo), écrite par scripts/build_jeu.py
+        const [jeu] = await fetchJsonSequential(['./jeu.json?v=' + JEU_VERSION]);
+        data = jeu.map(o => ({
+          ...o,
+          affiches: [{
+            affiche_w500: `https://image.tmdb.org/t/p/w500${o.affiche}`,
+            affiche_original: `https://image.tmdb.org/t/p/original${o.affiche}`,
+            palette: o.palette.map(([hex, weight]) => ({ hex: '#' + hex, weight })),
+          }],
+        }));
+      } catch (errJeu) {
+        // secours : les fichiers complets, comme avant
+        console.warn('[CineChroma] jeu.json indisponible, repli sur les fichiers complets', errJeu);
+        const urls = ['./films_part1.json', './films_part2.json', './films_part3.json'];
+        data = (await fetchJsonSequential(urls)).flat();
+        data.forEach(f => {
+          if (!f.affiches && f.affiches_globales) f.affiches = f.affiches_globales;
+        });
+      }
 
       const cjkRegex = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/;
       const validFilms = data.filter(f =>
