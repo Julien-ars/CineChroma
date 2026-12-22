@@ -929,7 +929,7 @@ body {
 
 /* Film Card — Rounded (10px) */
 .film-card {
-  width: 100%; position: relative; overflow: hidden;
+  width: 100%; position: relative; overflow: hidden; backface-visibility: hidden;
   border-radius: var(--radius-card); background: var(--bg-card);
   cursor: pointer; isolation: isolate; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
@@ -953,7 +953,9 @@ body {
 
 /* Card Overlay Cartel */
 .card-overlay {
-  position: absolute; inset: 0; border-radius: var(--radius-card);
+  /* -1px : déborde sous le cadre de la carte (overflow: hidden), sinon au survol
+     un liseré clair de l'affiche agrandie passe au bord du voile (écrans zoomés) */
+  position: absolute; inset: -1px; border-radius: var(--radius-card);
   background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.65) 42%, rgba(0, 0, 0, 0.12) 75%, transparent 100%);
   opacity: 0;
   transform: translateY(6px);
