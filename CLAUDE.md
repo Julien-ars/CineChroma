@@ -21,9 +21,9 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Textless = affiche TMDb sans langue (`iso_639_1` vide). Palettes : MiniBatchKMeans k=5 en LAB (`scripts/pipeline_core.py`).
 
 ## Base en ligne (Supabase, projet `fibqurmgmgrnxmzutihc`, Francfort, offre gratuite)
-- `supabase/schema.sql` = état installé sur le serveur : `recherche`, `fiche`, `palettes_proches`, `listes` (lecture publique), `importer_lot`, `retirer_oeuvres`, `empreintes` (clé secrète). Toute modification SQL se fait dans ce fichier ET sur le serveur.
+- `supabase/schema.sql` = état installé sur le serveur : `recherche`, `fiche`, `fiches`, `palettes_proches`, `listes` (lecture publique), `importer_lot`, `retirer_oeuvres`, `empreintes` (clé secrète). Toute modification SQL se fait dans ce fichier ET sur le serveur.
 - `app.js` : `state.remote = true` → recherche, fiches et palettes proches viennent du serveur ; les œuvres sont « légères » (`_light`) jusqu'à l'ouverture (`loadFilmDetails`). Repli automatique sur les JSON en cas de panne, et pour le filtre « Favoris ». `?source=fichiers` force les JSON.
-- Les règles de couleur existent en double (SQL et `app.js`) : les changer des deux côtés. `game.js` et `profile.js` lisent encore les JSON.
+- Les règles de couleur existent en double (SQL et `app.js`) : les changer des deux côtés. `game.js` lit `jeu.json`, `profile.js` la fonction `fiches`.
 - Les JSON restent la source : `scripts/export_supabase.py` les envoie (workflow « Export vers Supabase », chaque jour et après la synchro). Secret GitHub : `SUPABASE_SECRET_KEY`, jamais dans le code.
 - La clé publique a 6 s par requête (3 s avant le 22/12 : 3 à 11 % d'échecs sur les pics du serveur gratuit). Ne pas lancer plusieurs calculs en même temps au démarrage.
 
@@ -43,7 +43,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Références (tolérance 30, base de 16 249 œuvres, règle des 10 %) : `#0F7C8C` + `#E07B1A` → 1 395 œuvres / 2 254 affiches ; `#E50914` → 3 923 / 8 436. Avant la règle des 10 % (base du 15/11, chiffres du PDF MVP) : 2 626 / 4 514 et 6 488 / 16 104.
 
 ## Points connus
-- Les pages Jeu et Profil téléchargent encore les 3 JSON en entier (106 Mo, ~19 Mo en brotli). Base Supabase : 77 Mo sur 500 pour 16 256 œuvres.
+- Page Jeu : lit `jeu.json` (≈ 2 Mo compressé, première affiche + champs utiles), écrit par `scripts/build_jeu.py` via `build_stats.py` ; repli sur les 3 JSON. Page Profil : seulement les œuvres des favoris et collections, via la fonction SQL `fiches` (500 clés max) ; 3 JSON seulement pour convertir d'anciennes clés ou si la base ne répond pas. Base Supabase : 77 Mo sur 500 pour 16 256 œuvres.
 - Comptes : Supabase Auth (email + mot de passe, vérification par email). `auth.js` (chargé avant `app.js` / `pages.js` / `profile.js`) gère session, inscription, connexion par email ou pseudo (Edge Function `connexion`, `supabase/functions/`), mot de passe oublié, suppression. Tables `profils`, `favoris`, `collections`, `collection_affiches` (RLS : chacun ses lignes). `cinechroma_user` / `_favorites` / `_collections` restent des copies locales ; connecté, la base fait foi. Sans compte : local seulement, versé dans le compte à la connexion.
 - Clé d'affiche stable `movie_123:2` (`getFilmId` = type + id TMDb). Les anciennes clés titre_date sont converties quand la liste complète des œuvres est chargée (`CCAuth.migrerCles`).
 - Mot de passe : 8 caractères, minuscule, majuscule, chiffre, symbole (`CCAuth.reglesMotDePasse`) ; même règle à régler dans Supabase > Auth > Providers > Email. Inscription : `email_disponible` refuse un email déjà inscrit dès l'étape 1.
