@@ -296,14 +296,25 @@ begin
   where oeuvre_id = p_id and type_media = p_type and position = p_position;
   if not found or r.l3 is null then return '[]'::jsonb; end if;
 
-  with d as (
-    select c.oeuvre_id, c.type_media, c.position, c.chemin, (
-        ( r.p1 * public.delta_e_palette(r.l1, r.a1, r.b1, c.l1,c.a1,c.b1, c.l2,c.a2,c.b2, c.l3,c.a3,c.b3, c.l4,c.a4,c.b4, c.l5,c.a5,c.b5)
+  -- 1. Pré-tri : la moitié « affiche choisie → candidate » de la distance, sur toutes les affiches,
+  --    on garde les 4 000 plus proches. 2. Distance complète sur celles-là seulement.
+  -- (Mesuré sur 150 affiches au hasard : mêmes 8 résultats que le calcul complet dans 100 % des cas,
+  --  pour environ deux fois moins de calcul.)
+  with cand as materialized (
+    select c.*, ( r.p1 * public.delta_e_palette(r.l1, r.a1, r.b1, c.l1,c.a1,c.b1, c.l2,c.a2,c.b2, c.l3,c.a3,c.b3, c.l4,c.a4,c.b4, c.l5,c.a5,c.b5)
         + r.p2 * public.delta_e_palette(r.l2, r.a2, r.b2, c.l1,c.a1,c.b1, c.l2,c.a2,c.b2, c.l3,c.a3,c.b3, c.l4,c.a4,c.b4, c.l5,c.a5,c.b5)
         + r.p3 * public.delta_e_palette(r.l3, r.a3, r.b3, c.l1,c.a1,c.b1, c.l2,c.a2,c.b2, c.l3,c.a3,c.b3, c.l4,c.a4,c.b4, c.l5,c.a5,c.b5)
         + coalesce(r.p4 * public.delta_e_palette(r.l4, r.a4, r.b4, c.l1,c.a1,c.b1, c.l2,c.a2,c.b2, c.l3,c.a3,c.b3, c.l4,c.a4,c.b4, c.l5,c.a5,c.b5), 0)
         + coalesce(r.p5 * public.delta_e_palette(r.l5, r.a5, r.b5, c.l1,c.a1,c.b1, c.l2,c.a2,c.b2, c.l3,c.a3,c.b3, c.l4,c.a4,c.b4, c.l5,c.a5,c.b5), 0)
-        ) / (r.p1 + r.p2 + r.p3 + coalesce(r.p4, 0) + coalesce(r.p5, 0))
+        ) as moitie
+    from public.affiches c
+    where c.l3 is not null and not (c.oeuvre_id = p_id and c.type_media = p_type)
+    order by moitie
+    limit 4000
+  ),
+  d as (
+    select c.oeuvre_id, c.type_media, c.position, c.chemin, (
+        c.moitie / (r.p1 + r.p2 + r.p3 + coalesce(r.p4, 0) + coalesce(r.p5, 0))
       + ( c.p1 * public.delta_e_palette(c.l1, c.a1, c.b1, r.l1,r.a1,r.b1, r.l2,r.a2,r.b2, r.l3,r.a3,r.b3, r.l4,r.a4,r.b4, r.l5,r.a5,r.b5)
         + c.p2 * public.delta_e_palette(c.l2, c.a2, c.b2, r.l1,r.a1,r.b1, r.l2,r.a2,r.b2, r.l3,r.a3,r.b3, r.l4,r.a4,r.b4, r.l5,r.a5,r.b5)
         + c.p3 * public.delta_e_palette(c.l3, c.a3, c.b3, r.l1,r.a1,r.b1, r.l2,r.a2,r.b2, r.l3,r.a3,r.b3, r.l4,r.a4,r.b4, r.l5,r.a5,r.b5)
@@ -311,8 +322,7 @@ begin
         + coalesce(c.p5 * public.delta_e_palette(c.l5, c.a5, c.b5, r.l1,r.a1,r.b1, r.l2,r.a2,r.b2, r.l3,r.a3,r.b3, r.l4,r.a4,r.b4, r.l5,r.a5,r.b5), 0)
         ) / (c.p1 + c.p2 + c.p3 + coalesce(c.p4, 0) + coalesce(c.p5, 0))
       ) / 2 as distance
-    from public.affiches c
-    where c.l3 is not null and not (c.oeuvre_id = p_id and c.type_media = p_type)
+    from cand c
   ),
   meilleures as (
     select distinct on (oeuvre_id, type_media) * from d order by oeuvre_id, type_media, distance, position
@@ -368,6 +378,13 @@ grant execute on function
   public.recherche(text[], float8, text, text, text, text[], text[], boolean, text[], text, int, int),
   public.fiche(bigint, text), public.listes(), public.palettes_proches(bigint, text, int, int)
 to anon, authenticated;
+
+-- Délai par requête pour les visiteurs sans compte (clé publique) : 6 s au lieu de 3 s.
+-- À chaud, recherche et palettes proches répondent en moins d'une seconde, mais le petit
+-- serveur gratuit a des pics à 2-4 s (données froides, processeur partagé) qui faisaient
+-- échouer 3 à 11 % des appels. Le site abandonne de lui-même à 8 s (CONFIG.SUPABASE_TIMEOUT).
+alter role anon set statement_timeout = '6s';
+notify pgrst, 'reload config';
 
 -- ─── Comptes (Supabase Auth) ─────────────────────────────────────────
 -- Mots de passe et sessions : gérés par Supabase Auth (auth.users), jamais par le site.

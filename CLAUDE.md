@@ -25,7 +25,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - `app.js` : `state.remote = true` → recherche, fiches et palettes proches viennent du serveur ; les œuvres sont « légères » (`_light`) jusqu'à l'ouverture (`loadFilmDetails`). Repli automatique sur les JSON en cas de panne, et pour le filtre « Favoris ». `?source=fichiers` force les JSON.
 - Les règles de couleur existent en double (SQL et `app.js`) : les changer des deux côtés. `game.js` et `profile.js` lisent encore les JSON.
 - Les JSON restent la source : `scripts/export_supabase.py` les envoie (workflow « Export vers Supabase », chaque jour et après la synchro). Secret GitHub : `SUPABASE_SECRET_KEY`, jamais dans le code.
-- La clé publique a 3 s par requête. Ne pas lancer plusieurs calculs en même temps au démarrage.
+- La clé publique a 6 s par requête (3 s avant le 22/12 : 3 à 11 % d'échecs sur les pics du serveur gratuit). Ne pas lancer plusieurs calculs en même temps au démarrage.
 
 ## Page Stats
 - `stats.html` + `stats.js` + `stats.css` lisent `stats.json` (≈ 35 Ko), calculé par `scripts/build_stats.py` à partir des JSON et de l'historique git (ajouts récents). Recalculé par la synchro du lundi ; en local : `python scripts/build_stats.py` (≈ 40 s).
