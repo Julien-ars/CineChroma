@@ -1,5 +1,257 @@
 [
   {
+    "id": 939335,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Muzzle",
+    "titre_en": "Muzzle",
+    "titre_ja": "K-9 L.A.大捜査線",
+    "titre_original": "Muzzle",
+    "date_sortie": "2023-09-29",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Téléfilm"
+    ],
+    "duree_minutes": 100,
+    "realisateur": "John Stalberg Jr.",
+    "langue_origine": "en",
+    "note_moyenne": 6.486,
+    "popularite": 6.5289,
+    "resume_fr": "Jake Rosser, officier de police à Los Angeles, assiste impuissant au meurtre de son coéquipier, un chien de la brigade cynophile, par un mystérieux assaillant. Alors qu'il enquête sur l'identité du tireur, il découvre une vaste conspiration régnant sur la police de Los Angeles...",
+    "resume_en": "LAPD K-9 officer Jake Rosser has just witnessed the shocking murder of his dedicated partner by a mysterious assailant. As he investigates the shooter’s identity, he uncovers a vast conspiracy that has a choke-hold on the city in this thrilling journey through the tangled streets of Los Angeles and the corrupt bureaucracy of the LAPD.",
+    "resume_ja": "元海兵隊員でロサンゼルス市警の警察犬隊「K-9」の警官ジェイクは、麻薬ディーラーとの銃撃戦でパートナー犬のエースを殺されてしまう。エースを助けなかった救急医師に暴力を振るい休職処分となったジェイクは、エースを撃った犯人に復讐するため自ら警官を退職。新たな相棒となった狂犬ソックスとともに犯人を追跡する中で、街を支配する巨大な陰謀と市警の腐敗に直面する。",
+    "bande_annonce_url_fr": null,
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=rYY5QdEGEZw",
+    "bande_annonce_url_ja": null,
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/mLCEAwVn6aaRxntr8WZSwBmMK01.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/mLCEAwVn6aaRxntr8WZSwBmMK01.jpg",
+        "palette": [
+          {
+            "hex": "#141411",
+            "weight": 49.94
+          },
+          {
+            "hex": "#b0a472",
+            "weight": 17.09
+          },
+          {
+            "hex": "#444b39",
+            "weight": 15.95
+          },
+          {
+            "hex": "#bf8750",
+            "weight": 11.32
+          },
+          {
+            "hex": "#633c25",
+            "weight": 5.69
+          }
+        ]
+      },
+      {
+        "categorie": "textless",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/ksA1ZsYZfFyJhkQmpD2tmEODG1B.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/ksA1ZsYZfFyJhkQmpD2tmEODG1B.jpg",
+        "palette": [
+          {
+            "hex": "#0f0d0b",
+            "weight": 46.69
+          },
+          {
+            "hex": "#2f2d23",
+            "weight": 21.74
+          },
+          {
+            "hex": "#b3d0ae",
+            "weight": 12.71
+          },
+          {
+            "hex": "#bb8953",
+            "weight": 9.44
+          },
+          {
+            "hex": "#6a603f",
+            "weight": 9.43
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/7pXRA6HpxYjp3ISimzLqmH4ibGz.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/7pXRA6HpxYjp3ISimzLqmH4ibGz.jpg",
+        "palette": [
+          {
+            "hex": "#12100e",
+            "weight": 45.93
+          },
+          {
+            "hex": "#434332",
+            "weight": 20.37
+          },
+          {
+            "hex": "#bc9e67",
+            "weight": 14.24
+          },
+          {
+            "hex": "#d0dbcc",
+            "weight": 10.31
+          },
+          {
+            "hex": "#8b6038",
+            "weight": 9.15
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/cDRtayyKphw2HHW3KBRwPIEhY44.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/cDRtayyKphw2HHW3KBRwPIEhY44.jpg",
+        "palette": [
+          {
+            "hex": "#141310",
+            "weight": 48.5
+          },
+          {
+            "hex": "#ae8f5b",
+            "weight": 18.3
+          },
+          {
+            "hex": "#4a4f3b",
+            "weight": 16.11
+          },
+          {
+            "hex": "#d1dac6",
+            "weight": 10.34
+          },
+          {
+            "hex": "#633e25",
+            "weight": 6.75
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/qXChf7MFL36BgoLkiB3BzXiwW82.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/qXChf7MFL36BgoLkiB3BzXiwW82.jpg",
+        "palette": [
+          {
+            "hex": "#161411",
+            "weight": 44.87
+          },
+          {
+            "hex": "#4f4934",
+            "weight": 20.67
+          },
+          {
+            "hex": "#ad7c48",
+            "weight": 13.37
+          },
+          {
+            "hex": "#b2a876",
+            "weight": 11.75
+          },
+          {
+            "hex": "#d7e1d2",
+            "weight": 9.35
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/ciFHdrjmuK932t9tz4HkoKFcOmE.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/ciFHdrjmuK932t9tz4HkoKFcOmE.jpg",
+        "palette": [
+          {
+            "hex": "#151310",
+            "weight": 47.23
+          },
+          {
+            "hex": "#444233",
+            "weight": 25.45
+          },
+          {
+            "hex": "#9d7141",
+            "weight": 10.1
+          },
+          {
+            "hex": "#a0956a",
+            "weight": 9.36
+          },
+          {
+            "hex": "#ccdac4",
+            "weight": 7.85
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/7POYmNLR2zzQU9EnlORdH9WF99Q.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/7POYmNLR2zzQU9EnlORdH9WF99Q.jpg",
+        "palette": [
+          {
+            "hex": "#151411",
+            "weight": 44.87
+          },
+          {
+            "hex": "#464332",
+            "weight": 24.07
+          },
+          {
+            "hex": "#9b6e3c",
+            "weight": 12.21
+          },
+          {
+            "hex": "#aa9e6f",
+            "weight": 10.01
+          },
+          {
+            "hex": "#ccdac7",
+            "weight": 8.83
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/8TGiTGUUDX4hS0aU2B38tACs6mV.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/8TGiTGUUDX4hS0aU2B38tACs6mV.jpg",
+        "palette": [
+          {
+            "hex": "#13110f",
+            "weight": 39.07
+          },
+          {
+            "hex": "#3f392b",
+            "weight": 21.38
+          },
+          {
+            "hex": "#d3dac8",
+            "weight": 15.71
+          },
+          {
+            "hex": "#a97e4c",
+            "weight": 14.24
+          },
+          {
+            "hex": "#81815f",
+            "weight": 9.61
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 7807,
+    "budget": 0,
+    "affiches_valides": true,
+    "statut_traitement": "v2_mis_a_jour"
+  },
+  {
     "id": 1017478,
     "est_serie": false,
     "type_media": "movie",

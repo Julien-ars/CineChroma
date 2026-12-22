@@ -1,5 +1,811 @@
 [
   {
+    "id": 622951,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Un Soleil",
+    "titre_en": "A Sun",
+    "titre_ja": "ひとつの太陽",
+    "titre_original": "陽光普照",
+    "date_sortie": "2019-11-01",
+    "genres": [
+      "Drame",
+      "Crime"
+    ],
+    "duree_minutes": 156,
+    "realisateur": "Chung Mong-hong",
+    "langue_origine": "zh",
+    "note_moyenne": 7.7,
+    "popularite": 1.9,
+    "resume_fr": "Cette famille pense avoir connu le pire avec l'incarcération de son plus jeune fils, mais ses malheurs sont loin d'être terminés...",
+    "resume_en": "A family of four fractures under the weight of unmet expectations, unexpected tragedy, and uncompromising pride.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=y5-FEtJTg44",
+    "bande_annonce_url_en": "https://www.youtube.com/watch?v=y5-FEtJTg44",
+    "bande_annonce_url_ja": "https://www.youtube.com/watch?v=Q3kK6TBZSP4",
+    "affiches_globales": [
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "zh",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/sOBnf2rKr2wuJUnYRyasFdT6mRJ.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/sOBnf2rKr2wuJUnYRyasFdT6mRJ.jpg",
+        "palette": [
+          {
+            "hex": "#2b312c",
+            "weight": 28.44
+          },
+          {
+            "hex": "#535b60",
+            "weight": 24.85
+          },
+          {
+            "hex": "#778e53",
+            "weight": 19.65
+          },
+          {
+            "hex": "#8e9091",
+            "weight": 15.18
+          },
+          {
+            "hex": "#d5dbc6",
+            "weight": 11.87
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#2b312c",
+            "weight": 28.44
+          },
+          {
+            "hex": "#535b60",
+            "weight": 24.85
+          },
+          {
+            "hex": "#778e53",
+            "weight": 19.65
+          },
+          {
+            "hex": "#8e9091",
+            "weight": 15.18
+          },
+          {
+            "hex": "#d5dbc6",
+            "weight": 11.87
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "zh",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/hPHz943GyMYkjkmIGsHVUiUJ3WE.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/hPHz943GyMYkjkmIGsHVUiUJ3WE.jpg",
+        "palette": [
+          {
+            "hex": "#ede8c4",
+            "weight": 28.34
+          },
+          {
+            "hex": "#293434",
+            "weight": 23.47
+          },
+          {
+            "hex": "#b9c2ad",
+            "weight": 21.39
+          },
+          {
+            "hex": "#7f9797",
+            "weight": 19.51
+          },
+          {
+            "hex": "#675f45",
+            "weight": 7.29
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#ede8c4",
+            "weight": 28.34
+          },
+          {
+            "hex": "#293434",
+            "weight": 23.47
+          },
+          {
+            "hex": "#b9c2ad",
+            "weight": 21.39
+          },
+          {
+            "hex": "#7f9797",
+            "weight": 19.51
+          },
+          {
+            "hex": "#675f45",
+            "weight": 7.29
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/oMdGYF0IBSJKgiNOuDoagmnOstu.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/oMdGYF0IBSJKgiNOuDoagmnOstu.jpg",
+        "palette": [
+          {
+            "hex": "#3e413b",
+            "weight": 41.41
+          },
+          {
+            "hex": "#a4a5a5",
+            "weight": 21.35
+          },
+          {
+            "hex": "#657c47",
+            "weight": 15.75
+          },
+          {
+            "hex": "#b8c893",
+            "weight": 11.65
+          },
+          {
+            "hex": "#384d65",
+            "weight": 9.84
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#3e413b",
+            "weight": 41.41
+          },
+          {
+            "hex": "#a4a5a5",
+            "weight": 21.35
+          },
+          {
+            "hex": "#657c47",
+            "weight": 15.75
+          },
+          {
+            "hex": "#b8c893",
+            "weight": 11.65
+          },
+          {
+            "hex": "#384d65",
+            "weight": 9.84
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/tY8w7eOiNwtbiVfPmTxspkt46bW.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/tY8w7eOiNwtbiVfPmTxspkt46bW.jpg",
+        "palette": [
+          {
+            "hex": "#ede3d7",
+            "weight": 40.89
+          },
+          {
+            "hex": "#1d1716",
+            "weight": 33.26
+          },
+          {
+            "hex": "#a9b4a6",
+            "weight": 12.85
+          },
+          {
+            "hex": "#745b39",
+            "weight": 9.9
+          },
+          {
+            "hex": "#5a6d78",
+            "weight": 3.1
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#ede3d7",
+            "weight": 40.89
+          },
+          {
+            "hex": "#1d1716",
+            "weight": 33.26
+          },
+          {
+            "hex": "#a9b4a6",
+            "weight": 12.85
+          },
+          {
+            "hex": "#745b39",
+            "weight": 9.9
+          },
+          {
+            "hex": "#5a6d78",
+            "weight": 3.1
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "es",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/x1b2Jbj6Nak0iVk3G8YY3D5Ancb.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/x1b2Jbj6Nak0iVk3G8YY3D5Ancb.jpg",
+        "palette": [
+          {
+            "hex": "#dcd7bc",
+            "weight": 42.03
+          },
+          {
+            "hex": "#7a764f",
+            "weight": 19.51
+          },
+          {
+            "hex": "#45492a",
+            "weight": 18.46
+          },
+          {
+            "hex": "#181e0f",
+            "weight": 10.67
+          },
+          {
+            "hex": "#c59961",
+            "weight": 9.33
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#dcd7bc",
+            "weight": 42.03
+          },
+          {
+            "hex": "#7a764f",
+            "weight": 19.51
+          },
+          {
+            "hex": "#45492a",
+            "weight": 18.46
+          },
+          {
+            "hex": "#181e0f",
+            "weight": 10.67
+          },
+          {
+            "hex": "#c59961",
+            "weight": 9.33
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": 5,
+    "statut_traitement": "valide",
+    "date_ajout": "2026-12-22"
+  },
+  {
+    "id": 1502759,
+    "est_serie": false,
+    "type_media": "movie",
+    "est_animation": false,
+    "est_anime": false,
+    "titre": "Jupiter",
+    "titre_en": "Jupiter",
+    "titre_ja": "Jupiter",
+    "titre_original": "Jupiter",
+    "date_sortie": "2026-11-18",
+    "genres": [
+      "Drame",
+      "Thriller"
+    ],
+    "duree_minutes": 87,
+    "realisateur": "Alexandre Smia",
+    "langue_origine": "fr",
+    "note_moyenne": 6.91,
+    "popularite": 2.02,
+    "resume_fr": "Fraîchement élu, le président Paul Archambault doit affronter une crise sans précédent : son homologue russe, cible d'un attentat, brandit un ultimatum nucléaire menaçant un allié de la France. Face au risque d'escalade militaire, le président réunit son état-major dans le bunker de l'Elysée. Dans le secret du Poste de Commandement Jupiter, Paul va devoir prendre une décision vertigineuse.",
+    "resume_en": "Freshly elected, President Paul Archambault must face an unprecedented crisis: his Russian counterpart, the target of an attack, brandishes a nuclear ultimatum threatening an ally of France. Faced with the risk of military escalation, the president gathers his staff in the bunker of the Elysée. In the secrecy of the command post Jupiter, Paul will have to make a dizzying decision.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": "https://www.youtube.com/watch?v=lunrN01NukI",
+    "bande_annonce_url_en": "",
+    "bande_annonce_url_ja": "",
+    "affiches_globales": [
+      {
+        "categorie": "textless",
+        "type": "textless",
+        "iso_639_1": null,
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/nYO9oRfwlkbQxxZDI182yK1dC6D.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/nYO9oRfwlkbQxxZDI182yK1dC6D.jpg",
+        "palette": [
+          {
+            "hex": "#121316",
+            "weight": 58.9
+          },
+          {
+            "hex": "#37312d",
+            "weight": 14.58
+          },
+          {
+            "hex": "#f4f2e0",
+            "weight": 14.47
+          },
+          {
+            "hex": "#614324",
+            "weight": 7.65
+          },
+          {
+            "hex": "#807c72",
+            "weight": 4.4
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#121316",
+            "weight": 58.9
+          },
+          {
+            "hex": "#37312d",
+            "weight": 14.58
+          },
+          {
+            "hex": "#f4f2e0",
+            "weight": 14.47
+          },
+          {
+            "hex": "#614324",
+            "weight": 7.65
+          },
+          {
+            "hex": "#807c72",
+            "weight": 4.4
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "fr",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/cl7wDxqCkEy0IEuvVq47SrH6dn3.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/cl7wDxqCkEy0IEuvVq47SrH6dn3.jpg",
+        "palette": [
+          {
+            "hex": "#060810",
+            "weight": 48.37
+          },
+          {
+            "hex": "#131c2e",
+            "weight": 31.27
+          },
+          {
+            "hex": "#294565",
+            "weight": 11.7
+          },
+          {
+            "hex": "#6b7890",
+            "weight": 6.73
+          },
+          {
+            "hex": "#d2d0d5",
+            "weight": 1.93
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#060810",
+            "weight": 48.37
+          },
+          {
+            "hex": "#131c2e",
+            "weight": 31.27
+          },
+          {
+            "hex": "#294565",
+            "weight": 11.7
+          },
+          {
+            "hex": "#6b7890",
+            "weight": 6.73
+          },
+          {
+            "hex": "#d2d0d5",
+            "weight": 1.93
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/b5keZSJLDEJMGNWrht1urXmqrW5.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/b5keZSJLDEJMGNWrht1urXmqrW5.jpg",
+        "palette": [
+          {
+            "hex": "#060912",
+            "weight": 54.32
+          },
+          {
+            "hex": "#151e32",
+            "weight": 27.79
+          },
+          {
+            "hex": "#2a4f74",
+            "weight": 10.03
+          },
+          {
+            "hex": "#74788a",
+            "weight": 6.07
+          },
+          {
+            "hex": "#dcdbdf",
+            "weight": 1.78
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#060912",
+            "weight": 54.32
+          },
+          {
+            "hex": "#151e32",
+            "weight": 27.79
+          },
+          {
+            "hex": "#2a4f74",
+            "weight": 10.03
+          },
+          {
+            "hex": "#74788a",
+            "weight": 6.07
+          },
+          {
+            "hex": "#dcdbdf",
+            "weight": 1.78
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/tHMXic7OAy8zDdOrE79KdEJDYuR.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/tHMXic7OAy8zDdOrE79KdEJDYuR.jpg",
+        "palette": [
+          {
+            "hex": "#131316",
+            "weight": 52.25
+          },
+          {
+            "hex": "#f5f3e1",
+            "weight": 21.09
+          },
+          {
+            "hex": "#42372f",
+            "weight": 15.29
+          },
+          {
+            "hex": "#6a4a28",
+            "weight": 5.8
+          },
+          {
+            "hex": "#87857d",
+            "weight": 5.57
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#131316",
+            "weight": 52.25
+          },
+          {
+            "hex": "#f5f3e1",
+            "weight": 21.09
+          },
+          {
+            "hex": "#42372f",
+            "weight": 15.29
+          },
+          {
+            "hex": "#6a4a28",
+            "weight": 5.8
+          },
+          {
+            "hex": "#87857d",
+            "weight": 5.57
+          }
+        ]
+      }
+    ],
+    "saisons": [],
+    "v2_complete": true,
+    "revenue": 0,
+    "budget": 0,
+    "affiches_valides": 4,
+    "statut_traitement": "valide",
+    "date_ajout": "2026-12-22"
+  },
+  {
+    "id": 4403,
+    "est_serie": true,
+    "type_media": "tv",
+    "est_animation": true,
+    "est_anime": false,
+    "titre": "Oui-Oui",
+    "titre_en": "Make Way for Noddy",
+    "titre_ja": "Make Way for Noddy",
+    "titre_original": "Make Way for Noddy",
+    "date_sortie": "2002-09-02",
+    "derniere_diffusion": "2003-10-03",
+    "statut": "Ended",
+    "type_serie": "Scripted",
+    "genres": [
+      "Animation"
+    ],
+    "duree_minutes": 12,
+    "nombre_saisons": 2,
+    "nombre_episodes": 100,
+    "nb_saisons": 2,
+    "nb_episodes": 100,
+    "createur": "Mallory Lewis, Jymn Magon",
+    "realisateur": "Mallory Lewis, Jymn Magon",
+    "reseaux": [
+      "5"
+    ],
+    "studios": [
+      "Chorion",
+      "SD Entertainment",
+      "Disney Television Animation"
+    ],
+    "langue_origine": "en",
+    "note_moyenne": 6.3,
+    "popularite": 14.02,
+    "resume_fr": "Pars avec Oui-Oui dans de nouvelles aventures, à la défenses de ses amis Ouistiti, Potiron, Zim et Mélissa . Mademoiselle Chatounette, quant à elle, demande à Oui-Oui de récupérer son collier en or, dérobé par les lutins...\n\nViens, toi aussi, lui porter secours avec Oui-Oui !",
+    "resume_en": "Noddy, a wooden boy who lives in Toyland, introduces social concepts. He has big musical adventures with his friends and a very big imagination.",
+    "resume_ja": "",
+    "bande_annonce_url_fr": "",
+    "bande_annonce_url_en": "",
+    "bande_annonce_url_ja": "",
+    "affiches_globales": [
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/zE6MmIIwsOupTEHTnuoGuHhwAkJ.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/zE6MmIIwsOupTEHTnuoGuHhwAkJ.jpg",
+        "palette": [
+          {
+            "hex": "#c4a875",
+            "weight": 29.45
+          },
+          {
+            "hex": "#d7dddf",
+            "weight": 25.29
+          },
+          {
+            "hex": "#d1554c",
+            "weight": 17.17
+          },
+          {
+            "hex": "#f8eb30",
+            "weight": 15.45
+          },
+          {
+            "hex": "#576575",
+            "weight": 12.63
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#c4a875",
+            "weight": 29.45
+          },
+          {
+            "hex": "#d7dddf",
+            "weight": 25.29
+          },
+          {
+            "hex": "#d1554c",
+            "weight": 17.17
+          },
+          {
+            "hex": "#f8eb30",
+            "weight": 15.45
+          },
+          {
+            "hex": "#576575",
+            "weight": 12.63
+          }
+        ]
+      },
+      {
+        "categorie": "origine",
+        "type": "origine",
+        "iso_639_1": "en",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/yfjSwEhuVUVodotnWN6ScNxUGwl.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/yfjSwEhuVUVodotnWN6ScNxUGwl.jpg",
+        "palette": [
+          {
+            "hex": "#fbcd0c",
+            "weight": 41.07
+          },
+          {
+            "hex": "#faee03",
+            "weight": 33.21
+          },
+          {
+            "hex": "#caa88b",
+            "weight": 10.82
+          },
+          {
+            "hex": "#be382d",
+            "weight": 9.09
+          },
+          {
+            "hex": "#45739c",
+            "weight": 5.81
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#fbcd0c",
+            "weight": 41.07
+          },
+          {
+            "hex": "#faee03",
+            "weight": 33.21
+          },
+          {
+            "hex": "#caa88b",
+            "weight": 10.82
+          },
+          {
+            "hex": "#be382d",
+            "weight": 9.09
+          },
+          {
+            "hex": "#45739c",
+            "weight": 5.81
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "fr",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/tzrAhsZcru2YowGIyhpmALX7f5m.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/tzrAhsZcru2YowGIyhpmALX7f5m.jpg",
+        "palette": [
+          {
+            "hex": "#dad1c5",
+            "weight": 31.07
+          },
+          {
+            "hex": "#edd454",
+            "weight": 23.0
+          },
+          {
+            "hex": "#72572d",
+            "weight": 16.25
+          },
+          {
+            "hex": "#6a7b9f",
+            "weight": 15.73
+          },
+          {
+            "hex": "#e54815",
+            "weight": 13.95
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#dad1c5",
+            "weight": 31.07
+          },
+          {
+            "hex": "#edd454",
+            "weight": 23.0
+          },
+          {
+            "hex": "#72572d",
+            "weight": 16.25
+          },
+          {
+            "hex": "#6a7b9f",
+            "weight": 15.73
+          },
+          {
+            "hex": "#e54815",
+            "weight": 13.95
+          }
+        ]
+      },
+      {
+        "categorie": "monde",
+        "type": "monde",
+        "iso_639_1": "pt",
+        "affiche_w500": "https://image.tmdb.org/t/p/w500/AkiipAEwKgNngUCaKu7htLfl8Oj.jpg",
+        "affiche_original": "https://image.tmdb.org/t/p/original/AkiipAEwKgNngUCaKu7htLfl8Oj.jpg",
+        "palette": [
+          {
+            "hex": "#fbe005",
+            "weight": 67.62
+          },
+          {
+            "hex": "#c34939",
+            "weight": 10.74
+          },
+          {
+            "hex": "#dbbaa4",
+            "weight": 10.04
+          },
+          {
+            "hex": "#4a8cb4",
+            "weight": 6.05
+          },
+          {
+            "hex": "#c0ac4c",
+            "weight": 5.55
+          }
+        ],
+        "palette_brute": [
+          {
+            "hex": "#fbe005",
+            "weight": 67.62
+          },
+          {
+            "hex": "#c34939",
+            "weight": 10.74
+          },
+          {
+            "hex": "#dbbaa4",
+            "weight": 10.04
+          },
+          {
+            "hex": "#4a8cb4",
+            "weight": 6.05
+          },
+          {
+            "hex": "#c0ac4c",
+            "weight": 5.55
+          }
+        ]
+      }
+    ],
+    "saisons": [
+      {
+        "numero": 0,
+        "nom": "Specials",
+        "nb_episodes": 3,
+        "date_diffusion": "2004-01-01",
+        "affiche_path": null
+      },
+      {
+        "numero": 1,
+        "nom": "Season 1",
+        "nb_episodes": 50,
+        "date_diffusion": "2002-09-02",
+        "affiche_path": null
+      },
+      {
+        "numero": 2,
+        "nom": "Season 2",
+        "nb_episodes": 50,
+        "date_diffusion": "2003-01-01",
+        "affiche_path": null
+      }
+    ],
+    "v2_complete": true,
+    "affiches_valides": 4,
+    "statut_traitement": "valide",
+    "date_ajout": "2026-12-22"
+  },
+  {
     "id": 1458099,
     "est_serie": false,
     "type_media": "movie",
@@ -1724085,457 +1724891,6 @@
     "v2_complete": true,
     "revenue": 3800000,
     "budget": 2100000,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 11618,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": false,
-    "est_anime": false,
-    "titre": "Hantise",
-    "titre_en": "The Haunting",
-    "titre_ja": "ホーンティング",
-    "titre_original": "The Haunting",
-    "date_sortie": "1999-07-23",
-    "genres": [
-      "Horreur",
-      "Thriller",
-      "Fantastique",
-      "Mystère"
-    ],
-    "duree_minutes": 108,
-    "realisateur": "Jan de Bont",
-    "langue_origine": "en",
-    "note_moyenne": 5.511,
-    "popularite": 4.0247,
-    "resume_fr": "Sous prétexte de les guérir de leurs insomnies, le docteur David Marrow a invité à \"Hill House\" trois de ses patients, Theo, jeune femme belle et élégante; Luke, cobaye professionnel qui est venu pour gagner un peu d'argent ; et Lili, fragile, sensible et vulnérable. En réalité, le docteur conduit une expérience sur les mécanismes de l'angoisse. Or, le château de \"Hill House\", lugubre résidence construite au XIXe siècle par le richissime industriel Hugh Crain, homme cruel et tourmenté, a la réputation d'être hanté.",
-    "resume_en": "Dr. David Marrow invites three distinct individuals to the eerie and isolated Hill House to be subjects for a sleep disorder study. The unfortunate guests discover that Marrow is far more interested in the sinister mansion itself — and they soon see the true nature of its horror.",
-    "resume_ja": "130年前に建てられて以来、カサデラコリーナは影のあるゴシック様式の建物であり、多くの伝説と悲劇的な死の噂に囲まれ、一人で立っていました。 邸宅の過去に興味をそそられたデビッドマーロー博士は、他の3人とチームを組んでいます。 恐怖の性質に関する研究。 そして、家はそのテナントの恐怖を目覚めさせます...",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": "https://www.youtube.com/watch?v=ht1M5GlEgW4",
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "textless",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/rMNkxpJH4OMRX3l9jyRNfN3WeH.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/rMNkxpJH4OMRX3l9jyRNfN3WeH.jpg",
-        "palette": [
-          {
-            "hex": "#120d09",
-            "weight": 33.82
-          },
-          {
-            "hex": "#40492c",
-            "weight": 23.86
-          },
-          {
-            "hex": "#8fab61",
-            "weight": 17.68
-          },
-          {
-            "hex": "#d9d7c1",
-            "weight": 15.35
-          },
-          {
-            "hex": "#ab7a4b",
-            "weight": 9.29
-          }
-        ]
-      },
-      {
-        "categorie": "textless",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/jqOPMEqR7PF4JQ0KrP4oPBWg58Q.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/jqOPMEqR7PF4JQ0KrP4oPBWg58Q.jpg",
-        "palette": [
-          {
-            "hex": "#7d2a41",
-            "weight": 35.07
-          },
-          {
-            "hex": "#0c0c0b",
-            "weight": 32.96
-          },
-          {
-            "hex": "#ab7180",
-            "weight": 11.24
-          },
-          {
-            "hex": "#585553",
-            "weight": 10.97
-          },
-          {
-            "hex": "#c6b6b5",
-            "weight": 9.77
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/xwLldS5JnB4441iS50ha9ZrkaA8.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/xwLldS5JnB4441iS50ha9ZrkaA8.jpg",
-        "palette": [
-          {
-            "hex": "#0c180c",
-            "weight": 50.24
-          },
-          {
-            "hex": "#1d371c",
-            "weight": 17.05
-          },
-          {
-            "hex": "#41663a",
-            "weight": 16.83
-          },
-          {
-            "hex": "#6f9960",
-            "weight": 11.57
-          },
-          {
-            "hex": "#bdd2ae",
-            "weight": 4.32
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/dU07NZikdFAA5cK63yyHfy07uS4.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/dU07NZikdFAA5cK63yyHfy07uS4.jpg",
-        "palette": [
-          {
-            "hex": "#010101",
-            "weight": 59.87
-          },
-          {
-            "hex": "#465d4f",
-            "weight": 13.51
-          },
-          {
-            "hex": "#768d79",
-            "weight": 10.31
-          },
-          {
-            "hex": "#c6d6c0",
-            "weight": 8.41
-          },
-          {
-            "hex": "#293630",
-            "weight": 7.9
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/ihCDU8FulNvHQFqs01cEc7CE3zq.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/ihCDU8FulNvHQFqs01cEc7CE3zq.jpg",
-        "palette": [
-          {
-            "hex": "#130e0a",
-            "weight": 35.0
-          },
-          {
-            "hex": "#445031",
-            "weight": 23.43
-          },
-          {
-            "hex": "#90ab62",
-            "weight": 16.19
-          },
-          {
-            "hex": "#dad5bf",
-            "weight": 16.05
-          },
-          {
-            "hex": "#a47346",
-            "weight": 9.32
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/41KFyy8N4YDXGNWmpY1UsKU6VgP.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/41KFyy8N4YDXGNWmpY1UsKU6VgP.jpg",
-        "palette": [
-          {
-            "hex": "#050607",
-            "weight": 50.86
-          },
-          {
-            "hex": "#2d392d",
-            "weight": 18.63
-          },
-          {
-            "hex": "#61725d",
-            "weight": 16.87
-          },
-          {
-            "hex": "#c3cbbc",
-            "weight": 12.44
-          },
-          {
-            "hex": "#a91918",
-            "weight": 1.2
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/mCLRN9c3n4OAxmKxucZLDpeFB2Y.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/mCLRN9c3n4OAxmKxucZLDpeFB2Y.jpg",
-        "palette": [
-          {
-            "hex": "#0e0b09",
-            "weight": 45.69
-          },
-          {
-            "hex": "#44402c",
-            "weight": 20.85
-          },
-          {
-            "hex": "#819066",
-            "weight": 13.13
-          },
-          {
-            "hex": "#d5d1c1",
-            "weight": 12.8
-          },
-          {
-            "hex": "#b68456",
-            "weight": 7.53
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/lH9FcwMZrgk43ErF9HpillirGYX.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/lH9FcwMZrgk43ErF9HpillirGYX.jpg",
-        "palette": [
-          {
-            "hex": "#050706",
-            "weight": 59.19
-          },
-          {
-            "hex": "#73907b",
-            "weight": 12.48
-          },
-          {
-            "hex": "#46614e",
-            "weight": 12.03
-          },
-          {
-            "hex": "#1e3023",
-            "weight": 10.61
-          },
-          {
-            "hex": "#c8dac8",
-            "weight": 5.69
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 177311151,
-    "budget": 80000000,
-    "affiches_valides": true,
-    "statut_traitement": "v2_mis_a_jour"
-  },
-  {
-    "id": 57737,
-    "est_serie": false,
-    "type_media": "movie",
-    "est_animation": true,
-    "est_anime": false,
-    "titre": "Barbie : Le Secret des fées",
-    "titre_en": "Barbie: A Fairy Secret",
-    "titre_ja": "Barbie: A Fairy Secret",
-    "titre_original": "Barbie: A Fairy Secret",
-    "date_sortie": "2011-03-01",
-    "genres": [
-      "Animation",
-      "Familial",
-      "Fantastique"
-    ],
-    "duree_minutes": 72,
-    "realisateur": "William Lau",
-    "langue_origine": "en",
-    "note_moyenne": 6.873,
-    "popularite": 4.0836,
-    "resume_fr": "Dans sa nouvelle aventure, Barbie découvre un secret bien gardé : toutes ses amies sont des fées ! Un beau jour, Ken est enlevé par un groupe de fées malveillantes et est retenu prisonnier dans leur monde… C’est alors que les amies de Barbie se dévouent pour l’aider à sauver Ken en utilisant leurs pouvoirs magiques ! Barbie et sa rivale Raquelle s’envolent alors avec leurs amies enchantées pour un périlleux voyage, riche en rebondissements afin de retrouver Ken. Au cours de leur aventure, elles devront apprendre à s’entraider malgré leurs différends. Elles comprendront ainsi que la vraie magie n’appartient pas seulement au monde merveilleux qui les entoure mais aussi au pouvoir de l’amitié…",
-    "resume_en": "Barbie realises that fairies secretly surround everybody. She, along with the help of her friends, Taylor and Carrie, sets out to rescue Ken. He is taken to the secret fairy city, Gloss Angeles.",
-    "resume_ja": "",
-    "bande_annonce_url_fr": null,
-    "bande_annonce_url_en": "https://www.youtube.com/watch?v=q_zib0eFQQE",
-    "bande_annonce_url_ja": null,
-    "affiches_globales": [
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/wn2aoYKOonwMNKkzfgO5y4ji8pB.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/wn2aoYKOonwMNKkzfgO5y4ji8pB.jpg",
-        "palette": [
-          {
-            "hex": "#ebbaa7",
-            "weight": 50.27
-          },
-          {
-            "hex": "#c4538b",
-            "weight": 16.37
-          },
-          {
-            "hex": "#83a8d8",
-            "weight": 13.77
-          },
-          {
-            "hex": "#cecd53",
-            "weight": 10.15
-          },
-          {
-            "hex": "#db2cac",
-            "weight": 9.44
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/pVzQw5LVj6XDsuYR6y6jZeCqyrg.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/pVzQw5LVj6XDsuYR6y6jZeCqyrg.jpg",
-        "palette": [
-          {
-            "hex": "#110d57",
-            "weight": 43.41
-          },
-          {
-            "hex": "#2f42ac",
-            "weight": 23.8
-          },
-          {
-            "hex": "#111434",
-            "weight": 19.33
-          },
-          {
-            "hex": "#ad89b1",
-            "weight": 8.42
-          },
-          {
-            "hex": "#b13ec0",
-            "weight": 5.03
-          }
-        ]
-      },
-      {
-        "categorie": "origine",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/i5paqLEipaGur0aWPgveXwWgGSE.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/i5paqLEipaGur0aWPgveXwWgGSE.jpg",
-        "palette": [
-          {
-            "hex": "#e8be81",
-            "weight": 35.43
-          },
-          {
-            "hex": "#d09d96",
-            "weight": 25.73
-          },
-          {
-            "hex": "#d3496d",
-            "weight": 16.9
-          },
-          {
-            "hex": "#682c68",
-            "weight": 12.44
-          },
-          {
-            "hex": "#4ab5c8",
-            "weight": 9.5
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/xDM5YqErH2CKAKnTZ7Cl0889qJa.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/xDM5YqErH2CKAKnTZ7Cl0889qJa.jpg",
-        "palette": [
-          {
-            "hex": "#ddac7b",
-            "weight": 33.39
-          },
-          {
-            "hex": "#e2deda",
-            "weight": 18.76
-          },
-          {
-            "hex": "#ba468f",
-            "weight": 18.16
-          },
-          {
-            "hex": "#e590a1",
-            "weight": 16.25
-          },
-          {
-            "hex": "#7594c2",
-            "weight": 13.44
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/hy4xnSHC8cdCaRUtnvfSLv7Enre.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/hy4xnSHC8cdCaRUtnvfSLv7Enre.jpg",
-        "palette": [
-          {
-            "hex": "#d79d85",
-            "weight": 28.65
-          },
-          {
-            "hex": "#e4d9d7",
-            "weight": 25.65
-          },
-          {
-            "hex": "#ba4772",
-            "weight": 20.71
-          },
-          {
-            "hex": "#7986a5",
-            "weight": 14.72
-          },
-          {
-            "hex": "#c0b65a",
-            "weight": 10.27
-          }
-        ]
-      },
-      {
-        "categorie": "monde",
-        "affiche_w500": "https://image.tmdb.org/t/p/w500/u9dh1eK1yAauDVqLrU2084gT0do.jpg",
-        "affiche_original": "https://image.tmdb.org/t/p/original/u9dh1eK1yAauDVqLrU2084gT0do.jpg",
-        "palette": [
-          {
-            "hex": "#df4c92",
-            "weight": 27.69
-          },
-          {
-            "hex": "#d2b673",
-            "weight": 22.44
-          },
-          {
-            "hex": "#db918b",
-            "weight": 19.51
-          },
-          {
-            "hex": "#e1d8d5",
-            "weight": 16.4
-          },
-          {
-            "hex": "#5f81b2",
-            "weight": 13.96
-          }
-        ]
-      }
-    ],
-    "saisons": [],
-    "v2_complete": true,
-    "revenue": 0,
-    "budget": 0,
     "affiches_valides": true,
     "statut_traitement": "v2_mis_a_jour"
   }
