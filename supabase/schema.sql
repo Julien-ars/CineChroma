@@ -270,6 +270,15 @@ returns jsonb language sql stable set search_path = '' as $$
     'langues', (select coalesce(jsonb_agg(distinct langue), '[]'::jsonb) from public.oeuvres where langue <> ''))
 $$;
 
+-- Plusieurs fiches d'un coup (page Profil : les œuvres des favoris et des collections).
+-- Clés « movie_123 » / « tv_456 », 500 au plus ; les œuvres disparues sont ignorées.
+create or replace function public.fiches(p_cles text[])
+returns jsonb language sql stable set search_path = '' as $$
+  select coalesce(jsonb_agg(f.fiche) filter (where f.fiche is not null), '[]'::jsonb)
+  from (select distinct c from unnest(p_cles[1:500]) c where c ~ '^(movie|tv)_[0-9]{1,12}$') k
+  cross join lateral (select public.fiche(split_part(k.c, '_', 2)::bigint, split_part(k.c, '_', 1)) as fiche) f
+$$;
+
 -- ─── Palettes proches ────────────────────────────────────────────────
 
 -- ΔE entre une couleur et la plus proche d'une palette (couleurs absentes = null, ignorées)
@@ -376,7 +385,7 @@ grant  execute on function public.empreintes(), public.importer_lot(jsonb, jsonb
 
 grant execute on function
   public.recherche(text[], float8, text, text, text, text[], text[], boolean, text[], text, int, int),
-  public.fiche(bigint, text), public.listes(), public.palettes_proches(bigint, text, int, int)
+  public.fiche(bigint, text), public.fiches(text[]), public.listes(), public.palettes_proches(bigint, text, int, int)
 to anon, authenticated;
 
 -- Délai par requête pour les visiteurs sans compte (clé publique) : 6 s au lieu de 3 s.

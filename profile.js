@@ -10,6 +10,9 @@
 // Configuration
 const CONFIG = {
   DATA_URLS: ['./films_part1.json', './films_part2.json', './films_part3.json'],
+  // les œuvres des favoris et des collections viennent de la base en ligne (fonction « fiches »)
+  SUPABASE_URL: 'https://fibqurmgmgrnxmzutihc.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_WCrbXRGra2ELND1PQ2YvAw_QaJCH52M',
 };
 
 // SVG Preset Avatars
@@ -351,8 +354,79 @@ function getActiveViewFilmList() {
   return [];
 }
 
-// Load movies JSON databases
+// Clés d'œuvre (« movie_123 ») de tout ce qui est en favori ou en collection
+function clesOeuvresUtiles() {
+  const cles = new Set();
+  const ajouter = k => { const m = /^((?:movie|tv)_\d+):\d+$/.exec(String(k)); if (m) cles.add(m[1]); };
+  state.favorites.forEach(ajouter);
+  (state.collections || []).forEach(c => (c.posterKeys || []).forEach(ajouter));
+  return cles;
+}
+
+// Anciennes clés (titre_date) : seule la liste complète des œuvres permet de les convertir
+function aDesAnciennesCles() {
+  const vieille = k => !CCAuth.CLE_AFFICHE.test(String(k));
+  return [...state.favorites].some(vieille)
+    || (state.collections || []).some(c => (c.posterKeys || []).some(vieille));
+}
+
+// Une fiche de la base en ligne → même forme qu'une œuvre des JSON
+function depuisFiche(f) {
+  f.affiches_globales = (f.affiches_globales || []).map(a => ({
+    categorie: a.categorie || '', type: a.categorie || '',
+    affiche_w500: `https://image.tmdb.org/t/p/w500${a.chemin}`,
+    affiche_original: `https://image.tmdb.org/t/p/original${a.chemin}`,
+    palette: a.palette || [],
+  }));
+  f.affiches = f.affiches_globales;
+  return f;
+}
+
+async function chargerFiches(cles) {
+  const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/fiches`, {
+    method: 'POST',
+    headers: { apikey: CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_cles: cles }),
+  });
+  if (!res.ok) throw new Error(`fiches : HTTP ${res.status}`);
+  return (await res.json()).map(depuisFiche);
+}
+
+// Charge les œuvres qui manquent encore (après connexion, les favoris du compte arrivent)
+let _fichesEnCours = null;
+async function completerOeuvres() {
+  if (state.toutesOeuvres) return;
+  if (_fichesEnCours) await _fichesEnCours;
+  const deja = new Set(state.allFilms.map(f => `${f.type_media}_${f.id}`));
+  const manquantes = [...clesOeuvresUtiles()].filter(k => !deja.has(k));
+  if (!manquantes.length) return;
+  _fichesEnCours = (async () => {
+    for (let i = 0; i < manquantes.length; i += 200) {
+      const lot = manquantes.slice(i, i + 200);
+      let films = null;
+      for (let essai = 1; essai <= 3 && !films; essai++) {
+        try { films = await chargerFiches(lot); }
+        catch (err) { if (essai === 3) throw err; await new Promise(r => setTimeout(r, 400 * essai)); }
+      }
+      applyFilmOverrides(films);
+      state.allFilms.push(...films);
+    }
+  })();
+  try { await _fichesEnCours; } finally { _fichesEnCours = null; }
+}
+
+// Œuvres de la page : seulement celles des favoris et des collections, depuis la base en ligne
+// (quelques Ko au lieu des trois films_part*.json, ≈ 110 Mo). Liste complète seulement s'il
+// reste d'anciennes clés à convertir, ou si la base en ligne ne répond pas.
 async function loadDatabase() {
+  if (!aDesAnciennesCles()) {
+    try {
+      await completerOeuvres();
+      return;
+    } catch (err) {
+      console.warn('[CineChroma] Base en ligne indisponible, repli sur les fichiers complets', err);
+    }
+  }
   try {
     const dataParts = await fetchJsonSequential(CONFIG.DATA_URLS);
     
@@ -366,6 +440,7 @@ async function loadDatabase() {
     });
 
     applyFilmOverrides(state.allFilms);
+    state.toutesOeuvres = true;
   } catch (err) {
     console.error('Failed to load films database:', err);
     showToast("Erreur de chargement de la base de données.");
@@ -379,9 +454,11 @@ function showLogin() {
 }
 
 // Display dashboard container
-function showDashboard() {
+async function showDashboard() {
   dom.loggedOutContainer.setAttribute('hidden', '');
   dom.loggedInContainer.removeAttribute('hidden');
+  // favoris et collections du compte : leurs œuvres doivent être là avant d'afficher
+  try { await completerOeuvres(); } catch (err) { console.warn('[CineChroma] Œuvres du compte', err); }
   
   // Re-sync user info
   syncSidebarInfo();
