@@ -245,7 +245,7 @@ def refresh_recent_media(session, film: dict) -> list:
     return changed
 
 
-def run_weekly_sync(max_new_films: int = 40, days_window: int = 60, dry_run: bool = False,
+def run_weekly_sync(max_new_films: int = 80, days_window: int = 60, dry_run: bool = False,
                     skip_new: bool = False, skip_refresh: bool = False):
     print("=" * 65)
     print("🎬 CINECHROMA — SYNCHRONISATION HEBDOMADAIRE AUTOMATISÉE")
@@ -386,7 +386,7 @@ def run_weekly_sync(max_new_films: int = 40, days_window: int = 60, dry_run: boo
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Synchronisation hebdomadaire CineChroma")
-    parser.add_argument("--max-new-films", type=int, default=40, help="Nombre max de nouvelles œuvres à ajouter (défaut: 40)")
+    parser.add_argument("--max-new-films", type=int, default=80, help="Nombre max de nouvelles œuvres à ajouter (défaut: 80)")
     parser.add_argument("--days-window", type=int, default=60, help="Fenêtre en jours pour actualiser les œuvres récentes : résumés, affiches, notes (défaut: 60)")
     parser.add_argument("--dry-run", action="store_true", help="Simuler l'exécution sans sauvegarder les JSON")
     parser.add_argument("--skip-new", action="store_true", help="Ne pas ajouter de nouveaux films")
