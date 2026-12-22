@@ -13440,3 +13440,74 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
 .cc-seasons-arrow:hover { background: var(--text-1); color: var(--bg); }
 /* au doigt, on fait glisser : pas de flèches */
 @media (hover: none) { .cc-seasons-arrow { display: none; } }
+
+/* ─── SÉLECTION MULTIPLE (ordinateur) ─────────────────────── */
+.card-select {
+  position: absolute; top: 10px; left: 10px; z-index: 4;
+  width: 24px; height: 24px; border-radius: 50%; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85); color: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  opacity: 0; transform: scale(0.9); cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease;
+}
+.card-select:hover { background: rgba(0, 0, 0, 0.7); color: rgba(255, 255, 255, 0.6); }
+.film-card:hover .card-select,
+body.selection-active .card-select { opacity: 1; transform: scale(1); }
+.card-select.selected { background: #ffffff; border-color: #ffffff; color: #0F0F0F; }
+/* le pourcentage laisse la place à la case */
+.film-card.selectable .card-match-badge { left: 42px; top: 12px; }
+
+/* carte cochée : cadre net, affiche légèrement en retrait */
+.film-card.is-selected { transform: scale(0.95); }
+.film-card.is-selected:hover { transform: scale(0.96); }
+.film-card.is-selected::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(0, 0, 0, 0.35);
+}
+/* en mode sélection, les cartes non cochées s'effacent un peu */
+body.selection-active .film-card.selectable:not(.is-selected) .card-poster { opacity: 0.72; transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+body.selection-active .film-card.selectable:not(.is-selected):hover .card-poster { opacity: 1; }
+body.selection-active .film-card.selectable .card-fav-btn,
+body.selection-active .film-card.selectable .card-col-btn { display: none; }
+body.selection-active .film-card.selectable { cursor: copy; }
+
+.selection-bar {
+  position: fixed; left: 50%; bottom: 24px; z-index: 420;
+  transform: translate(-50%, 24px); opacity: 0;
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 8px 8px 8px;
+  background: var(--text-1); color: var(--bg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  max-width: calc(100vw - 120px);
+}
+.selection-bar.visible { transform: translate(-50%, 0); opacity: 1; }
+.selection-bar[hidden] { display: none; }
+.selection-bar-text { display: flex; flex-direction: column; padding: 0 14px 0 4px; min-width: 0; }
+.selection-bar-count { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.selection-bar-hint { font-size: 0.66rem; opacity: 0.6; white-space: nowrap; }
+.selection-bar-close,
+.selection-bar-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px;
+  background: transparent; color: inherit; border: 1px solid transparent;
+  font: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.selection-bar-close { width: 36px; padding: 0; justify-content: center; opacity: 0.8; }
+.selection-bar-close:hover, .selection-bar-btn:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); opacity: 1; }
+.selection-bar-btn.active svg { fill: #ff5566; stroke: #ff5566; }
+.selection-bar-btn.primary { background: var(--bg); color: var(--text-1); }
+.selection-bar-btn.primary:hover { background: color-mix(in srgb, var(--bg) 85%, var(--text-1)); }
+.selection-bar-btn[hidden] { display: none; }
+.selection-bar-sep { width: 1px; height: 22px; background: currentColor; opacity: 0.2; margin: 0 2px; }
+body.selection-active .toast { bottom: 92px; }
+
+.col-chooser-checkbox.partial { background: var(--text-1); border-color: var(--text-1); }
+.col-chooser-checkbox.partial svg { color: var(--bg); }
+
+@media (hover: none), (pointer: coarse) {
+  .card-select, .selection-bar { display: none !important; }
+}

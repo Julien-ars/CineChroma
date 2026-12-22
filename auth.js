@@ -180,6 +180,20 @@
   const retirerDeCollection = (id, cle) =>
     rest(`collection_affiches?collection_id=eq.${id}&cle=eq.${encodeURIComponent(cle)}`, { method: 'DELETE' });
 
+  // Par lots (sélection multiple) : une seule requête pour plusieurs affiches.
+  const listeIn = cles => encodeURIComponent(`(${cles.map(c => `"${c}"`).join(',')})`);
+  const ajouterFavoris = cles => cles.length ? rest('favoris', {
+    method: 'POST', body: cles.map(cle => ({ cle })), headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+  }) : Promise.resolve();
+  const retirerFavoris = cles => cles.length
+    ? rest(`favoris?cle=in.${listeIn(cles)}`, { method: 'DELETE' }) : Promise.resolve();
+  const ajouterACollectionLot = (id, cles) => cles.length ? rest('collection_affiches', {
+    method: 'POST', body: cles.map(cle => ({ collection_id: id, cle })),
+    headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+  }) : Promise.resolve();
+  const retirerDeCollectionLot = (id, cles) => cles.length
+    ? rest(`collection_affiches?collection_id=eq.${id}&cle=in.${listeIn(cles)}`, { method: 'DELETE' }) : Promise.resolve();
+
   // Verse dans le compte ce qui a été fait sans compte dans ce navigateur.
   async function verserDonneesLocales() {
     const favs = lireJSON(K.favoris, []).filter(k => CLE_AFFICHE.test(k));
@@ -423,6 +437,7 @@
     reglesMotDePasse, motDePasseValide, chargerProfil, majProfil,
     chargerDonnees, ajouterFavori, retirerFavori, creerCollection, majCollection, supprimerCollection,
     ajouterACollection, retirerDeCollection, migrerCles, message, CLE_AFFICHE,
+    ajouterFavoris, retirerFavoris, ajouterACollectionLot, retirerDeCollectionLot,
     proposerOeuvre, propositionsOuvertes, estAdmin, propositionsATraiter, trancherProposition,
   };
 })();

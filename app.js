@@ -179,6 +179,18 @@ const I18N = {
     favorites:           'Favoris',
     fav_added:           'Ajouté aux favoris',
     fav_removed:         'Retiré des favoris',
+    sel_count_one:       '1 affiche sélectionnée',
+    sel_count:           '{n} affiches sélectionnées',
+    sel_all:             'Tout sélectionner',
+    sel_like:            'J\'aime',
+    sel_unlike:          'Retirer des favoris',
+    sel_collect:         'Ajouter à une collection',
+    sel_clear:           'Annuler la sélection',
+    sel_check:           'Sélectionner cette affiche',
+    sel_liked:           '{n} affiche(s) ajoutée(s) aux favoris',
+    sel_unliked:         '{n} affiche(s) retirée(s) des favoris',
+    sel_col_desc:        'Collections pour les {n} affiches sélectionnées :',
+    sel_hint:            'Maj + clic : sélectionner une plage · Échap : annuler',
     copied_hex:          'Code copié dans le presse-papier !',
     downloading:         'Téléchargement de l\'affiche...',
     read_more:           'Lire la suite',
@@ -420,6 +432,18 @@ const I18N = {
     favorites:           'Favorites',
     fav_added:           'Added to favorites',
     fav_removed:         'Removed from favorites',
+    sel_count_one:       '1 poster selected',
+    sel_count:           '{n} posters selected',
+    sel_all:             'Select all',
+    sel_like:            'Like',
+    sel_unlike:          'Remove from favorites',
+    sel_collect:         'Add to a collection',
+    sel_clear:           'Clear selection',
+    sel_check:           'Select this poster',
+    sel_liked:           '{n} poster(s) added to favorites',
+    sel_unliked:         '{n} poster(s) removed from favorites',
+    sel_col_desc:        'Collections for the {n} selected posters:',
+    sel_hint:            'Shift + click: select a range · Esc: cancel',
     copied_hex:          'Hex code copied to clipboard!',
     downloading:         'Downloading poster...',
     read_more:           'Read more',
@@ -660,6 +684,18 @@ const I18N = {
       favorites:           'お気に入り',
       fav_added:           'お気に入りに追加しました',
       fav_removed:         'お気に入りから削除しました',
+      sel_count_one:       '1枚のポスターを選択中',
+      sel_count:           '{n}枚のポスターを選択中',
+      sel_all:             'すべて選択',
+      sel_like:            'いいね',
+      sel_unlike:          'いいねを解除',
+      sel_collect:         'コレクションに追加',
+      sel_clear:           '選択を解除',
+      sel_check:           'このポスターを選択',
+      sel_liked:           '{n}枚のポスターをいいねに追加しました',
+      sel_unliked:         '{n}枚のポスターをいいねから削除しました',
+      sel_col_desc:        '選択した{n}枚のポスターのコレクション：',
+      sel_hint:            'Shift + クリック：範囲選択 · Esc：キャンセル',
       copied_hex:          '16進数コードがクリップボードにコピーされました！',
       downloading:         'ポスターをダウンロード中...',
       read_more:           '続きを読む',
@@ -2880,6 +2916,9 @@ function buildCard(film, ratioClass) {
       : `<div class="card-poster-placeholder">◻</div>`
     }
     ${matchScore !== null ? `<div class="card-match-badge">${matchScore}%</div>` : ''}
+    ${SELECTION_POSSIBLE.matches ? `<button class="card-select${selection.keys.has(posterKey) ? ' selected' : ''}" aria-label="${esc(t('sel_check'))}" aria-pressed="${selection.keys.has(posterKey)}" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+    </button>` : ''}
     <button class="card-fav-btn${isFav ? ' active' : ''}" aria-label="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" width="13" height="13">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -2917,7 +2956,23 @@ function buildCard(film, ratioClass) {
 
   const affiches2 = film.affiches || [];
   const clickedPosterIndex2 = Math.max(0, affiches2.findIndex(a => (a.affiche_w500 || a.affiche_original) === src));
-  card.addEventListener('click', () => openModal(film, clickedPosterIndex2));
+  if (SELECTION_POSSIBLE.matches) {
+    card.classList.add('selectable');
+    if (selection.keys.has(posterKey)) card.classList.add('is-selected');
+    card.querySelector('.card-select').addEventListener('click', e => {
+      e.stopPropagation();
+      basculerSelection(card, e.shiftKey);
+    });
+  }
+  card.addEventListener('click', e => {
+    // en mode sélection (ou Ctrl / Cmd + clic), un clic coche au lieu d'ouvrir la fiche
+    if (SELECTION_POSSIBLE.matches && (selection.keys.size || e.ctrlKey || e.metaKey || e.shiftKey)) {
+      e.preventDefault();
+      basculerSelection(card, e.shiftKey);
+      return;
+    }
+    openModal(film, clickedPosterIndex2);
+  });
   if (film._light) {
     // la fiche est demandée dès le survol ou l'appui, pour s'ouvrir sans attente
     let hover = null;
@@ -2993,6 +3048,158 @@ function setupScrollTopBtn() {
     dom.scrollTopBtn.hidden = !show;
   }, { passive: true });
   dom.scrollTopBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+}
+
+/* ============================================================
+   SÉLECTION MULTIPLE (ordinateur) : cocher plusieurs affiches,
+   puis les mettre en favoris ou dans une collection d'un coup
+============================================================ */
+const SELECTION_POSSIBLE = window.matchMedia('(hover: hover) and (pointer: fine)');
+const selection = { keys: new Set(), derniere: null, barre: null };
+
+const avecN = (cle, n) => t(cle).replace('{n}', n);
+
+// Position d'une carte dans l'ordre des résultats (la grille en colonnes mélange l'ordre du DOM)
+function rangCarte(card) {
+  const id = card.dataset.id;
+  return state.sorted.findIndex(f => getFilmId(f) === id);
+}
+
+function marquerCarte(card) {
+  const on = selection.keys.has(card.dataset.posterKey);
+  card.classList.toggle('is-selected', on);
+  const b = card.querySelector('.card-select');
+  if (b) { b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); }
+}
+
+function basculerSelection(card, plage = false) {
+  const key = card.dataset.posterKey;
+  if (!key) return;
+  if (plage && selection.derniere && selection.derniere !== card && selection.derniere.isConnected) {
+    // Maj + clic : tout ce qui se trouve entre la dernière carte cochée et celle-ci
+    const a = rangCarte(selection.derniere), b = rangCarte(card);
+    const [lo, hi] = a < b ? [a, b] : [b, a];
+    $$('.film-card.selectable[data-poster-key]').forEach(c => {
+      const r = rangCarte(c);
+      if (r >= lo && r <= hi) { selection.keys.add(c.dataset.posterKey); marquerCarte(c); }
+    });
+  } else if (selection.keys.has(key)) {
+    selection.keys.delete(key);
+  } else {
+    selection.keys.add(key);
+  }
+  selection.derniere = card;
+  marquerCarte(card);
+  majBarreSelection();
+}
+
+function viderSelection() {
+  selection.keys.clear();
+  selection.derniere = null;
+  $$('.film-card.is-selected').forEach(marquerCarte);
+  majBarreSelection();
+}
+
+function construireBarreSelection() {
+  const barre = document.createElement('div');
+  barre.className = 'selection-bar';
+  barre.setAttribute('role', 'toolbar');
+  barre.hidden = true;
+  barre.innerHTML = `
+    <button class="selection-bar-close" data-act="clear" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="selection-bar-text">
+      <span class="selection-bar-count"></span>
+      <span class="selection-bar-hint"></span>
+    </div>
+    <button class="selection-bar-btn" data-act="all" type="button"></button>
+    <span class="selection-bar-sep" aria-hidden="true"></span>
+    <button class="selection-bar-btn" data-act="like" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span></span>
+    </button>
+    <button class="selection-bar-btn primary" data-act="collect" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span></span>
+    </button>`;
+  barre.addEventListener('click', e => {
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'clear') viderSelection();
+    else if (act === 'all') toutSelectionner();
+    else if (act === 'like') aimerSelection();
+    else if (act === 'collect') openCollectionChooserLot();
+  });
+  document.body.appendChild(barre);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && selection.keys.size && dom.colChooserModal.hasAttribute('hidden') && !state.modalFilm) viderSelection();
+  });
+  selection.barre = barre;
+  return barre;
+}
+
+function majBarreSelection() {
+  const n = selection.keys.size;
+  const barre = selection.barre || (n ? construireBarreSelection() : null);
+  document.body.classList.toggle('selection-active', n > 0);
+  if (!barre) return;
+  if (!n) { barre.classList.remove('visible'); setTimeout(() => { if (!selection.keys.size) barre.hidden = true; }, 220); return; }
+  barre.hidden = false;
+  requestAnimationFrame(() => barre.classList.add('visible'));
+  const tousAimes = [...selection.keys].every(k => state.favorites.has(k));
+  barre.querySelector('.selection-bar-count').textContent = n === 1 ? t('sel_count_one') : avecN('sel_count', n);
+  barre.querySelector('.selection-bar-hint').textContent = t('sel_hint');
+  barre.querySelector('[data-act="clear"]').setAttribute('aria-label', t('sel_clear'));
+  barre.querySelector('[data-act="clear"]').title = t('sel_clear');
+  barre.querySelector('[data-act="all"]').textContent = t('sel_all');
+  const like = barre.querySelector('[data-act="like"]');
+  like.querySelector('span').textContent = tousAimes ? t('sel_unlike') : t('sel_like');
+  like.classList.toggle('active', tousAimes);
+  const collect = barre.querySelector('[data-act="collect"]');
+  collect.querySelector('span').textContent = t('sel_collect');
+  collect.hidden = !state.user; // les collections demandent un compte, comme sur les cartes
+}
+
+function toutSelectionner() {
+  $$('.film-card.selectable[data-poster-key]').forEach(c => { selection.keys.add(c.dataset.posterKey); marquerCarte(c); });
+  majBarreSelection();
+}
+
+// Met toutes les affiches cochées en favoris (ou les retire si elles y sont toutes déjà).
+function aimerSelection() {
+  const keys = [...selection.keys];
+  if (!keys.length) return;
+  const retirer = keys.every(k => state.favorites.has(k));
+  const changees = keys.filter(k => retirer || !state.favorites.has(k));
+  changees.forEach(k => retirer ? state.favorites.delete(k) : state.favorites.add(k));
+
+  if (!state.user && !state.hasSeenGuestLikePrompt) {
+    state.hasSeenGuestLikePrompt = true;
+    localStorage.setItem('cinechroma_guest_prompt_seen', 'true');
+    showToast(t('guest_like_prompt'));
+  } else {
+    showToast(avecN(retirer ? 'sel_unliked' : 'sel_liked', changees.length));
+  }
+  localStorage.setItem('cinechroma_favorites', JSON.stringify([...state.favorites]));
+  if (state.user) {
+    const valides = changees.filter(k => CCAuth.CLE_AFFICHE.test(k));
+    (retirer ? CCAuth.retirerFavoris(valides) : CCAuth.ajouterFavoris(valides)).catch(erreurSynchro);
+  }
+  $$('.film-card[data-poster-key]').forEach(majBoutonsCarte);
+  buildDrawerGenreChips();
+  viderSelection();
+  if (state.activeGenres.has('__favorites__')) applyFiltersAndRender();
+}
+
+function openCollectionChooserLot() {
+  if (!selection.keys.size) return;
+  state.chooserKeys = [...selection.keys];
+  state.chooserFilm = null;
+  const desc = dom.colChooserModal.querySelector('.col-chooser-desc');
+  if (desc) desc.textContent = avecN('sel_col_desc', state.chooserKeys.length);
+  renderCollectionChooserList();
+  dom.colChooserModal.removeAttribute('hidden');
+  document.body.style.overflow = 'hidden';
 }
 
 /* ============================================================
@@ -3296,7 +3503,7 @@ async function handleCreateCollection(e) {
   dom.profileCollectionsCount.textContent = `${state.collections.length} collections`;
   showToast(t('collection_created'));
   
-  if (state.chooserFilm) {
+  if (state.chooserFilm || state.chooserKeys) {
     renderCollectionChooserList();
   }
 }
@@ -3305,6 +3512,7 @@ async function handleCreateCollection(e) {
    COLLECTION CHOOSER POPUP & HELPERS
 ============================================================ */
 function openCollectionChooser(film, posterIndex, triggerEl) {
+  state.chooserKeys = null;
   state.chooserFilm = film;
   state.chooserPosterIndex = (posterIndex !== undefined) ? posterIndex : state.modalPosterIndex;
   renderCollectionChooserList();
@@ -3316,10 +3524,20 @@ function closeCollectionChooser() {
   dom.colChooserModal.setAttribute('hidden', '');
   document.body.style.overflow = '';
   state.chooserFilm = null;
+  if (state.chooserKeys) {
+    // fenêtre ouverte depuis la sélection multiple : la sélection a servi, on la vide
+    const servi = state.chooserLotModifie;
+    state.chooserKeys = null;
+    state.chooserLotModifie = false;
+    const desc = dom.colChooserModal.querySelector('.col-chooser-desc');
+    if (desc) desc.textContent = t('add_to_collections_desc');
+    if (servi) viderSelection();
+  }
 }
 
 function renderCollectionChooserList() {
   dom.colChooserList.innerHTML = '';
+  if (state.chooserKeys) return renderCollectionChooserLot();
   if (!state.chooserFilm) return;
   const filmId = getFilmId(state.chooserFilm);
   const posterKey = getPosterKey(filmId, state.chooserPosterIndex || 0);
@@ -3371,6 +3589,52 @@ function renderCollectionChooserList() {
       updateDetailsModalCollectionBtn(filmId);
     });
     
+    dom.colChooserList.appendChild(item);
+  });
+}
+
+// Même liste, pour plusieurs affiches : cochée si elles y sont toutes ; un clic ajoute
+// celles qui manquent, ou retire tout le lot s'il y est déjà en entier.
+function renderCollectionChooserLot() {
+  const keys = state.chooserKeys;
+  if (state.collections.length === 0) {
+    dom.colChooserList.innerHTML = `<div style="text-align:center; padding:16px; font-size:0.78rem; color:var(--text-3);">Aucune collection. Créez-en une ci-dessous !</div>`;
+    return;
+  }
+  state.collections.forEach(col => {
+    if (!col.posterKeys) col.posterKeys = [];
+    const dedans = keys.filter(k => col.posterKeys.includes(k)).length;
+    const toutes = dedans === keys.length;
+    const item = document.createElement('div');
+    item.className = 'col-chooser-item';
+    item.innerHTML = `
+      <div class="col-chooser-item-left">
+        <div class="col-chooser-checkbox${toutes ? ' checked' : (dedans ? ' partial' : '')}">
+          ${toutes ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><polyline points="20 6 9 17 4 12"/></svg>`
+                   : (dedans ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><path d="M6 12h12"/></svg>` : '')}
+        </div>
+        <span class="col-chooser-name">${esc(col.title)}</span>
+      </div>
+      <span class="col-chooser-count">${col.posterKeys.length}</span>
+    `;
+    item.addEventListener('click', () => {
+      const changees = toutes ? keys.slice() : keys.filter(k => !col.posterKeys.includes(k));
+      if (toutes) col.posterKeys = col.posterKeys.filter(k => !keys.includes(k));
+      else col.posterKeys.push(...changees);
+      const n = changees.length;
+      showToast(state.lang === 'en'
+        ? `${n} poster(s) ${toutes ? 'removed from' : 'added to'} "${col.title}"`
+        : `${n} affiche(s) ${toutes ? 'retirée(s) de' : 'ajoutée(s) à'} la collection "${col.title}"`);
+      localStorage.setItem('cinechroma_collections', JSON.stringify(state.collections));
+      if (state.user) {
+        const valides = changees.filter(k => CCAuth.CLE_AFFICHE.test(k));
+        (toutes ? CCAuth.retirerDeCollectionLot(col.id, valides) : CCAuth.ajouterACollectionLot(col.id, valides))
+          .catch(erreurSynchro);
+      }
+      state.chooserLotModifie = true;
+      renderCollectionChooserList();
+      new Set(keys.map(k => parsePosterKey(k).filmId)).forEach(syncCardCollectionStates);
+    });
     dom.colChooserList.appendChild(item);
   });
 }
