@@ -36,7 +36,7 @@ MIN_VOTES_THRESHOLD = 50
 MIN_RUNTIME_MINUTES = 15
 
 
-def evaluate_quality_gate(session, tmdb_id: int, media_type: str = "movie") -> tuple:
+def evaluate_quality_gate(session, tmdb_id: int, media_type: str = "movie", min_votes: int = None) -> tuple:
     """
     Évalue si un film ou une série TMDb satisfait aux critères de qualité pour intégrer la base globale.
     Retourne (is_valid: bool, reason: str, raw_data: dict)
@@ -55,9 +55,11 @@ def evaluate_quality_gate(session, tmdb_id: int, media_type: str = "movie") -> t
             return False, "Contenu adulte non éligible au catalogue public", data
         
         # 2. Vérification du nombre de votes (popularité & légitimité)
+        # (min_votes=0 pour les sorties en salle en France : un film qui vient de sortir a encore peu de votes)
+        seuil = MIN_VOTES_THRESHOLD if min_votes is None else min_votes
         vote_count = data.get("vote_count", 0)
-        if vote_count < MIN_VOTES_THRESHOLD:
-            return False, f"Notoriété restreinte ({vote_count} votes sur TMDb, minimum requis: {MIN_VOTES_THRESHOLD})", data
+        if vote_count < seuil:
+            return False, f"Notoriété restreinte ({vote_count} votes sur TMDb, minimum requis: {seuil})", data
         
         # 3. Vérification de la durée (pour les films uniquement)
         if media_type == "movie":

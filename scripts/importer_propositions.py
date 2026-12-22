@@ -17,6 +17,7 @@ Variables : SUPABASE_URL, SUPABASE_SECRET_KEY (jamais dans le code), TMDB_BEARER
 import argparse
 import json
 import os
+import datetime
 import sys
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
@@ -72,6 +73,7 @@ def importer(sortie):
             print(f"   ❌ {e}")
             oeuvre = None
         if oeuvre and oeuvre.get("affiches_globales"):
+            oeuvre["date_ajout"] = datetime.date.today().isoformat()   # revue par la synchro pendant 60 jours
             films.insert(0, oeuvre)   # comme la synchro du lundi
             presentes.add(cle)
             ajoutes += 1

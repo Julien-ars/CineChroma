@@ -10,6 +10,7 @@ Site statique (JavaScript sans framework), déployé par Vercel depuis la branch
 - Pas de changement de comportement du site sans l'annoncer. Un commit par thème, messages clairs.
 - Ne pas pousser sur `main` sans demande.
 - Le bot GitHub Actions pousse sur `main` chaque lundi (synchro TMDb) : faire `git pull` avant tout commit.
+- Synchro du lundi (`scripts/sync_weekly.py`, 40 ajouts max) : films à l'affiche et à venir en France (sans minimum de votes, `region=FR`, 5 pages), puis tendances mondiales films + séries (50 votes TMDb min., un quart de la limite ; séries journal / talk-show / téléréalité / feuilleton exclues). Elle recharge entièrement les œuvres sorties ou ajoutées (`date_ajout`) depuis ≤ 60 jours, et les œuvres à venir.
 - Pour tester en local : `python -m http.server 8000`. Ne pas utiliser `serve.py` pour de simples tests : son API réécrit les JSON.
 - Sur le PC de Julien, la connexion coupe plusieurs gros téléchargements simultanés (ERR_CONNECTION_RESET), en local comme sur Vercel ; `curl` n'est pas touché. Les JSON sont donc chargés un par un avec 3 essais (`loadData`, `game.js`, `profile.js`) : ne pas revenir à `Promise.all`.
 

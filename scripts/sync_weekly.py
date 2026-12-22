@@ -2,8 +2,10 @@
 """
 CineChroma — sync_weekly.py
 Script de synchronisation hebdomadaire automatisée :
-1. Intègre les films les plus populaires / tendances du moment (non encore répertoriés).
-2. Actualise les affiches et palettes UNIQUEMENT pour les films récents (sortis depuis <= 7 jours ou à venir).
+1. Intègre les nouveautés : films à l'affiche et à venir en France (sans minimum de votes),
+   films et séries tendance / populaires dans le monde (50 votes TMDb au moins).
+2. Actualise entièrement (résumés, affiches, palettes, notes) les œuvres récentes :
+   sorties depuis <= days_window jours, à venir, ou ajoutées au site depuis <= days_window jours.
 3. Actualise les données financières (box-office / recettes) des sorties récentes.
 4. Équilibre et sauvegarde les fichiers partitionnés films_part1/2/3.json.
 """
@@ -39,6 +41,20 @@ from pipeline_core import (
 )
 
 
+def _parse_date(date_str):
+    try:
+        y, m, d = [int(p) for p in str(date_str).split("-")[:3]]
+        return datetime.date(y, m, d)
+    except Exception:
+        return None
+
+
+def is_recently_added(film: dict, today: datetime.date, max_days: int) -> bool:
+    """Œuvre ajoutée au site depuis <= max_days jours (champ date_ajout, écrit à l'ajout)."""
+    d = _parse_date(film.get("date_ajout"))
+    return d is not None and (today - d).days <= max_days
+
+
 def is_film_in_window_for_poster_refresh(film: dict, today: datetime.date, max_days: int = 7) -> bool:
     """
     Une œuvre est éligible à l'actualisation complète (résumés, affiches, notes) si :
@@ -61,45 +77,73 @@ def is_film_in_window_for_poster_refresh(film: dict, today: datetime.date, max_d
         return False
 
 
+FR_MAX_PAGES = 5   # listes françaises : 20 œuvres par page
+# Genres TV écartés : journal (10763), téléréalité (10764), feuilleton (10766), talk-show (10767)
+GENRES_TV_EXCLUS = {10763, 10764, 10766, 10767}
+
+
+def _collect(session, url, media_type, source, seen, out):
+    """Ajoute à `out` les œuvres d'une liste TMDb (une page). Retourne le nombre total de pages."""
+    try:
+        resp = session.get(url, timeout=15, verify=False)
+        if resp.status_code != 200:
+            print(f"  ⚠️ {url} : HTTP {resp.status_code}")
+            return 0
+        data = resp.json()
+        for m in data.get("results", []):
+            mid = m.get("id")
+            key = (mid, media_type)
+            if not mid or key in seen or m.get("adult", False):
+                continue
+            if media_type == "tv" and GENRES_TV_EXCLUS & set(m.get("genre_ids") or []):
+                continue
+            seen.add(key)
+            out.append({
+                "id": mid,
+                "title": m.get("title") or m.get("name") or m.get("original_title") or m.get("original_name"),
+                "release_date": m.get("release_date") or m.get("first_air_date", ""),
+                "popularity": m.get("popularity", 0),
+                "vote_count": m.get("vote_count", 0),
+                "vote_average": m.get("vote_average", 0),
+                "media_type": media_type,
+                "source": source,
+            })
+        return int(data.get("total_pages") or 1)
+    except Exception as err:
+        print(f"  ⚠️ Erreur liste {url} : {err}")
+        return 0
+
+
 def get_trending_movie_ids(session, limit: int = 40) -> list:
-    """Récupère les IDs des films et séries les plus populaires et tendances du moment sur TMDb."""
-    print("🌐 Récupération des tendances et sorties cinéma/séries depuis TMDb...")
-    collected_ids = []
-    seen = set()
+    """
+    Nouveautés candidates, sans doublon (clé = id TMDb + type) :
+    - source "fr"    : films à l'affiche et à venir en France (toutes les pages, FR_MAX_PAGES au plus) ;
+    - source "monde" : films et séries tendance / populaires dans le monde (1re page).
+    Les sorties françaises passent en premier ; dans chaque groupe, les plus populaires d'abord.
+    """
+    print("🌐 Récupération des sorties en France et des tendances mondiales depuis TMDb...")
+    seen, fr, monde = set(), [], []
 
-    endpoints = [
-        ("https://api.themoviedb.org/3/trending/movie/week?language=fr-FR", "movie"),
-        ("https://api.themoviedb.org/3/movie/now_playing?language=fr-FR&page=1", "movie"),
-        ("https://api.themoviedb.org/3/movie/popular?language=fr-FR&page=1", "movie"),
-        ("https://api.themoviedb.org/3/trending/tv/week?language=fr-FR", "tv"),
-        ("https://api.themoviedb.org/3/tv/popular?language=fr-FR&page=1", "tv"),
-    ]
+    base = "https://api.themoviedb.org/3"
+    for liste in ("now_playing", "upcoming"):
+        page, total = 1, 1
+        while page <= min(total, FR_MAX_PAGES):
+            total = _collect(session, f"{base}/movie/{liste}?language=fr-FR&region=FR&page={page}", "movie", "fr", seen, fr)
+            page += 1
 
-    for ep, media_type in endpoints:
-        try:
-            resp = session.get(ep, timeout=10, verify=False)
-            if resp.status_code == 200:
-                results = resp.json().get("results", [])
-                for m in results:
-                    mid = m.get("id")
-                    # Filtrer le contenu pour adulte ou non pertinent
-                    if mid and mid not in seen and not m.get("adult", False):
-                        seen.add(mid)
-                        collected_ids.append({
-                            "id": mid,
-                            "title": m.get("title") or m.get("name") or m.get("original_title") or m.get("original_name"),
-                            "release_date": m.get("release_date") or m.get("first_air_date", ""),
-                            "popularity": m.get("popularity", 0),
-                            "vote_count": m.get("vote_count", 0),
-                            "vote_average": m.get("vote_average", 0),
-                            "media_type": media_type
-                        })
-        except Exception as err:
-            print(f"  ⚠️ Erreur endpoint {ep} : {err}")
+    for url, media_type in [
+        (f"{base}/trending/movie/week?language=fr-FR", "movie"),
+        (f"{base}/movie/now_playing?language=fr-FR&page=1", "movie"),
+        (f"{base}/movie/popular?language=fr-FR&page=1", "movie"),
+        (f"{base}/trending/tv/week?language=fr-FR", "tv"),
+        (f"{base}/tv/popular?language=fr-FR&page=1", "tv"),
+    ]:
+        _collect(session, url, media_type, "monde", seen, monde)
 
-    # Tri par popularité décroissante
-    collected_ids.sort(key=lambda x: x.get("popularity", 0), reverse=True)
-    return collected_ids
+    fr.sort(key=lambda x: x.get("popularity", 0), reverse=True)
+    monde.sort(key=lambda x: x.get("popularity", 0), reverse=True)
+    print(f"  📋 {len(fr)} sortie(s) en France, {len(monde)} œuvre(s) tendance dans le monde.")
+    return fr + monde
 
 
 def refresh_catalog_popularities(session, all_films: list, min_pop_threshold: float = 35.0, max_workers: int = 10) -> int:
@@ -201,7 +245,7 @@ def refresh_recent_media(session, film: dict) -> list:
     return changed
 
 
-def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: bool = False,
+def run_weekly_sync(max_new_films: int = 40, days_window: int = 60, dry_run: bool = False,
                     skip_new: bool = False, skip_refresh: bool = False):
     print("=" * 65)
     print("🎬 CINECHROMA — SYNCHRONISATION HEBDOMADAIRE AUTOMATISÉE")
@@ -211,7 +255,8 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: boo
 
     session = get_tmdb_session()
     all_films = load_database()
-    existing_ids = {f.get("id") for f in all_films if f.get("id")}
+    existing_keys = {(f.get("id"), f.get("type_media") or ("tv" if f.get("est_serie") else "movie"))
+                     for f in all_films if f.get("id")}
     today = datetime.date.today()
 
     # ─────────────────────────────────────────────────────────────
@@ -221,8 +266,12 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: boo
     refreshed_posters_count = 0
     refreshed_media_count = 0
     if not skip_refresh:
-        print(f"\n🔍 [1/2] Actualisation des œuvres récentes (sorties <= {days_window}j ou à venir)...")
-        eligible_films = [f for f in all_films if is_film_in_window_for_poster_refresh(f, today, days_window)]
+        print(f"\n🔍 [1/2] Actualisation des œuvres récentes (sorties ou ajoutées <= {days_window}j, ou à venir)...")
+        # Sorties récentes ou à venir, et œuvres ajoutées récemment (ex. une série commencée
+        # il y a des années : sa date de sortie est ancienne, mais TMDb peut encore se remplir)
+        eligible_films = [f for f in all_films
+                          if is_film_in_window_for_poster_refresh(f, today, days_window)
+                          or is_recently_added(f, today, days_window)]
         print(f"  📌 {len(eligible_films)} œuvre(s) dans la fenêtre d'actualisation.")
 
         for idx, film in enumerate(eligible_films, 1):
@@ -248,11 +297,13 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: boo
     trending = get_trending_movie_ids(session, limit=100)
 
     # 2a. Mise à jour instantanée de la popularité pour les films du catalogue présents dans le Top TMDb
-    film_id_map = {f.get("id"): f for f in all_films if f.get("id")}
+    # clé (id, type) : un film et une série peuvent partager un id TMDb
+    film_id_map = {(f.get("id"), f.get("type_media") or ("tv" if f.get("est_serie") else "movie")): f
+                   for f in all_films if f.get("id")}
     for m in trending:
-        mid = m.get("id")
-        if mid in film_id_map:
-            film = film_id_map[mid]
+        key = (m.get("id"), m.get("media_type"))
+        if key in film_id_map:
+            film = film_id_map[key]
             new_pop = round(m.get("popularity", 0), 2)
             new_votes = m.get("vote_count", 0)
             new_note = round(m.get("vote_average", 0), 2)
@@ -271,30 +322,43 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: boo
     if updated_pop_count > 0:
         print(f"  📈 Scores de popularité actualisés au total pour {updated_pop_count} œuvre(s) du catalogue.")
 
-    # 2c. Ajout des nouveaux films populaires (avec filtre de qualité strict)
+    # 2c. Ajout des nouveautés (films et séries)
+    #     Sorties en France : pas de minimum de votes (un film qui sort a encore peu de votes).
+    #     Tendances mondiales : 50 votes TMDb au moins (MIN_VOTES_THRESHOLD).
     if not skip_new:
         from import_community_films import evaluate_quality_gate
-        candidates = [m for m in trending if m["id"] not in existing_ids and m.get("media_type") == "movie"]
-        print(f"  📌 {len(candidates)} nouveau(x) film(s) potentiel(s) trouvé(s) (limite: {max_new_films}).")
+        candidates = [m for m in trending if (m["id"], m["media_type"]) not in existing_keys]
+        print(f"  📌 {len(candidates)} nouveauté(s) potentielle(s) trouvée(s) (limite: {max_new_films}).")
+        # Les tendances mondiales (dont les séries) passent d'abord, avec un quart de la limite :
+        # sinon, les sorties françaises, nombreuses, prendraient toutes les places.
+        quota_monde = max(1, max_new_films // 4)
+        monde = [m for m in candidates if m["source"] == "monde"]
+        fr = [m for m in candidates if m["source"] == "fr"]
+        ajoutes_monde = 0
 
-        for m in candidates:
+        for m in monde + fr:
             if added_films_count >= max_new_films:
                 break
-            mid = m["id"]
-            mtitle = m["title"]
-            print(f"\n  👉 Évaluation qualité [{added_films_count + 1}/{max_new_films}] : {mtitle} (ID: {mid})...")
-            
-            is_valid, reason, _ = evaluate_quality_gate(session, mid)
+            if m["source"] == "monde" and ajoutes_monde >= quota_monde:
+                continue
+            mid, mtype, mtitle = m["id"], m["media_type"], m["title"]
+            print(f"\n  👉 [{added_films_count + 1}/{max_new_films}] {mtitle} ({mtype}, {m['source']}, ID {mid})...")
+
+            is_valid, reason, _ = evaluate_quality_gate(session, mid, mtype,
+                                                        min_votes=0 if m["source"] == "fr" else None)
             if not is_valid:
                 print(f"    ⏩ Écarté ({reason}).")
                 continue
 
-            full_film = fetch_tmdb_movie_full(mid, session=session)
-            if full_film and full_film.get("affiches_globales"):
-                all_films.insert(0, full_film)
-                existing_ids.add(mid)
+            full = fetch_tmdb_media_full(mid, mtype, session=session)
+            if full and full.get("affiches_globales"):
+                full["date_ajout"] = today.isoformat()
+                all_films.insert(0, full)
+                existing_keys.add((mid, mtype))
                 added_films_count += 1
-                print(f"    ✅ Ajouté avec succès ({len(full_film['affiches_globales'])} affiches).")
+                if m["source"] == "monde":
+                    ajoutes_monde += 1
+                print(f"    ✅ Ajouté ({len(full['affiches_globales'])} affiches).")
             else:
                 print(f"    ⏩ Ignoré (pas d'affiches valides).")
     else:
@@ -305,7 +369,7 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: boo
     # ─────────────────────────────────────────────────────────────
     print("\n" + "=" * 65)
     print("📊 BILAN DE LA SYNCHRONISATION :")
-    print(f"  • Nouveaux films ajoutés : {added_films_count}")
+    print(f"  • Nouvelles œuvres ajoutées : {added_films_count}")
     print(f"  • Œuvres récentes actualisées : {refreshed_media_count} (dont affiches : {refreshed_posters_count})")
     print(f"  • Scores de popularité actualisés : {updated_pop_count}")
     print(f"  • Total films dans la base : {len(all_films)}")
@@ -322,7 +386,7 @@ def run_weekly_sync(max_new_films: int = 10, days_window: int = 60, dry_run: boo
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Synchronisation hebdomadaire CineChroma")
-    parser.add_argument("--max-new-films", type=int, default=10, help="Nombre max de nouveaux films populaires à ajouter (défaut: 10)")
+    parser.add_argument("--max-new-films", type=int, default=40, help="Nombre max de nouvelles œuvres à ajouter (défaut: 40)")
     parser.add_argument("--days-window", type=int, default=60, help="Fenêtre en jours pour actualiser les œuvres récentes : résumés, affiches, notes (défaut: 60)")
     parser.add_argument("--dry-run", action="store_true", help="Simuler l'exécution sans sauvegarder les JSON")
     parser.add_argument("--skip-new", action="store_true", help="Ne pas ajouter de nouveaux films")
