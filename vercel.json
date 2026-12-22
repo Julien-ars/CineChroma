@@ -1,8 +1,15 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "cinechroma.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "cinechroma.vercel.app"
+        }
+      ],
       "destination": "https://cinechroma.fr/:path*",
       "permanent": true
     }

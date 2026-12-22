@@ -724,7 +724,7 @@ function renderPalette() {
   const neutres = toutes.filter(neutre).slice(0, 4).map(c => ({ ...c, w: c.w * 0.5 })).sort((a, b) => b.l - a.l);
   const couleurs = [...franches, ...neutres];
   bande.innerHTML = couleurs.map(c =>
-    `<a class="pf-swatch" href="./index.html?colors=${c.hex.slice(1)}" style="flex-grow:${c.w.toFixed(2)};--c:${c.hex}" title="${c.hex}" aria-label="${c.hex}"></a>`
+    `<a class="pf-swatch" href="./?colors=${c.hex.slice(1)}" style="flex-grow:${c.w.toFixed(2)};--c:${c.hex}" title="${c.hex}" aria-label="${c.hex}"></a>`
   ).join('');
   section.hidden = false;
 }
@@ -1685,7 +1685,7 @@ function renderModalPalette(palette) {
     // Redirect on click: return to gallery with active color filter!
     dot.addEventListener('click', () => {
       closeModal();
-      window.location.href = `./index.html?colors=${hex.replace('#','')}`;
+      window.location.href = `./?colors=${hex.replace('#','')}`;
     });
     
     dom.modalPalette.appendChild(dot);

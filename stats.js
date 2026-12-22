@@ -134,7 +134,7 @@
     try { dn = new Intl.DisplayNames([lang], { type: 'language' }); } catch (e) { /* ancien navigateur */ }
     return c => { const n = dn ? dn.of(c) : c; return n ? n[0].toUpperCase() + n.slice(1) : c; };
   })();
-  const galerie = titre => `./index.html?q=${encodeURIComponent(titre)}`;
+  const galerie = titre => `./?q=${encodeURIComponent(titre)}`;
   const court = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' });
   const date = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' });
 
@@ -253,7 +253,7 @@
       <div class="st-rows">
         <div class="st-row st-row--head"><span></span><span></span><span>${T.lum}</span></div>
         ${g.map(x => ligne(esc(nomGenre(x.nom)), nf.format(x.n), x,
-          `<a class="st-row-link" href="./index.html?genres=${encodeURIComponent(x.nom)}">${T.voir_genre}</a>`)).join('')}
+          `<a class="st-row-link" href="./?genres=${encodeURIComponent(x.nom)}">${T.voir_genre}</a>`)).join('')}
       </div>`));
 
     html.push(section('langues', T.langue_t, T.langue_d, `

@@ -1384,7 +1384,7 @@ function initUserSession() {
   if (logoutLink) {
     logoutLink.addEventListener('click', (e) => {
       e.preventDefault();
-      const fin = () => { window.location.href = './index.html'; };
+      const fin = () => { window.location.href = './'; };
       if (window.CCAuth) CCAuth.deconnecter().finally(fin); else fin();
     });
   }
@@ -1681,9 +1681,9 @@ function setupPageTransitions() {
     }
     // Check if staying on the same page
     const pathname = window.location.pathname;
-    const isSamePage = href === '#' || href === './index.html#' || 
-                       (href.includes('about.html') && pathname.includes('about.html')) ||
-                       (href.includes('contact.html') && pathname.includes('contact.html'));
+    const isSamePage = href === '#' || href === './#' || href === './' && /^\/(index(\.html)?)?$/.test(pathname) || 
+                       (href.includes('about') && /\/about(\.html)?$/.test(pathname)) ||
+                       (href.includes('contact') && /\/contact(\.html)?$/.test(pathname));
     if (isSamePage) return;
     
     e.preventDefault();
