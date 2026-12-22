@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CineChroma — En savoir plus &amp; Coulisses techniques</title>
-  <meta name="description" content="Découvrez l'histoire, la science des couleurs et l'architecture technique derrière le moteur de recherche colorimétrique CineChroma." />
+  <title>CineChroma — À propos</title>
+  <meta name="description" content="Comment CineChroma range les affiches de films, séries et animés par couleur : les données, les palettes, la recherche et le projet." />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Shrikhand&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css?v=3.21.0" />
+  <link rel="stylesheet" href="./about.css?v=1.0.1" />
 </head>
 <body>
 
@@ -57,558 +58,117 @@
   </header>
 
   <!-- HERO -->
-  <section class="about-page-hero">
-    <div class="about-hero-glow"></div>
-    <div class="about-hero-content">
-      <h1 class="about-hero-title" data-i18n="about_hero_title">Révéler l'âme chromatique du 7e art.</h1>
-      <p class="about-hero-subtitle" data-i18n="about_hero_subtitle">
-        CineChroma est une expérience interactive de Data Science et de Design Web qui décompose les affiches du cinéma mondial sous le spectre de la couleur.
-      </p>
-      <div class="about-stats-bar">
-        <div class="stat-card">
-          <div class="stat-value" data-i18n="stat_posters_val">99 499</div>
-          <div class="stat-label" data-i18n="stat_posters_lbl">Affiches HD</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" data-i18n="stat_space_val">LAB</div>
-          <div class="stat-label" data-i18n="stat_space_lbl">Espace Perceptuel</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" data-i18n="stat_kmeans_val">K-Means</div>
-          <div class="stat-label" data-i18n="stat_kmeans_lbl">Extraction Locale</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" data-i18n="stat_clientside_val">100%</div>
-          <div class="stat-label" data-i18n="stat_clientside_lbl">Gratuit &amp; Libre</div>
-        </div>
+  <main class="ab-page">
+
+    <header class="ab-hero">
+      <p class="ab-eyebrow" data-i18n="ab_eyebrow">À propos</p>
+      <h1 class="ab-title" data-i18n="ab_title">Chercher un film par sa couleur.</h1>
+      <p class="ab-lead" data-i18n="ab_lead">CineChroma range des dizaines de milliers d'affiches de films, séries et animés selon leurs couleurs.</p>
+      <a class="ab-link" href="./" data-i18n="ab_cta">Essayer →</a>
+    </header>
+
+    <section class="ab-strip" aria-label="Exemples de palettes">
+      <div class="ab-posters">
+        <a class="ab-poster" href="./?q=Blade%20Runner%202049">
+          <img src="https://image.tmdb.org/t/p/w500/qDA9qB1TW8NZozr2hyVoE84WnRh.jpg" alt="Blade Runner 2049" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#1c1a1a;flex:51.92" title="#1C1A1A · 52 %"></i><i style="background:#da320a;flex:16.32" title="#DA320A · 16 %"></i><i style="background:#795f47;flex:13.46" title="#795F47 · 13 %"></i><i style="background:#88110b;flex:11.26" title="#88110B · 11 %"></i><i style="background:#73a6a6;flex:7.04" title="#73A6A6 · 7 %"></i></span>
+          <span class="ab-poster-title">Blade Runner 2049 <em>2017</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=In%20the%20Mood%20for%20Love">
+          <img src="https://image.tmdb.org/t/p/w500/8ziW8FLN8YcmH8U66CNZCLEUyzp.jpg" alt="In the Mood for Love" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#0b040d;flex:60.11" title="#0B040D · 60 %"></i><i style="background:#5f172f;flex:15.18" title="#5F172F · 15 %"></i><i style="background:#9c2f33;flex:13.37" title="#9C2F33 · 13 %"></i><i style="background:#cd6a3d;flex:7.84" title="#CD6A3D · 8 %"></i><i style="background:#eab68e;flex:3.51" title="#EAB68E · 4 %"></i></span>
+          <span class="ab-poster-title">In the Mood for Love <em>2000</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=Moonlight">
+          <img src="https://image.tmdb.org/t/p/w500/qKnD8n5U7jYJGAC1ZNYDSvaOdDI.jpg" alt="Moonlight" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#36234c;flex:42.28" title="#36234C · 42 %"></i><i style="background:#747cab;flex:17.49" title="#747CAB · 17 %"></i><i style="background:#70c2d2;flex:16.65" title="#70C2D2 · 17 %"></i><i style="background:#205b77;flex:12.45" title="#205B77 · 12 %"></i><i style="background:#94548e;flex:11.12" title="#94548E · 11 %"></i></span>
+          <span class="ab-poster-title">Moonlight <em>2016</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=The%20Grand%20Budapest%20Hotel">
+          <img src="https://image.tmdb.org/t/p/w500/2qgcDsowrHFPnseUg3AznQFp7um.jpg" alt="The Grand Budapest Hotel" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#9d727b;flex:27.25" title="#9D727B · 27 %"></i><i style="background:#bf9099;flex:22.25" title="#BF9099 · 22 %"></i><i style="background:#7b5962;flex:21.36" title="#7B5962 · 21 %"></i><i style="background:#e3a3a5;flex:18.88" title="#E3A3A5 · 19 %"></i><i style="background:#573e45;flex:10.27" title="#573E45 · 10 %"></i></span>
+          <span class="ab-poster-title">The Grand Budapest Hotel <em>2014</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=Mad%20Max%20%3A%20Fury%20Road">
+          <img src="https://image.tmdb.org/t/p/w500/dJlitHyniEguSN9eZLZOBbPTKuo.jpg" alt="Mad Max : Fury Road" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#252c30;flex:26.06" title="#252C30 · 26 %"></i><i style="background:#2f0e09;flex:22.53" title="#2F0E09 · 23 %"></i><i style="background:#703f25;flex:19.5" title="#703F25 · 20 %"></i><i style="background:#b18752;flex:19.48" title="#B18752 · 19 %"></i><i style="background:#3a6665;flex:12.43" title="#3A6665 · 12 %"></i></span>
+          <span class="ab-poster-title">Mad Max : Fury Road <em>2015</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=Her">
+          <img src="https://image.tmdb.org/t/p/w500/8JSCh4eBOQMZRQIjeuJfVX10lBc.jpg" alt="Her" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#b60132;flex:35.67" title="#B60132 · 36 %"></i><i style="background:#b77f65;flex:24.47" title="#B77F65 · 24 %"></i><i style="background:#804837;flex:17.25" title="#804837 · 17 %"></i><i style="background:#2c1312;flex:13.64" title="#2C1312 · 14 %"></i><i style="background:#62121e;flex:8.97" title="#62121E · 9 %"></i></span>
+          <span class="ab-poster-title">Her <em>2013</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=Le%20Fabuleux%20Destin%20d%27Am%C3%A9lie%20Poulain">
+          <img src="https://image.tmdb.org/t/p/w500/bgWRWA4cSjMrBEGaJSrWxsItsXE.jpg" alt="Le Fabuleux Destin d&#x27;Amélie Poulain" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#090f14;flex:45.83" title="#090F14 · 46 %"></i><i style="background:#d2c1b4;flex:23.76" title="#D2C1B4 · 24 %"></i><i style="background:#068146;flex:12.5" title="#068146 · 12 %"></i><i style="background:#7a6e60;flex:12.32" title="#7A6E60 · 12 %"></i><i style="background:#9f1f26;flex:5.59" title="#9F1F26 · 6 %"></i></span>
+          <span class="ab-poster-title">Le Fabuleux Destin d&#x27;Amélie Poulain <em>2001</em></span>
+        </a>
+        <a class="ab-poster" href="./?q=Inception">
+          <img src="https://image.tmdb.org/t/p/w500/frq4ygwcIMusECNv9rPBrvJwyxG.jpg" alt="Inception" loading="lazy" width="500" height="750" />
+          <span class="ab-bar"><i style="background:#02050b;flex:29.75" title="#02050B · 30 %"></i><i style="background:#255062;flex:22.94" title="#255062 · 23 %"></i><i style="background:#082438;flex:21.72" title="#082438 · 22 %"></i><i style="background:#5c8596;flex:16.03" title="#5C8596 · 16 %"></i><i style="background:#a0b7bf;flex:9.55" title="#A0B7BF · 10 %"></i></span>
+          <span class="ab-poster-title">Inception <em>2010</em></span>
+        </a>
       </div>
-    </div>
-  </section>
+      <p class="ab-note" data-i18n="ab_strip_note">Huit affiches de la base et leurs cinq couleurs, dans leurs vraies proportions.</p>
+    </section>
 
-  <!-- STICKY TABS BAR -->
-  <div class="about-tabs-sticky-bar">
-    <div class="about-custom-tabs">
-      <button id="about-tab-project" class="about-tab-btn active" data-i18n="about_project_tab">Le Projet</button>
-      <button id="about-tab-tech" class="about-tab-btn" data-i18n="about_tech_tab">Science &amp; Algorithme</button>
-      <button id="about-tab-features" class="about-tab-btn" data-i18n="about_features_tab">Fonctionnalités</button>
-      <button id="about-tab-legal" class="about-tab-btn" data-i18n="about_legal_tab">Mentions Légales</button>
-    </div>
-  </div>
+    <!-- Vidéo de présentation : s'affiche seule quand media/presentation.mp4 existe -->
+    <section class="ab-section ab-video" id="ab-video" hidden>
+      <h2 class="ab-label" data-i18n="ab_video_title">Le site en une minute</h2>
+      <video controls playsinline preload="none" poster="./media/presentation.jpg">
+        <source src="./media/presentation.mp4" type="video/mp4" />
+      </video>
+    </section>
 
-  <!-- MAIN CONTENT -->
-  <main class="about-content-main">
-
-    <div class="back-nav-row">
-      <a href="./" class="btn-back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        <span data-i18n="back_gallery">Retourner à la galerie d'affiches</span>
-      </a>
-    </div>
-
-    <!-- TAB 1 : LE PROJET -->
-    <div id="about-project-view" class="about-tab-view">
-      <section class="about-card-section">
-        <h2 class="section-heading">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <span data-i18n="project_heading">Une Nouvelle Façon d'Explorer le Cinéma</span>
-        </h2>
-        <p class="section-intro" data-i18n="project_intro">
-          Chaque œuvre cinématographique possède une empreinte visuelle unique. Avant même que le premier plan ne s'affiche à l'écran, l'affiche de film transmet l'émotion, le genre et la tension psychologique à travers sa palette de couleurs. CineChroma a été créé pour offrir aux cinéphiles, aux designers et aux curieux un moteur de recherche visuel fondé sur cette signature chromatique.
-        </p>
-        <div class="tech-grid">
-          <div class="tech-card">
-            <div class="tech-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                <rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/>
-                <line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/>
-                <line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/>
-              </svg>
-            </div>
-            <h3 class="tech-card-title" data-i18n="project_feat1_title">Curation Cinématographique</h3>
-            <p class="tech-card-desc" data-i18n="project_feat1_desc">Une sélection constante de chefs-d'œuvre du cinéma classique et contemporain, enrichie avec des métadonnées précises issues de l'API TMDb.</p>
-          </div>
-          <div class="tech-card">
-            <div class="tech-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.35123 19.5 5.23938 20.0664 4.85857 20.5C4.22572 21.2205 5.09032 22 6 22H12Z"/>
-                <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="11.5" cy="7.5" r="1.5" fill="currentColor"/>
-                <circle cx="16.5" cy="9.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <h3 class="tech-card-title" data-i18n="project_feat2_title">Analyse LAB Haute Fidélité</h3>
-            <p class="tech-card-desc" data-i18n="project_feat2_desc">Les palettes ne sont pas extraites à l'œil nu : elles sont calculées à partir de la densité des pixels pour isoler les 5 teintes dominantes véritables.</p>
-          </div>
+    <section class="ab-section">
+      <h2 class="ab-label" data-i18n="ab_how_label">Comment ça marche</h2>
+      <ol class="ab-steps">
+        <li><span class="ab-num">01</span><h3 data-i18n="ab_how1_t">Les affiches</h3><p data-i18n="ab_how1_d"></p></li>
+        <li><span class="ab-num">02</span><h3 data-i18n="ab_how2_t">Cinq couleurs par affiche</h3><p data-i18n="ab_how2_d"></p></li>
+        <li><span class="ab-num">03</span><h3 data-i18n="ab_how3_t">La recherche</h3><p data-i18n="ab_how3_d"></p></li>
+      </ol>
+      <figure class="ab-example">
+        <img src="https://image.tmdb.org/t/p/w500/qDA9qB1TW8NZozr2hyVoE84WnRh.jpg" alt="Blade Runner 2049" loading="lazy" width="500" height="750" />
+        <div class="ab-example-body">
+          <span class="ab-bar ab-bar--big"><i style="background:#1c1a1a;flex:51.92" title="#1C1A1A · 52 %"></i><i style="background:#da320a;flex:16.32" title="#DA320A · 16 %"></i><i style="background:#795f47;flex:13.46" title="#795F47 · 13 %"></i><i style="background:#88110b;flex:11.26" title="#88110B · 11 %"></i><i style="background:#73a6a6;flex:7.04" title="#73A6A6 · 7 %"></i></span>
+          <ul class="ab-example-list"><li><i style="background:#1c1a1a"></i><code>#1C1A1A</code><span>52 %</span></li><li><i style="background:#da320a"></i><code>#DA320A</code><span>16 %</span></li><li><i style="background:#795f47"></i><code>#795F47</code><span>13 %</span></li><li><i style="background:#88110b"></i><code>#88110B</code><span>11 %</span></li><li><i style="background:#73a6a6"></i><code>#73A6A6</code><span>7 %</span></li></ul>
+          <figcaption data-i18n="ab_example_cap"></figcaption>
         </div>
+      </figure>
+    </section>
 
-        <!-- Palette Visualizer -->
-        <div class="demo-visualizer-box">
-          <div class="visualizer-body-wrapper">
-            <img src="https://image.tmdb.org/t/p/w185/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg" alt="Blade Runner 2049"
-              style="width:100px;height:150px;border-radius:8px;object-fit:cover;border:1px solid var(--border-mid);flex-shrink:0;" />
-            <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
-              <div class="visualizer-header" style="margin-bottom:0;">
-                <span class="visualizer-title" data-i18n="visualizer_title">Exemple de Palette Extraite (Blade Runner 2049)</span>
-                <span style="font-size:0.72rem;color:var(--text-3);" data-i18n="visualizer_sub">5 Clusters K-Means</span>
-              </div>
-              <div class="visualizer-palette-row">
-                <div class="palette-swatch-seg" style="background:#0e0c0f;flex:2.2;">#0E0C0F (40%)</div>
-                <div class="palette-swatch-seg" style="background:#c97c2e;">#C97C2E (22%)</div>
-                <div class="palette-swatch-seg" style="background:#7a6652;">#7A6652 (17%)</div>
-                <div class="palette-swatch-seg" style="background:#3b5068;">#3B5068 (12%)</div>
-                <div class="palette-swatch-seg" style="background:#6b3020;">#6B3020 (9%)</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+    <section class="ab-section">
+      <h2 class="ab-label" data-i18n="ab_do_label">Ce que vous pouvez faire</h2>
+      <dl class="ab-list">
+        <div><dt><a href="./" data-i18n="ab_do1_t">Chercher par couleur</a></dt><dd data-i18n="ab_do1_d"></dd></div>
+        <div><dt data-i18n="ab_do2_t">Partir d'une image</dt><dd data-i18n="ab_do2_d"></dd></div>
+        <div><dt data-i18n="ab_do3_t">Partager une recherche</dt><dd data-i18n="ab_do3_d"></dd></div>
+        <div><dt><a href="./profile.html" data-i18n="ab_do4_t">Garder ses affiches</a></dt><dd data-i18n="ab_do4_d"></dd></div>
+        <div><dt><a href="./?add=open" data-i18n="ab_do5_t">Proposer une œuvre</a></dt><dd data-i18n="ab_do5_d"></dd></div>
+        <div><dt><a href="./game.html" data-i18n="ab_do6_t">Jouer</a></dt><dd data-i18n="ab_do6_d"></dd></div>
+        <div><dt><a href="./stats.html" data-i18n="ab_do7_t">Lire les chiffres</a></dt><dd data-i18n="ab_do7_d"></dd></div>
+      </dl>
+    </section>
 
-    <!-- TAB 2 : SCIENCE & ALGORITHME -->
-    <div id="about-tech-view" class="about-tab-view">
-      <section class="about-card-section">
-        <h2 class="section-heading">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M18 16L22 12L18 8"/><path d="M6 8L2 12L6 16"/><path d="M14 4L10 20"/></svg>
-          <span data-i18n="tech_heading">Sous le Capot : Traitement Colorimétrique</span>
-        </h2>
-        <p class="section-intro" data-i18n="tech_intro">
-          Pour comparer des couleurs de manière humaine et réaliste, l'espace RVB traditionnel ne suffit pas. CineChroma utilise la conversion dans l'espace <strong>CIELAB (LAB)</strong> et l'algorithme de clustering <strong>K-Means</strong>.
-        </p>
-        <div class="tech-grid">
-          <div class="tech-card">
-            <div class="tech-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                <path d="M10 2h4M12 2v7M7 21h10a2 2 0 0 0 2-2.3L15 9H9L5 18.7A2 2 0 0 0 7 21z"/>
-              </svg>
-            </div>
-            <h3 class="tech-card-title" data-i18n="tech_feat1_title">1. L'Espace Perceptuel CIELAB</h3>
-            <p class="tech-card-desc" data-i18n="tech_feat1_desc">Contrairement au RGB, l'espace LAB sépare la clarté (L) des axes de couleurs chromatiques (a et b). La distance euclidienne delta E calculée dans cet espace correspond fidèlement à la façon dont l'œil humain perçoit la proximité entre deux nuances.</p>
-          </div>
-          <div class="tech-card">
-            <div class="tech-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                <rect x="4" y="4" width="16" height="16" rx="2"/>
-                <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
-                <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
-                <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/>
-                <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/>
-              </svg>
-            </div>
-            <h3 class="tech-card-title" data-i18n="tech_feat2_title">2. Clustering K-Means In-Browser</h3>
-            <p class="tech-card-desc" data-i18n="tech_feat2_desc">Lorsque vous déposez une image dans le module de recherche, un script Canvas natif traite les pixels en temps réel dans votre navigateur. Les centroids sont ajustés de façon itérative sans envoyer votre fichier sur un serveur externe.</p>
-          </div>
-        </div>
-        <div class="code-snippet-box">
-          <span class="code-comment" data-i18n="code_comment">// Calcul de distance Delta E dans l'espace CIELAB</span><br/>
-          <span class="code-keyword">function</span> <span class="code-func">colorDistanceLAB</span>(labA, labB) {<br/>
-          &nbsp;&nbsp;<span class="code-keyword">const</span> dL = labA.L - labB.L;<br/>
-          &nbsp;&nbsp;<span class="code-keyword">const</span> da = labA.a - labB.a;<br/>
-          &nbsp;&nbsp;<span class="code-keyword">const</span> db = labA.b - labB.b;<br/>
-          &nbsp;&nbsp;<span class="code-keyword">return</span> Math.<span class="code-func">sqrt</span>(dL*dL + da*da + db*db);<br/>
-          }
-        </div>
-      </section>
-    </div>
+    <section class="ab-section ab-project">
+      <h2 class="ab-label" data-i18n="ab_project_label">Le projet</h2>
+      <div>
+        <p data-i18n="ab_project_d1"></p>
+        <p data-i18n="ab_project_d2"></p>
+        <a class="ab-link" href="./contact.html" data-i18n="ab_contact_link">Écrire au projet →</a>
+      </div>
+    </section>
 
-    <!-- TAB 3 : FONCTIONNALITÉS — with inline demos -->
-    <div id="about-features-view" class="about-tab-view">
-      <section class="about-card-section">
-        <h2 class="section-heading">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span data-i18n="features_heading">Fonctionnalités Clés de CineChroma</span>
-        </h2>
-        <p class="section-intro" data-i18n="features_intro">Pensé pour une utilisation fluide sur mobile comme sur grand écran, le site regorge d'attentions UX pour rendre l'exploration visuelle agréable.</p>
-
-        <!-- Feature 1: Color Picker 2D -->
-        <div class="feature-showcase-row">
-          <div class="feature-showcase-text">
-            <div class="feature-number">01</div>
-            <h3 class="tech-card-title" data-i18n="features_feat1_title">Sélecteur 2D Style Cosmos.so</h3>
-            <p class="tech-card-desc" data-i18n="features_feat1_desc">Choisissez précisément votre teinte cible via notre nuanceur bidimensionnel (Saturation × Clarté) et combinez jusqu'à 5 teintes simultanées pour des recherches multi-couleurs sophistiquées.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <!-- Mini color picker demo -->
-            <div class="demo-picker-mini">
-              <div class="demo-picker-2d" style="background: linear-gradient(to right, #fff, #e50914); position:relative;">
-                <div style="position:absolute;inset:0;background:linear-gradient(to top,#000,transparent);border-radius:10px;"></div>
-                <div style="position:absolute;top:38%;left:68%;width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,0.4),0 2px 6px rgba(0,0,0,0.4);transform:translate(-50%,-50%);"></div>
-              </div>
-              <div class="demo-picker-hue"></div>
-              <div class="demo-picker-bottom">
-                <div class="demo-picker-chips">
-                  <span class="demo-color-chip" style="background:#e50914;"></span>
-                  <span class="demo-color-chip" style="background:#FFB800;"></span>
-                  <span class="demo-color-chip" style="background:#10B981;"></span>
-                </div>
-                <span class="demo-hex-label">#E50914</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 2: Image Dropzone -->
-        <div class="feature-showcase-row feature-showcase-row--reverse">
-          <div class="feature-showcase-text">
-            <div class="feature-number">02</div>
-            <h3 class="tech-card-title" data-i18n="features_feat2_title">Recherche par Image (Dropzone)</h3>
-            <p class="tech-card-desc" data-i18n="features_feat2_desc">Glissez-déposez n'importe quel visuel ou photo pour en extraire la palette instantanément. L'algorithme K-Means analyse les pixels localement et trouve les affiches au style similaire.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-dropzone-mini">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32" style="color:var(--text-3);">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              <span class="demo-dropzone-text">Glissez une image ici</span>
-              <span class="demo-dropzone-sub">JPG · PNG · WEBP</span>
-              <div class="demo-dropzone-extracted">
-                <span class="demo-color-chip demo-chip-sm" style="background:#1a1a2e;"></span>
-                <span class="demo-color-chip demo-chip-sm" style="background:#e94560;"></span>
-                <span class="demo-color-chip demo-chip-sm" style="background:#0f3460;"></span>
-                <span class="demo-color-chip demo-chip-sm" style="background:#533483;"></span>
-                <span class="demo-color-chip demo-chip-sm" style="background:#c3b1e1;"></span>
-                <span class="demo-extracted-label">Palette extraite</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 3: Live TMDb Import & Add Movie -->
-        <div class="feature-showcase-row">
-          <div class="feature-showcase-text">
-            <div class="feature-number">03</div>
-            <h3 class="tech-card-title" data-i18n="features_feat3_title">Ajout de Films &amp; Import TMDb en Direct</h3>
-            <p class="tech-card-desc" data-i18n="features_feat3_desc">Un film récent ou une œuvre de niche n'est pas encore répertorié ? Recherchez-le directement parmi les millions de titres du catalogue mondial TMDb. En un instant, CineChroma télécharge les affiches officielles, calcule ses palettes dominantes K-Means et l'intègre immédiatement à votre galerie.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-tmdb-import">
-              <div class="demo-tmdb-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
-                  <rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
-                </svg>
-                <span>IMPORTATION TMDB DIRECTE</span>
-              </div>
-              <div class="demo-tmdb-search-bar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" style="color:var(--text-3);"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                <span class="demo-tmdb-search-val">Challengers (2024)</span>
-                <span class="demo-tmdb-search-btn">Importer</span>
-              </div>
-              <div class="demo-tmdb-result-card">
-                <div class="demo-tmdb-thumb" style="background: linear-gradient(135deg, #f72585 0%, #7209b7 100%);">
-                  <span>🎬</span>
-                </div>
-                <div class="demo-tmdb-details">
-                  <div class="demo-tmdb-title">Challengers</div>
-                  <div class="demo-tmdb-status">✓ 5 palettes extraites</div>
-                  <div class="demo-tmdb-chips">
-                    <span class="demo-color-chip demo-chip-sm" style="background:#f72585;"></span>
-                    <span class="demo-color-chip demo-chip-sm" style="background:#7209b7;"></span>
-                    <span class="demo-color-chip demo-chip-sm" style="background:#4cc9f0;"></span>
-                    <span class="demo-color-chip demo-chip-sm" style="background:#3a0ca3;"></span>
-                    <span class="demo-color-chip demo-chip-sm" style="background:#f9bec7;"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 4: Automated TMDb Data Synchronization -->
-        <div class="feature-showcase-row feature-showcase-row--reverse">
-          <div class="feature-showcase-text">
-            <div class="feature-number">04</div>
-            <h3 class="tech-card-title" data-i18n="features_feat4_title">Synchronisation & Actualisation Automatisée</h3>
-            <p class="tech-card-desc" data-i18n="features_feat4_desc">Pour garantir des données toujours fraîches sans intervention manuelle, un pipeline automatisé interroge l'API TMDb chaque semaine et pour les sorties récentes. Les chiffres du box-office, budgets, notes critiques et nouvelles affiches officielles sont automatiquement synchronisés et intégrés à la base.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-refresh-card">
-              <div class="demo-refresh-header">
-                <div class="demo-refresh-badge">TMDb Live Sync</div>
-                <div class="demo-sync-live-pill">
-                  <span class="demo-sync-pulse"></span>
-                  <span>Pipeline Actif</span>
-                </div>
-              </div>
-              <div class="demo-refresh-meta-grid">
-                <div class="demo-refresh-meta">
-                  <span class="demo-meta-lbl">Budget</span>
-                  <span class="demo-meta-val">$55 000 000</span>
-                </div>
-                <div class="demo-refresh-meta">
-                  <span class="demo-meta-lbl">Recettes</span>
-                  <span class="demo-meta-val demo-meta-val--green">$96 000 000</span>
-                </div>
-              </div>
-              <div class="demo-refresh-sync-status">● Synchronisation hebdomadaire automatisée</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 5: URL Sharing -->
-        <div class="feature-showcase-row">
-          <div class="feature-showcase-text">
-            <div class="feature-number">05</div>
-            <h3 class="tech-card-title" data-i18n="features_feat5_title">Deep Linking par URL</h3>
-            <p class="tech-card-desc" data-i18n="features_feat5_desc">Chaque recherche génère des paramètres URL partagés. Copiez et envoyez le lien : votre interlocuteur verra exactement la même sélection d'affiches.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-url-box">
-              <div class="demo-url-bar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="color:var(--text-3);flex-shrink:0;">
-                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
-                </svg>
-                <span class="demo-url-text">cinechroma.fr/?<span class="demo-url-param">colors</span>=%23E50914%2C%23FFB800&amp;<span class="demo-url-param">tol</span>=30</span>
-              </div>
-              <div class="demo-url-tags">
-                <span class="demo-url-tag" style="background:rgba(229,9,20,0.12);color:#e50914;border-color:rgba(229,9,20,0.25);">● #E50914</span>
-                <span class="demo-url-tag" style="background:rgba(255,184,0,0.12);color:#c8900a;border-color:rgba(255,184,0,0.3);">● #FFB800</span>
-                <span class="demo-url-tag">Précision 30</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 6: Favorites -->
-        <div class="feature-showcase-row feature-showcase-row--reverse">
-          <div class="feature-showcase-text">
-            <div class="feature-number">06</div>
-            <h3 class="tech-card-title" data-i18n="features_feat6_title">Favoris &amp; Collections Locales</h3>
-            <p class="tech-card-desc" data-i18n="features_feat6_desc">Aucune inscription obligatoire ! Vos coups de cœur sont enregistrés dans le <code>localStorage</code> de votre navigateur. Créez des collections thématiques et organisez vos inspirations.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-fav-grid">
-              <div class="demo-fav-card" style="background:#1a0a0a;">
-                <div class="demo-fav-heart active">♥</div>
-              </div>
-              <div class="demo-fav-card" style="background:#0a1628;">
-                <div class="demo-fav-heart active">♥</div>
-              </div>
-              <div class="demo-fav-card" style="background:#0d1f0d;">
-                <div class="demo-fav-heart">♥</div>
-              </div>
-              <div class="demo-fav-card" style="background:#1f1228;">
-                <div class="demo-fav-heart active">♥</div>
-              </div>
-              <span class="demo-fav-label">4 favoris sauvegardés</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 7: 3D Color Cloud -->
-        <div class="feature-showcase-row">
-          <div class="feature-showcase-text">
-            <div class="feature-number">07</div>
-            <h3 class="tech-card-title" data-i18n="features_feat7_title">Nuage Chromatique 3D</h3>
-            <p class="tech-card-desc" data-i18n="features_feat7_desc">Plongez dans un espace tridimensionnel où chaque affiche est représentée comme un point coloré dans l'espace CIELAB. Ce nuage interactif, rendu en temps réel via WebGL (Three.js), vous permet de naviguer physiquement dans la carte colorimétrique du cinéma mondial — une expérience de visualisation unique au monde.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-3d-cloud">
-              <div class="demo-3d-canvas">
-                <div class="demo-3d-orbit">
-                  <div class="demo-3d-dot" style="--x:42%;--y:30%;--c:#e50914;--s:10px;"></div>
-                  <div class="demo-3d-dot" style="--x:58%;--y:22%;--c:#FFB800;--s:7px;"></div>
-                  <div class="demo-3d-dot" style="--x:30%;--y:50%;--c:#0077ff;--s:12px;"></div>
-                  <div class="demo-3d-dot" style="--x:70%;--y:60%;--c:#10B981;--s:8px;"></div>
-                  <div class="demo-3d-dot" style="--x:50%;--y:70%;--c:#AF52DE;--s:9px;"></div>
-                  <div class="demo-3d-dot" style="--x:20%;--y:35%;--c:#FF6B35;--s:6px;"></div>
-                  <div class="demo-3d-dot" style="--x:78%;--y:40%;--c:#00D2FF;--s:8px;"></div>
-                  <div class="demo-3d-dot" style="--x:60%;--y:80%;--c:#FF2D55;--s:5px;"></div>
-                  <div class="demo-3d-dot" style="--x:35%;--y:65%;--c:#FFCC00;--s:7px;"></div>
-                  <div class="demo-3d-dot" style="--x:85%;--y:25%;--c:#5856D6;--s:9px;"></div>
-                  <div class="demo-3d-dot" style="--x:15%;--y:75%;--c:#34C759;--s:6px;"></div>
-                  <div class="demo-3d-dot" style="--x:65%;--y:45%;--c:#FF9500;--s:11px;"></div>
-                  <div class="demo-3d-grid-line" style="top:33%;"></div>
-                  <div class="demo-3d-grid-line" style="top:66%;"></div>
-                  <div class="demo-3d-grid-line demo-3d-grid-v" style="left:33%;"></div>
-                  <div class="demo-3d-grid-line demo-3d-grid-v" style="left:66%;"></div>
-                </div>
-              </div>
-              <div class="demo-3d-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
-                Espace CIELAB — <span data-compte="oeuvres">16 256</span> œuvres
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 8: Game -->
-        <div class="feature-showcase-row feature-showcase-row--reverse">
-          <div class="feature-showcase-text">
-            <div class="feature-number">08</div>
-            <h3 class="tech-card-title" data-i18n="features_feat8_title">Le Jeu — Quiz Chromatique</h3>
-            <p class="tech-card-desc" data-i18n="features_feat8_desc">Êtes-vous capable d'identifier un film rien qu'à partir de sa palette de couleurs ? Ce mini-jeu de culture cinématographique vous met au défi en 5 manches de difficulté progressive. Trois indices sont disponibles si vous bloquez. Votre score est calculé selon votre rapidité et le nombre d'indices utilisés.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-game-preview">
-              <div class="demo-game-palette">
-                <div class="demo-game-swatch" style="background:#1a1a2e;flex:3;"></div>
-                <div class="demo-game-swatch" style="background:#e94560;flex:2;"></div>
-                <div class="demo-game-swatch" style="background:#0f3460;flex:2.5;"></div>
-                <div class="demo-game-swatch" style="background:#533483;flex:1.5;"></div>
-                <div class="demo-game-swatch" style="background:#c3b1e1;flex:1;"></div>
-              </div>
-              <div class="demo-game-question">Quel film ?</div>
-              <div class="demo-game-choices">
-                <div class="demo-game-choice">Blade Runner 2049</div>
-                <div class="demo-game-choice demo-game-choice--correct">Dune: Part Two</div>
-                <div class="demo-game-choice">Interstellar</div>
-                <div class="demo-game-choice">Annihilation</div>
-              </div>
-              <div class="demo-game-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                3 indices disponibles
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 9: Poster Types (Now Available) -->
-        <div class="feature-showcase-row">
-          <div class="feature-showcase-text">
-            <div class="feature-number">09</div>
-            <h3 class="tech-card-title" data-i18n="features_feat9_title">Catalogue Universel d'Affiches</h3>
-            <p class="tech-card-desc" data-i18n="features_feat9_desc">Explorez la diversité esthétique du cinéma mondial : filtrez et visualisez les <strong>affiches textless</strong> (sans texte, pour une lecture chromatique pure), les <strong>affiches par pays d'origine</strong> et les déclinaisons internationales sur chaque fiche de film.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-poster-types">
-              <div class="demo-poster-type-grid">
-                <div class="demo-poster-type-card demo-poster-textless">
-                  <div class="demo-poster-type-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="12" x2="15" y2="12" stroke-dasharray="2 1"/><line x1="9" y1="16" x2="13" y2="16" stroke-dasharray="2 1" opacity="0.4"/></svg>
-                  </div>
-                  <span class="demo-poster-type-label">Textless</span>
-                </div>
-                <div class="demo-poster-type-card demo-poster-country">
-                  <div class="demo-poster-type-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
-                  </div>
-                  <span class="demo-poster-type-label">Par pays</span>
-                </div>
-                <div class="demo-poster-type-card demo-poster-world">
-                  <div class="demo-poster-type-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                  </div>
-                  <span class="demo-poster-type-label">Mondial</span>
-                </div>
-              </div>
-              <div class="demo-poster-active-banner">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 6L9 17l-5-5"/></svg>
-                Disponible dans les filtres &amp; fiches
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-divider"></div>
-
-        <!-- Feature 10: Account -->
-        <div class="feature-showcase-row feature-showcase-row--reverse">
-          <div class="feature-showcase-text">
-            <div class="feature-number">10</div>
-            <h3 class="tech-card-title" data-i18n="features_feat10_title">Système de Compte &amp; Profil</h3>
-            <p class="tech-card-desc" data-i18n="features_feat10_desc">Créez un compte CineChroma pour personnaliser votre expérience. Choisissez votre avatar parmi notre galerie de palettes cinématographiques, organisez vos favoris en collections thématiques nommées, et accédez à vos statistiques de jeu. Tout reste stocké localement — votre confidentialité est totale.</p>
-          </div>
-          <div class="feature-showcase-demo">
-            <div class="demo-account-card">
-              <div class="demo-account-header">
-                <div class="demo-account-avatar" style="background: linear-gradient(135deg, #e50914 0%, #533483 100%);">
-                  <span>C</span>
-                </div>
-                <div class="demo-account-info">
-                  <div class="demo-account-name">CinePhile_42</div>
-                  <div class="demo-account-meta">Membre depuis aujourd'hui</div>
-                </div>
-              </div>
-              <div class="demo-account-stats">
-                <div class="demo-account-stat">
-                  <div class="demo-account-stat-val">24</div>
-                  <div class="demo-account-stat-lbl">Favoris</div>
-                </div>
-                <div class="demo-account-stat">
-                  <div class="demo-account-stat-val">3</div>
-                  <div class="demo-account-stat-lbl">Collections</div>
-                </div>
-                <div class="demo-account-stat">
-                  <div class="demo-account-stat-val">7</div>
-                  <div class="demo-account-stat-lbl">Quiz joués</div>
-                </div>
-              </div>
-              <div class="demo-account-collections">
-                <div class="demo-collection-pill" style="border-color:rgba(229,9,20,0.3);color:#e50914;">🎬 Néo-noir</div>
-                <div class="demo-collection-pill" style="border-color:rgba(0,210,255,0.3);color:#00D2FF;">🌊 Sci-Fi Blue</div>
-                <div class="demo-collection-pill" style="border-color:rgba(255,184,0,0.3);color:#FFB800;">✨ Palme d'Or</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-    </div>
-
-    <!-- TAB 4 : MENTIONS LÉGALES -->
-    <div id="about-legal-view" class="about-tab-view">
-      <section class="about-card-section">
-        <h2 class="section-heading" data-i18n="about_legal_title">Mentions Légales &amp; Crédits</h2>
-        
-        <div class="legal-card-grid">
-          <div class="legal-section legal-card">
-            <div class="legal-card-header">
-              <div class="legal-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-              </div>
-              <h4 data-i18n="legal_section_editor">Édition &amp; Responsabilité du site</h4>
-            </div>
-            <p data-i18n="legal_editor_desc">Le site internet CineChroma (cinechroma.fr) est édité et géré par un collectif indépendant d'artistes numériques, de cinéphiles et de développeurs de logiciels. Ce projet constitue une vitrine d'expérimentation technique et artistique à but non lucratif visant à analyser et valoriser la composition chromatique des affiches du cinéma mondial. Pour toute question, suggestion ou signalement, un formulaire de contact officiel est accessible depuis la navigation.</p>
-          </div>
-
-          <div class="legal-section legal-card">
-            <div class="legal-card-header">
-              <div class="legal-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-              </div>
-              <h4 data-i18n="legal_section_host">Hébergement &amp; Sécurité</h4>
-            </div>
-            <p data-i18n="legal_host_desc">Le site CineChroma est déployé de manière statique et sécurisée sur une infrastructure cloud internationale à haute disponibilité. Toutes les communications sont protégées par chiffrement HTTPS de bout en bout (protocole TLS 1.3). Aucun serveur applicatif tiers n'intercepte vos actions de navigation.</p>
-          </div>
-
-          <div class="legal-section legal-card">
-            <div class="legal-card-header">
-              <div class="legal-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </div>
-              <h4 data-i18n="legal_section_data">Données TMDb, Ajout de Films &amp; Propriété Intellectuelle</h4>
-            </div>
-            <p data-i18n="legal_data_desc">CineChroma utilise l'API publique de TMDb (The Movie Database) pour la récupération des métadonnées (titres, dates, genres, budgets, recettes) et l'importation à la demande de nouvelles œuvres cinématographiques par les utilisateurs. CineChroma n'est ni affilié ni certifié par TMDb. Les affiches de films, logos et visuels originaux demeurent la propriété intellectuelle exclusive et inaliénable de leurs producteurs, distributeurs et ayants droit respectifs. Leur affichage et leur décomposition colorimétrique (K-Means / CIELAB) sont effectués à titre d'illustration culturelle, d'analyse artistique et de recherche non commerciale (Fair Use / droit de courte citation). Si vous êtes titulaire de droits sur une œuvre et souhaitez son retrait immédiat, contactez-nous via notre formulaire : nous traiterons votre demande dans les plus brefs délais.</p>
-          </div>
-
-          <div class="legal-section legal-card">
-            <div class="legal-card-header">
-              <div class="legal-card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <h4 data-i18n="legal_section_cookies">Données Personnelles, Cookies &amp; Conformité RGPD</h4>
-            </div>
-            <p data-i18n="legal_cookies_desc">Conformément au Règlement Général sur la Protection des Données (RGPD) et aux recommandations de la CNIL, CineChroma applique une politique de confidentialité totale par conception (Privacy by Design). Aucun cookie publicitaire, traceur tiers ni outil d'analyse intrusive (Google Analytics, pixels publicitaires) n'est déposé sur votre terminal. Vos préférences de navigation, sélections de favoris, collections personnalisées, scores de jeux et films importés sont stockés exclusivement en local dans la mémoire de votre navigateur (localStorage). Vous conservez la maîtrise absolue de vos données et pouvez les réinitialiser à tout moment.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
+    <section class="ab-section ab-legal" id="mentions-legales">
+      <h2 class="ab-label" data-i18n="ab_legal_label">Mentions légales</h2>
+      <div>
+        <details><summary data-i18n="ab_legal_edit_t">Édition</summary><p data-i18n="ab_legal_edit_d"></p></details>
+        <details><summary data-i18n="ab_legal_host_t">Hébergement</summary><p data-i18n="ab_legal_host_d"></p></details>
+        <details><summary data-i18n="ab_legal_tmdb_t">Affiches et données</summary><p data-i18n="ab_legal_tmdb_d"></p></details>
+        <details><summary data-i18n="ab_legal_data_t">Données personnelles</summary><p data-i18n="ab_legal_data_d"></p></details>
+      </div>
+    </section>
   </main>
 
   <!-- NAV MENU -->
@@ -685,6 +245,12 @@
   </div>
 
   <script src="./auth.js?v=1.1.0"></script>
-  <script src="./pages.js?v=2.8"></script>
+  <script src="./pages.js?v=2.9"></script>
+  <script>
+    // Vidéo de présentation : la section n'apparaît que si le fichier existe
+    fetch('./media/presentation.mp4', { method: 'HEAD' })
+      .then(r => { if (r.ok && (r.headers.get('content-type') || '').startsWith('video')) document.getElementById('ab-video').hidden = false; })
+      .catch(() => {});
+  </script>
 </body>
 </html>
