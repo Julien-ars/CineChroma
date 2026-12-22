@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Shrikhand&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3.20.3" />
+  <link rel="stylesheet" href="style.css?v=3.21.0" />
 
   <!-- Three.js & OrbitControls -->
 </head>
@@ -566,30 +566,16 @@
       <button id="retry-btn" class="btn-primary-pill" data-i18n="retry">Réessayer</button>
     </div>
 
-    <!-- Empty State -->
-    <div id="empty-state" class="empty-state" hidden>
-      <div class="state-icon">◻</div>
-      <h2 data-i18n="no_results">Aucune affiche trouvée</h2>
-      <p data-i18n="no_results_hint">Essayez de modifier votre recherche ou vos filtres.</p>
-      
-      <!-- Inline Tolerance Slider inside Empty State -->
-      <div class="empty-tolerance-container" id="empty-tolerance-container" hidden>
-        <div class="empty-tolerance-header">
-          <span data-i18n="tolerance">Précision des nuances</span>
-          <span id="empty-tol-value" class="empty-value-tag"></span>
-        </div>
-        <input type="range" id="empty-tolerance-slider" min="5" max="80" value="30" step="5" class="empty-range-input" />
+    <!-- Empty State : une pile d'affiches vides, une phrase, des actions -->
+    <div id="empty-state" class="empty-state cc-empty" hidden>
+      <div class="cc-empty-stack" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2 data-i18n="empty_title">Aucune affiche</h2>
+      <p id="empty-hint" class="cc-empty-hint"></p>
+      <div class="cc-empty-actions">
+        <button id="empty-widen-btn" type="button" data-i18n="empty_widen" hidden>Élargir les nuances</button>
+        <button id="empty-add-movie-btn" type="button" data-i18n="empty_propose" hidden>Proposer cette œuvre</button>
+        <button id="reset-filters-btn" type="button" data-i18n="empty_reset">Tout effacer</button>
       </div>
-
-      <!-- Prompt pour ajouter une œuvre absente depuis TMDb -->
-      <div class="empty-add-movie-box" id="empty-add-movie-box">
-        <p class="empty-add-movie-prompt">
-          <span data-i18n="film_not_found_prompt">Elle n'est pas encore sur CineChroma ?</span>
-          <button id="empty-add-movie-btn" class="empty-add-movie-link" type="button" data-i18n="add_movie_from_tmdb">Proposez-la →</button>
-        </p>
-      </div>
-
-      <button id="reset-filters-btn" class="btn-outline-pill" data-i18n="reset_filters">Réinitialiser</button>
     </div>
 
     <!-- Film Masonry Container with 5 Flex Columns -->
@@ -980,7 +966,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="./poster-guard.js?v=1.0.0"></script>
   <script src="./auth.js?v=1.1.0"></script>
-  <script src="./app.js?v=3.12.1"></script>
+  <script src="./app.js?v=3.13.0"></script>
   <script src="./search-suggest.js?v=1.3.0"></script>
 </body>
 </html>

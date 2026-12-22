@@ -13361,3 +13361,56 @@ img.is-missing { background-color: var(--bg-surface); cursor: default; }
   #add-movie-modal .add-movie-result-action,
   #add-movie-modal .add-movie-result-present { grid-column: 2; justify-self: start; white-space: normal; }
 }
+
+/* ============================================================
+   « AUCUNE AFFICHE » — une pile d'affiches vides aux couleurs
+   cherchées, une phrase, des actions en texte
+============================================================ */
+#empty-state.cc-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 72px 20px 96px !important; gap: 0 !important; background: none !important; border: none !important;
+}
+#empty-state.cc-empty[hidden] { display: none !important; }
+.cc-empty-stack { position: relative; width: 150px; height: 160px; margin: 0 0 28px; }
+.cc-empty-stack span {
+  position: absolute; left: 50%; top: 50%; width: 84px; height: 126px; margin: -63px 0 0 -42px;
+  background: var(--bg-elevated); border: 1px solid var(--border-mid);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), background .3s ease;
+}
+.cc-empty-stack span::after { /* grain discret, comme un papier d'affiche */
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(255,255,255,.14), transparent 45%, rgba(0,0,0,.25));
+}
+.cc-empty-stack span:nth-child(1) { transform: translateX(-34px) rotate(-11deg); animation: cc-empty-a 5s ease-in-out infinite; }
+.cc-empty-stack span:nth-child(2) { transform: translateX(34px) rotate(10deg); animation: cc-empty-b 5.5s ease-in-out infinite; }
+.cc-empty-stack span:nth-child(3) {
+  transform: translateY(-4px); z-index: 1; animation: cc-empty-c 4.5s ease-in-out infinite;
+}
+/* sans couleur cherchée : la carte du dessus est un cadre vide en pointillés */
+.cc-empty-stack:not(.has-colors) span:nth-child(3) { background: var(--bg) !important; border-style: dashed; border-color: var(--border-strong); box-shadow: none; }
+.cc-empty-stack:not(.has-colors) span:nth-child(3)::after { display: none; }
+.cc-empty-stack.has-colors span { border-color: transparent; }
+@keyframes cc-empty-a { 50% { transform: translateX(-40px) translateY(-6px) rotate(-14deg); } }
+@keyframes cc-empty-b { 50% { transform: translateX(40px) translateY(-4px) rotate(13deg); } }
+@keyframes cc-empty-c { 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .cc-empty-stack span { animation: none !important; } }
+
+#empty-state.cc-empty h2 {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 1.9rem; font-weight: 400; letter-spacing: -0.01em; color: var(--text-1); margin: 0 0 8px;
+}
+#empty-state .cc-empty-hint { font-size: .95rem; color: var(--text-3); margin: 0 0 22px; max-width: 34ch; line-height: 1.5; }
+#empty-state .cc-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+#empty-state .cc-empty-actions button {
+  background: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 4px 0 !important; height: auto !important; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 500;
+  color: var(--text-1) !important; border-bottom: 1px solid var(--text-1) !important;
+}
+#empty-state .cc-empty-actions button[hidden] { display: none !important; }
+#empty-state .cc-empty-actions button:hover { opacity: .6; }
+#empty-state .cc-empty-actions #reset-filters-btn { color: var(--text-3) !important; border-bottom-color: transparent !important; }
+@media (max-width: 640px) {
+  #empty-state.cc-empty { padding: 48px 20px 72px !important; }
+  #empty-state.cc-empty h2 { font-size: 1.6rem; }
+}

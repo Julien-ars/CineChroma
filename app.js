@@ -137,6 +137,13 @@ const I18N = {
     retry:               'Réessayer',
     no_results:          'Aucune affiche trouvée',
     no_results_hint:     'Essayez de modifier votre recherche ou vos filtres.',
+    empty_title:         'Aucune affiche',
+    empty_hint_colors:   'Ces couleurs ne se croisent sur aucune affiche.',
+    empty_hint_query:    '« {q} » n’est pas encore sur CineChroma.',
+    empty_hint_filters:  'Rien ne correspond à ces filtres.',
+    empty_widen:         'Élargir les nuances',
+    empty_propose:       'Proposer cette œuvre',
+    empty_reset:         'Tout effacer',
     reset_filters:       'Réinitialiser',
     download_poster:     'Télécharger',
     similar_title:       'Palettes proches',
@@ -371,6 +378,13 @@ const I18N = {
     retry:               'Retry',
     no_results:          'No posters found',
     no_results_hint:     'Try adjusting your search or filters.',
+    empty_title:         'No posters',
+    empty_hint_colors:   'These colours never meet on a poster.',
+    empty_hint_query:    '“{q}” isn’t on CineChroma yet.',
+    empty_hint_filters:  'Nothing matches these filters.',
+    empty_widen:         'Widen the shades',
+    empty_propose:       'Suggest this title',
+    empty_reset:         'Clear all',
     reset_filters:       'Reset',
     download_poster:     'Download',
     similar_title:       'Similar palettes',
@@ -605,6 +619,13 @@ const I18N = {
       retry:               '再試行',
       no_results:          'ポスターが見つかりません',
       no_results_hint:     '検索やフィルターを調整してください。',
+      empty_title:         'ポスターなし',
+      empty_hint_colors:   'これらの色を含むポスターはありません。',
+      empty_hint_query:    '「{q}」はまだCineChromaにありません。',
+      empty_hint_filters:  '条件に合う作品はありません。',
+      empty_widen:         '色の範囲を広げる',
+      empty_propose:       'この作品を提案する',
+      empty_reset:         'すべてクリア',
       reset_filters:       'リセット',
       download_poster:     'ダウンロード',
       share_card:          'カードを共有',
@@ -1805,7 +1826,32 @@ function showState(s) {
   dom.errorState.hidden   = (s !== 'error');
   dom.emptyState.hidden   = (s !== 'empty');
   dom.filmGrid.hidden     = (s !== 'grid');
+  if (s === 'empty') ccRenderEmpty();
 }
+
+// Écran « aucune affiche » : la pile prend les couleurs cherchées,
+// la phrase et les actions dépendent de ce qui a été demandé.
+function ccRenderEmpty() {
+  const colors = state.activeColors || [];
+  const query = (state.searchQuery || '').trim();
+  const stack = dom.emptyState.querySelector('.cc-empty-stack');
+  if (stack) {
+    stack.classList.toggle('has-colors', colors.length > 0);
+    [...stack.children].forEach((card, i) => {
+      card.style.background = colors.length ? colors[i % colors.length] : '';
+    });
+  }
+  const hint = document.getElementById('empty-hint');
+  if (hint) {
+    hint.textContent = colors.length ? t('empty_hint_colors')
+      : query ? t('empty_hint_query').replace('{q}', query.length > 40 ? query.slice(0, 40) + '…' : query)
+      : t('empty_hint_filters');
+  }
+  const widen = document.getElementById('empty-widen-btn');
+  if (widen) widen.hidden = !colors.length || state.colorThreshold >= 80;
+  if (dom.emptyAddMovieBtn) dom.emptyAddMovieBtn.hidden = !query;
+}
+
 
 /* ============================================================
    ACTIVE FILTER BAR — COSMOS.SO STYLE (Point 2)
@@ -5306,10 +5352,21 @@ function bindEvents() {
     renderGrid(true);
   }, 200));
   dom.retryBtn.addEventListener('click', loadData);
+  // « Élargir les nuances » : +15 de tolérance, comme le curseur des filtres
+  const widenBtn = document.getElementById('empty-widen-btn');
+  if (widenBtn) widenBtn.addEventListener('click', () => {
+    state.colorThreshold = Math.min(80, state.colorThreshold + 15);
+    dom.drawerToleranceSlider.value = state.colorThreshold;
+    dom.drawerTolValue.textContent = getToleranceLabel(state.colorThreshold, state.lang);
+    applyFiltersAndRender();
+    updateURL();
+  });
   dom.resetFiltersBtn.addEventListener('click', () => {
     state.activeColors = [];
     state.activeGenres.clear();
     state.searchQuery = '';
+    state.activeLanguages.clear();
+    if (dom.searchInput) dom.searchInput.value = '';
     applyFiltersAndRender();
     updateURL();
   });
