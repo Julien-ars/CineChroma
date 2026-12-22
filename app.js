@@ -3801,6 +3801,33 @@ function populateModal(film, startingPosterIndex = 0) {
     });
   }
 
+  // Saisons sur une seule ligne qui défile : flèches et bords estompés quand
+  // il en reste à voir (sinon, avec beaucoup de saisons, la liste passait sur
+  // plusieurs lignes et recouvrait les variantes et « Télécharger »).
+  function ccSeasonsScroller(bar, wrap) {
+    const mk = (cls, txt, dir) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = `cc-seasons-arrow ${cls}`; b.textContent = txt;
+      b.setAttribute('aria-label', dir < 0 ? '←' : '→'); b.tabIndex = -1;
+      b.addEventListener('click', e => { e.preventDefault(); wrap.scrollBy({ left: dir * wrap.clientWidth * 0.7, behavior: 'smooth' }); });
+      bar.appendChild(b);
+    };
+    mk('prev', '‹', -1); mk('next', '›', 1);
+    const maj = () => {
+      const max = wrap.scrollWidth - wrap.clientWidth;
+      bar.classList.toggle('cc-can-prev', wrap.scrollLeft > 2);
+      bar.classList.toggle('cc-can-next', wrap.scrollLeft < max - 2);
+    };
+    wrap.addEventListener('scroll', maj, { passive: true });
+    requestAnimationFrame(() => {
+      const actif = wrap.querySelector('.modal-season-pill-btn.active');
+      if (actif && actif.offsetLeft + actif.offsetWidth > wrap.clientWidth) {
+        wrap.scrollLeft = actif.offsetLeft - wrap.clientWidth / 2 + actif.offsetWidth / 2;
+      }
+      maj();
+    });
+  }
+
   function renderSeasonsBar() {
     const seasonsBars = $$('.modal-seasons-bar');
     const validSeasons = (film.saisons || []).filter(s => s && s.numero !== undefined && (s.affiche_path || s.nb_episodes > 0));
@@ -3862,6 +3889,7 @@ function populateModal(film, startingPosterIndex = 0) {
       });
 
       bar.appendChild(wrap);
+      ccSeasonsScroller(bar, wrap);
     });
   }
 
