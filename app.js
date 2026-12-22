@@ -1782,6 +1782,7 @@ async function initApp() {
   syncUIFromState();
   setupScrollObserver();
   setupScrollTopBtn();
+  initRectangleSelection();
   await applyFiltersAndRender();
 }
 
@@ -2916,9 +2917,9 @@ function buildCard(film, ratioClass) {
       : `<div class="card-poster-placeholder">◻</div>`
     }
     ${matchScore !== null ? `<div class="card-match-badge">${matchScore}%</div>` : ''}
-    ${SELECTION_POSSIBLE.matches ? `<button class="card-select${selection.keys.has(posterKey) ? ' selected' : ''}" aria-label="${esc(t('sel_check'))}" aria-pressed="${selection.keys.has(posterKey)}" tabindex="-1">
+    ${`<button class="card-select${selection.keys.has(posterKey) ? ' selected' : ''}" aria-label="${esc(t('sel_check'))}" aria-pressed="${selection.keys.has(posterKey)}" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
-    </button>` : ''}
+    </button>`}
     <button class="card-fav-btn${isFav ? ' active' : ''}" aria-label="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" width="13" height="13">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -2956,17 +2957,20 @@ function buildCard(film, ratioClass) {
 
   const affiches2 = film.affiches || [];
   const clickedPosterIndex2 = Math.max(0, affiches2.findIndex(a => (a.affiche_w500 || a.affiche_original) === src));
-  if (SELECTION_POSSIBLE.matches) {
-    card.classList.add('selectable');
-    if (selection.keys.has(posterKey)) card.classList.add('is-selected');
-    card.querySelector('.card-select').addEventListener('click', e => {
-      e.stopPropagation();
-      basculerSelection(card, e.shiftKey);
-    });
-  }
+  card.classList.add('selectable');
+  if (selection.keys.has(posterKey)) card.classList.add('is-selected');
+  // souris : glisser sur une affiche trace le rectangle au lieu de déplacer l'image
+  // (au doigt, rien ne change : l'appui long garde « Enregistrer l'image »)
+  if (img && SOURIS.matches) img.draggable = false;
+  card.querySelector('.card-select').addEventListener('click', e => {
+    e.stopPropagation();
+    basculerSelection(card, e.shiftKey);
+  });
   card.addEventListener('click', e => {
+    // juste après un rectangle de sélection : ce clic n'ouvre rien
+    if (selection.ignorerClic) { e.preventDefault(); return; }
     // en mode sélection (ou Ctrl / Cmd + clic), un clic coche au lieu d'ouvrir la fiche
-    if (SELECTION_POSSIBLE.matches && (selection.keys.size || e.ctrlKey || e.metaKey || e.shiftKey)) {
+    if (selection.keys.size || e.ctrlKey || e.metaKey || e.shiftKey) {
       e.preventDefault();
       basculerSelection(card, e.shiftKey);
       return;
@@ -3054,8 +3058,8 @@ function setupScrollTopBtn() {
    SÉLECTION MULTIPLE (ordinateur) : cocher plusieurs affiches,
    puis les mettre en favoris ou dans une collection d'un coup
 ============================================================ */
-const SELECTION_POSSIBLE = window.matchMedia('(hover: hover) and (pointer: fine)');
-const selection = { keys: new Set(), derniere: null, barre: null };
+const selection = { keys: new Set(), derniere: null, barre: null, ignorerClic: false };
+const SOURIS = window.matchMedia('(pointer: fine)');
 
 const avecN = (cle, n) => t(cle).replace('{n}', n);
 
@@ -3155,9 +3159,95 @@ function majBarreSelection() {
   const like = barre.querySelector('[data-act="like"]');
   like.querySelector('span').textContent = tousAimes ? t('sel_unlike') : t('sel_like');
   like.classList.toggle('active', tousAimes);
+  like.title = like.querySelector('span').textContent;
+  like.setAttribute('aria-label', like.title);
   const collect = barre.querySelector('[data-act="collect"]');
   collect.querySelector('span').textContent = t('sel_collect');
+  collect.title = t('sel_collect');
+  collect.setAttribute('aria-label', t('sel_collect'));
   collect.hidden = !state.user; // les collections demandent un compte, comme sur les cartes
+}
+
+/* Rectangle de sélection (souris) : on appuie dans la galerie, on glisse,
+   tout ce que le cadre touche est coché, en plus de ce qui l'était déjà. */
+function initRectangleSelection() {
+  const zone = document.getElementById('app-main');
+  if (!zone) return;
+  const SEUIL = 6;              // px de déplacement avant de tracer (en dessous : simple clic)
+  const BORD = 70;              // px près du bord de la fenêtre : la page défile toute seule
+  let depart = null, cadre = null, base = null, cartes = [], dernierePos = null, defil = 0;
+
+  const surControle = el => el.closest('button, a, input, select, textarea, label, [contenteditable], .selection-bar, .cosmos-modal, .film-modal');
+
+  zone.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || surControle(e.target)) return;
+    if (!document.querySelector('#film-grid .film-card')) return;
+    depart = { x: e.pageX, y: e.pageY };
+    dernierePos = { x: e.clientX, y: e.clientY };
+  });
+
+  const majCadre = () => {
+    const x2 = dernierePos.x + window.scrollX, y2 = dernierePos.y + window.scrollY;
+    const g = Math.min(depart.x, x2), h = Math.min(depart.y, y2);
+    const l = Math.abs(x2 - depart.x), ht = Math.abs(y2 - depart.y);
+    Object.assign(cadre.style, { left: g + 'px', top: h + 'px', width: l + 'px', height: ht + 'px' });
+    let change = false;
+    cartes.forEach(c => {
+      const r = c.getBoundingClientRect();
+      const cx = r.left + window.scrollX, cy = r.top + window.scrollY;
+      const dedans = cx < g + l && cx + r.width > g && cy < h + ht && cy + r.height > h;
+      const key = c.dataset.posterKey;
+      const doit = dedans || base.has(key);
+      if (doit !== selection.keys.has(key)) {
+        doit ? selection.keys.add(key) : selection.keys.delete(key);
+        marquerCarte(c);
+        change = true;
+      }
+    });
+    if (change) majBarreSelection();
+  };
+
+  const defiler = () => {
+    if (!cadre) return;
+    const y = dernierePos.y;
+    const v = y < BORD ? -Math.ceil((BORD - y) / 6) : (y > innerHeight - BORD ? Math.ceil((y - innerHeight + BORD) / 6) : 0);
+    if (v) { window.scrollBy(0, v); majCadre(); }
+    defil = requestAnimationFrame(defiler);
+  };
+
+  document.addEventListener('pointermove', e => {
+    if (!depart) return;
+    dernierePos = { x: e.clientX, y: e.clientY };
+    if (!cadre) {
+      if (Math.hypot(e.pageX - depart.x, e.pageY - depart.y) < SEUIL) return;
+      cadre = document.createElement('div');
+      cadre.className = 'selection-marquee';
+      document.body.appendChild(cadre);
+      document.body.classList.add('selection-dragging');
+      base = new Set(selection.keys);
+      cartes = $$('#film-grid .film-card.selectable[data-poster-key]');
+      window.getSelection()?.removeAllRanges();
+      defil = requestAnimationFrame(defiler);
+    }
+    e.preventDefault();
+    majCadre();
+  });
+
+  const fin = () => {
+    if (cadre) {
+      cancelAnimationFrame(defil);
+      cadre.remove();
+      cadre = null;
+      document.body.classList.remove('selection-dragging');
+      // le relâchement sur une carte déclenche un clic : on l'ignore
+      selection.ignorerClic = true;
+      setTimeout(() => { selection.ignorerClic = false; }, 0);
+    }
+    depart = null;
+  };
+  document.addEventListener('pointerup', fin);
+  document.addEventListener('pointercancel', fin);
+  window.addEventListener('blur', fin);
 }
 
 function toutSelectionner() {

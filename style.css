@@ -13508,6 +13508,31 @@ body.selection-active .toast { bottom: 92px; }
 .col-chooser-checkbox.partial { background: var(--text-1); border-color: var(--text-1); }
 .col-chooser-checkbox.partial svg { color: var(--bg); }
 
-@media (hover: none), (pointer: coarse) {
-  .card-select, .selection-bar { display: none !important; }
+/* Rectangle de sélection (souris) */
+.selection-marquee {
+  position: absolute; z-index: 410; pointer-events: none;
+  border: 1px solid var(--text-1);
+  background: color-mix(in srgb, var(--text-1) 12%, transparent);
+}
+body.selection-dragging, body.selection-dragging * { user-select: none !important; -webkit-user-select: none !important; cursor: crosshair !important; }
+body.selection-dragging .film-card:hover { transform: none; }
+body.selection-dragging .film-card.is-selected:hover { transform: scale(0.95); }
+
+/* Écrans tactiles : pas de survol, la case reste visible (discrète) */
+@media (hover: none) {
+  .card-select { opacity: 0.85; transform: scale(1); width: 26px; height: 26px; top: 8px; left: 8px; }
+  .film-card.selectable .card-match-badge { left: 40px; top: 10px; }
+  .selection-bar-hint { display: none; }
+  body.selection-active .film-card.selectable .card-poster { opacity: 1; }
+}
+@media (max-width: 600px) {
+  .selection-bar { left: 12px; right: 12px; bottom: 12px; transform: translateY(24px); max-width: none; gap: 2px; padding: 6px; }
+  .selection-bar.visible { transform: translateY(0); }
+  .selection-bar-text { flex: 1; padding: 0 6px 0 2px; }
+  .selection-bar-count { font-size: 0.74rem; }
+  .selection-bar-btn { padding: 0 10px; }
+  .selection-bar-btn span { display: none; }
+  .selection-bar-btn[data-act="all"] { font-size: 0.72rem; padding: 0 8px; }
+  .selection-bar-sep { display: none; }
+  body.selection-active .toast { bottom: 76px; }
 }
